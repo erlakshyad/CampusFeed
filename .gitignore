@@ -1,0 +1,16 @@
+# Environment / secrets
+.env
+
+# Generated reports
+reports/*.pdf
+reports/*.xlsx
+
+# XAMPP / temporary files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
