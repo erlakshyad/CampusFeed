@@ -1143,7 +1143,11 @@ VALUES
     ('PROGRAM', 'Program Feedback',
      'Overall program feedback collected from students.');
 
-
+  ALTER TABLE FEEDBACK_SUBMISSIONS
+    ADD COLUMN dedupe_offering_id INT UNSIGNED
+      GENERATED ALWAYS AS (COALESCE(course_offering_id, 0)) STORED,
+    ADD CONSTRAINT uq_submission_dedupe
+      UNIQUE (activation_id, submitted_by_user_id, dedupe_offering_id);
 -- ============================================================
 -- END OF CAMPUSFEED DATABASE SCHEMA
 -- ============================================================

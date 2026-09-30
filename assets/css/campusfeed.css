@@ -1,0 +1,369 @@
+/*
+ * CampusFeed Global Styles
+ *
+ * Theme:
+ * - Clean dark institutional interface
+ * - Bootstrap-style appearance
+ * - Simple blue accents
+ * - Simple green status actions
+ * - No gradients or decorative effects
+ */
+
+
+/* ============================================================
+   1. GLOBAL
+   ============================================================ */
+
+html {
+    min-height: 100%;
+    background-color: #101217;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+
+    background-color: #101217;
+
+    color: #f1f3f5;
+
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/* ============================================================
+   2. NAVBAR
+   ============================================================ */
+
+.navbar.bg-dark {
+    background-color: #212529 !important;
+}
+
+.navbar-dark {
+    background-color: #212529 !important;
+}
+
+.navbar-brand {
+    color: #f1f3f5 !important;
+}
+
+.navbar .text-white {
+    color: #f1f3f5 !important;
+}
+
+
+/* ============================================================
+   3. HEADINGS
+   ============================================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #f1f3f5;
+}
+
+h1 {
+    font-weight: 500;
+}
+
+
+/* ============================================================
+   4. SECONDARY TEXT
+   ============================================================ */
+
+.text-muted {
+    color: #8fa1b8 !important;
+}
+
+
+/* ============================================================
+   5. CARDS
+   ============================================================ */
+
+.card {
+    background-color: #191c22 !important;
+
+    border: 1px solid #303641 !important;
+
+    border-radius: 10px;
+
+    color: #f1f3f5;
+}
+
+.card-body {
+    background-color: transparent !important;
+
+    color: #f1f3f5;
+}
+
+
+/* ============================================================
+   6. DASHBOARD NUMBERS
+   ============================================================ */
+
+.card h2 {
+    color: #f1f3f5 !important;
+
+    font-weight: 500;
+}
+
+.card h6 {
+    color: #8fa1b8 !important;
+
+    font-weight: 400;
+}
+
+
+/* ============================================================
+   7. PRIMARY BUTTONS
+   ============================================================ */
+
+.btn-primary {
+    background-color: #0d6efd !important;
+
+    border-color: #0d6efd !important;
+
+    color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #0b5ed7 !important;
+
+    border-color: #0a58ca !important;
+}
+
+
+/* ============================================================
+   8. OUTLINE PRIMARY BUTTONS
+   ============================================================ */
+
+.btn-outline-primary {
+    color: #0d6efd !important;
+
+    border-color: #0d6efd !important;
+
+    background-color: transparent !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: #0d6efd !important;
+
+    border-color: #0d6efd !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ============================================================
+   9. OUTLINE SUCCESS BUTTONS
+   ============================================================ */
+
+.btn-outline-success {
+    color: #198754 !important;
+
+    border-color: #198754 !important;
+
+    background-color: transparent !important;
+}
+
+.btn-outline-success:hover,
+.btn-outline-success:focus {
+    background-color: #198754 !important;
+
+    border-color: #198754 !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ============================================================
+   10. LOGOUT BUTTON
+   ============================================================ */
+
+.btn-outline-light {
+    color: #f1f3f5 !important;
+
+    border-color: #adb5bd !important;
+
+    background-color: transparent !important;
+}
+
+.btn-outline-light:hover,
+.btn-outline-light:focus {
+    background-color: #f1f3f5 !important;
+
+    border-color: #f1f3f5 !important;
+
+    color: #212529 !important;
+}
+
+
+/* ============================================================
+   11. FORMS
+   ============================================================ */
+
+.form-label {
+    color: #d9dee5 !important;
+
+    font-weight: 500;
+}
+
+.form-control,
+.form-select {
+    background-color: #171a20 !important;
+
+    border: 1px solid #343a40 !important;
+
+    color: #f1f3f5 !important;
+}
+
+.form-control::placeholder {
+    color: #8fa1b8 !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #171a20 !important;
+
+    border-color: #0d6efd !important;
+
+    color: #f1f3f5 !important;
+
+    box-shadow:
+        0 0 0 0.15rem rgba(13, 110, 253, 0.20) !important;
+}
+
+
+/* ============================================================
+   12. LINKS
+   ============================================================ */
+
+a {
+    color: #0d6efd !important;
+
+    text-decoration: none;
+}
+
+a:hover {
+    color: #6ea8fe !important;
+}
+
+
+/* ============================================================
+   13. LIGHT BACKGROUND OVERRIDE
+   ============================================================ */
+
+.bg-light {
+    background-color: #191c22 !important;
+
+    color: #f1f3f5 !important;
+}
+
+
+/* ============================================================
+   14. ALERTS
+   ============================================================ */
+
+.alert-danger {
+    background-color: #2b171a !important;
+
+    border-color: #842029 !important;
+
+    color: #ea868f !important;
+}
+
+.alert-success {
+    background-color: #13261d !important;
+
+    border-color: #146c43 !important;
+
+    color: #75b798 !important;
+}
+
+.alert-warning {
+    background-color: #2b2414 !important;
+
+    border-color: #997404 !important;
+
+    color: #ffda6a !important;
+}
+
+
+/* ============================================================
+   15. TABLES
+   ============================================================ */
+
+.table {
+    color: #f1f3f5 !important;
+
+    border-color: #303641 !important;
+}
+
+.table th {
+    background-color: #21252c !important;
+
+    color: #f1f3f5 !important;
+
+    border-color: #303641 !important;
+}
+
+.table td {
+    background-color: #191c22 !important;
+
+    color: #d9dee5 !important;
+
+    border-color: #303641 !important;
+}
+
+.table tbody tr:hover td {
+    background-color: #20242b !important;
+}
+
+
+/* ============================================================
+   16. LOGIN
+   ============================================================ */
+
+.min-vh-100 {
+    background-color: #101217 !important;
+}
+
+
+/* ============================================================
+   17. GENERAL
+   ============================================================ */
+
+hr {
+    border-color: #303641;
+}
+
+small {
+    color: #8fa1b8;
+}
+
+
+/* ============================================================
+   18. MOBILE
+   ============================================================ */
+
+@media (max-width: 576px) {
+
+    .card-body {
+        padding: 1.25rem;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+}

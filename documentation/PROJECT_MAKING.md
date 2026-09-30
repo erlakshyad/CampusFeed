@@ -1,3 +1,4 @@
+Phase 2
 2.1 Architecture  
 2.2 User Workflows 
 2.3 Context Diagram
@@ -7,6 +8,17 @@
 2.7 ER Diagram
 2.8 Final Database Schema
 
+Phase 3
+3.1 Database connection       
+3.2 Application config        
+3.3 Helper functions          
+3.4 Session foundation        
+3.5 Authentication            
+3.6 Common layout             
+3.7 CSRF                      
+3.8 Validation/error handling 
+3.9 Foundation testing        
+3.10 Cleanup                  
 
 ## 2.1 Overall architecture
 
