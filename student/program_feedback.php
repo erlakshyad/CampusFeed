@@ -13,10 +13,8 @@ $user = currentUser();
 |--------------------------------------------------------------------------
 | Flash message
 |--------------------------------------------------------------------------
-| Reads the success/error message stored during the previous request.
-| This is important because after submission we redirect back to this
-| same page using the PRG (Post -> Redirect -> Get) pattern.
 */
+
 $flash = getFlash();
 
 $error = '';
@@ -26,6 +24,7 @@ $error = '';
 | Load student profile
 |--------------------------------------------------------------------------
 */
+
 $stmt = $pdo->prepare("
     SELECT
         s.student_id,
@@ -45,10 +44,14 @@ $stmt = $pdo->prepare("
     LIMIT 1
 ");
 
-$stmt->execute([$user['user_id']]);
+$stmt->execute([
+    $user['user_id']
+]);
+
 $student = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$student) {
+
     $error = 'Student profile could not be found.';
 }
 
@@ -57,6 +60,7 @@ if (!$student) {
 | Find active Program Feedback activation
 |--------------------------------------------------------------------------
 */
+
 $activation = null;
 
 if (!$error) {
@@ -100,7 +104,9 @@ if (!$error) {
     $activation = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$activation) {
-        $error = 'Program feedback is not currently available.';
+
+        $error =
+            'Program feedback is not currently available.';
     }
 }
 
@@ -108,9 +114,8 @@ if (!$error) {
 |--------------------------------------------------------------------------
 | Check whether this student already submitted this feedback
 |--------------------------------------------------------------------------
-| Program feedback is not connected to a particular course offering.
-| Therefore course_offering_id must be NULL.
 */
+
 $existingSubmission = null;
 
 if (!$error && $activation) {
@@ -131,7 +136,8 @@ if (!$error && $activation) {
         $user['user_id']
     ]);
 
-    $existingSubmission = $stmt->fetch(PDO::FETCH_ASSOC);
+    $existingSubmission =
+        $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
 /*
@@ -139,6 +145,7 @@ if (!$error && $activation) {
 | Load Program Feedback questions
 |--------------------------------------------------------------------------
 */
+
 $questions = [];
 $ratingOptions = [];
 
@@ -173,29 +180,40 @@ if (!$error && $activation) {
         $activation['feedback_form_id']
     ]);
 
-    $questions = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $questions =
+        $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     /*
     |--------------------------------------------------------------------------
     | Load rating options
     |--------------------------------------------------------------------------
     */
+
     $scaleIds = [];
 
     foreach ($questions as $question) {
 
         if (!empty($question['rating_scale_id'])) {
-            $scaleIds[] = (int) $question['rating_scale_id'];
+
+            $scaleIds[] =
+                (int) $question['rating_scale_id'];
         }
     }
 
-    $scaleIds = array_values(array_unique($scaleIds));
+    $scaleIds =
+        array_values(
+            array_unique($scaleIds)
+        );
 
     if ($scaleIds) {
 
         $placeholders = implode(
             ',',
-            array_fill(0, count($scaleIds), '?')
+            array_fill(
+                0,
+                count($scaleIds),
+                '?'
+            )
         );
 
         $stmt = $pdo->prepare("
@@ -214,7 +232,10 @@ if (!$error && $activation) {
 
         $stmt->execute($scaleIds);
 
-        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $option) {
+        foreach (
+            $stmt->fetchAll(PDO::FETCH_ASSOC)
+            as $option
+        ) {
 
             $ratingOptions[
                 $option['rating_scale_id']
@@ -228,14 +249,23 @@ if (!$error && $activation) {
 | Handle form submission
 |--------------------------------------------------------------------------
 */
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
+
+if (
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+    && !$error
+) {
 
     /*
     |--------------------------------------------------------------------------
     | CSRF protection
     |--------------------------------------------------------------------------
     */
-    if (!verifyCsrfToken($_POST['csrf_token'] ?? '')) {
+
+    if (
+        !verifyCsrfToken(
+            $_POST['csrf_token'] ?? ''
+        )
+    ) {
 
         $error =
             'Invalid or expired form token. Please refresh the page and try again.';
@@ -246,6 +276,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
     | Prevent duplicate submission
     |--------------------------------------------------------------------------
     */
+
     if (!$error) {
 
         $stmt = $pdo->prepare("
@@ -274,15 +305,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
     | Validate answers
     |--------------------------------------------------------------------------
     */
-    $answers = $_POST['answers'] ?? [];
+
+    $answers =
+        $_POST['answers'] ?? [];
 
     if (!$error) {
 
         foreach ($questions as $question) {
 
-            $questionId = (int) $question['question_id'];
+            $questionId =
+                (int) $question['question_id'];
 
-            $questionType = $question['question_type'];
+            $questionType =
+                $question['question_type'];
 
             $required =
                 (int) $question['is_required'] === 1;
@@ -295,6 +330,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
             | Rating question
             |--------------------------------------------------------------------------
             */
+
             if ($questionType === 'rating') {
 
                 $selectedOptionId =
@@ -302,9 +338,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
                         ? (int) $answer['rating']
                         : 0;
 
-                /*
-                | Required rating must have an answer.
-                */
                 if (
                     $required &&
                     $selectedOptionId <= 0
@@ -316,10 +349,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
                     break;
                 }
 
-                /*
-                | If an option was selected, verify that it actually belongs
-                | to the rating scale used by this question.
-                */
                 if ($selectedOptionId > 0) {
 
                     $validOption = false;
@@ -331,8 +360,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
                     ) {
 
                         if (
-                            (int) $option['option_id'] ===
-                            $selectedOptionId
+                            (int) $option['option_id']
+                            === $selectedOptionId
                         ) {
 
                             $validOption = true;
@@ -356,6 +385,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
             | Text question
             |--------------------------------------------------------------------------
             */
+
             elseif ($questionType === 'text') {
 
                 $responseText = trim(
@@ -383,6 +413,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
     | Save submission
     |--------------------------------------------------------------------------
     */
+
     if (!$error) {
 
         try {
@@ -391,12 +422,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
 
             /*
             |--------------------------------------------------------------------------
-            | Final duplicate check inside transaction
+            | Final duplicate check
             |--------------------------------------------------------------------------
-            | This protects against:
-            | - double-clicking the submit button
-            | - two browser requests arriving together
             */
+
             $stmt = $pdo->prepare("
                 SELECT submission_id
                 FROM FEEDBACK_SUBMISSIONS
@@ -424,6 +453,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
             | Create submission
             |--------------------------------------------------------------------------
             */
+
             $stmt = $pdo->prepare("
                 INSERT INTO FEEDBACK_SUBMISSIONS (
                     activation_id,
@@ -462,6 +492,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
             | Prepare response insert
             |--------------------------------------------------------------------------
             */
+
             $insertResponse = $pdo->prepare("
                 INSERT INTO FEEDBACK_RESPONSES (
                     submission_id,
@@ -478,6 +509,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
             | Save every answered question
             |--------------------------------------------------------------------------
             */
+
             foreach ($questions as $question) {
 
                 $questionId =
@@ -500,6 +532,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
                 | Rating answer
                 |--------------------------------------------------------------------------
                 */
+
                 if ($questionType === 'rating') {
 
                     $ratingOptionId =
@@ -507,11 +540,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
                             ? (int) $answer['rating']
                             : null;
 
-                    /*
-                    | Store the option label along with the response.
-                    | This preserves what the student selected even if
-                    | the rating option is renamed later.
-                    */
                     if ($ratingOptionId) {
 
                         foreach (
@@ -521,8 +549,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
                         ) {
 
                             if (
-                                (int) $option['option_id'] ===
-                                $ratingOptionId
+                                (int) $option['option_id']
+                                === $ratingOptionId
                             ) {
 
                                 $responseLabelSnapshot =
@@ -539,6 +567,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
                 | Text answer
                 |--------------------------------------------------------------------------
                 */
+
                 elseif ($questionType === 'text') {
 
                     $responseText = trim(
@@ -548,6 +577,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
                     );
 
                     if ($responseText === '') {
+
                         $responseText = null;
                     }
                 }
@@ -556,8 +586,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
                 |--------------------------------------------------------------------------
                 | Insert response
                 |--------------------------------------------------------------------------
-                | Empty optional questions are not inserted.
                 */
+
                 if (
                     $ratingOptionId !== null ||
                     $responseText !== null
@@ -578,52 +608,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
             | Finish transaction
             |--------------------------------------------------------------------------
             */
+
             $pdo->commit();
 
-            /*
-            |--------------------------------------------------------------------------
-            | Store success flash message
-            |--------------------------------------------------------------------------
-            */
             setFlash(
                 'success',
                 'Program feedback submitted successfully.'
             );
 
-            /*
-            |--------------------------------------------------------------------------
-            | Redirect to the SAME Program Feedback page
-            |--------------------------------------------------------------------------
-            | This prevents duplicate submission if the user refreshes.
-            */
             redirect(
-                BASE_URL . '/student/program_feedback.php'
+                BASE_URL .
+                '/student/program_feedback.php'
             );
 
             exit;
 
         } catch (Throwable $e) {
 
-            /*
-            |--------------------------------------------------------------------------
-            | Roll back failed transaction
-            |--------------------------------------------------------------------------
-            */
             if ($pdo->inTransaction()) {
+
                 $pdo->rollBack();
             }
 
-            $error = $e->getMessage();
+            $error =
+                $e->getMessage();
 
-            /*
-            |--------------------------------------------------------------------------
-            | Do not expose technical database errors
-            |--------------------------------------------------------------------------
-            */
             if (
-                str_contains(strtolower($error), 'sql') ||
-                str_contains(strtolower($error), 'pdo') ||
-                str_contains(strtolower($error), 'database')
+                str_contains(
+                    strtolower($error),
+                    'sql'
+                ) ||
+                str_contains(
+                    strtolower($error),
+                    'pdo'
+                ) ||
+                str_contains(
+                    strtolower($error),
+                    'database'
+                )
             ) {
 
                 $error =
@@ -638,6 +660,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
 | Helper for safe HTML output
 |--------------------------------------------------------------------------
 */
+
 function eProgram($value): string
 {
     return htmlspecialchars(
@@ -648,6 +671,7 @@ function eProgram($value): string
 }
 
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -674,302 +698,765 @@ function eProgram($value): string
         href="<?= eProgram(BASE_URL) ?>/assets/css/campusfeed.css"
     >
 
-<style>
+    <style>
 
-    /* ============================================================
-       CAMPUSFEED DARK THEME
-       ============================================================ */
+        /* =========================================================
+           PAGE BACKGROUND
+           ========================================================= */
 
-    body {
-        background: #0f172a !important;
-        color: #e5e7eb;
-    }
+        html,
+        body {
 
-    .program-page {
-        max-width: 1000px;
-        margin: 0 auto;
-        padding: 30px 15px 50px;
-    }
+            min-height: 100%;
 
+            margin: 0;
 
-    /* ============================================================
-       FEEDBACK HEADER
-       ============================================================ */
+            padding: 0;
+        }
 
-    .feedback-header {
-        background: #111827;
-        border: 1px solid #1f2937;
-        border-radius: 16px;
-        padding: 24px;
-        margin-bottom: 20px;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
-    }
+        body {
 
-    .feedback-header h1 {
-        margin-bottom: 8px;
-        font-weight: 700;
-        color: #ffffff;
-    }
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.28),
+                    rgba(0, 0, 0, 0.28)
+                ),
+                url("../assets/campus-background.jpg")
+                center center / cover fixed no-repeat !important;
 
-    .feedback-header p {
-        color: #9ca3af !important;
-    }
+            color: #ffffff !important;
+
+            min-height: 100vh;
+        }
 
 
-    /* ============================================================
-       STUDENT INFORMATION
-       ============================================================ */
+        /* =========================================================
+           SAME STUDENT NAVIGATION BAR
+           ========================================================= */
 
-    .student-info {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin-top: 20px;
-    }
+        .student-navbar {
 
-    .info-box {
-        background: #1f2937;
-        border: 1px solid #374151;
-        border-radius: 10px;
-        padding: 12px 15px;
-    }
+            min-height: 64px;
 
-    .info-label {
-        display: block;
-        font-size: 12px;
-        color: #9ca3af;
-        margin-bottom: 3px;
-    }
+            background:
+                rgba(255, 255, 255, 0.10) !important;
 
-    .info-value {
-        font-weight: 600;
-        color: #f3f4f6;
-    }
+            border-bottom:
+                1px solid
+                rgba(255, 255, 255, 0.25);
 
+            backdrop-filter: blur(16px);
 
-    /* ============================================================
-       QUESTION CARDS
-       ============================================================ */
+            -webkit-backdrop-filter: blur(16px);
 
-    .question-card {
-        background: #111827;
-        border: 1px solid #1f2937;
-        border-radius: 14px;
-        padding: 20px;
-        margin-bottom: 15px;
-        box-shadow: 0 3px 14px rgba(0, 0, 0, 0.25);
-    }
+            box-shadow:
+                0 4px 20px
+                rgba(0, 0, 0, 0.15);
 
-    .question-number {
-        font-size: 13px;
-        font-weight: 700;
-        color: #9ca3af;
-        margin-bottom: 5px;
-    }
+            color: #ffffff;
+        }
 
-    .question-text {
-        font-size: 16px;
-        font-weight: 600;
-        margin-bottom: 15px;
-        color: #f9fafb;
-    }
+        .student-navbar .navbar-brand {
 
-    .required-star {
-        color: #f87171;
-    }
+            color: #ffffff !important;
 
+            font-weight: 700;
 
-    /* ============================================================
-       RATING OPTIONS
-       ============================================================ */
+            font-size: 21px;
+        }
 
-    .rating-options {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
+        .student-navbar .student-label {
 
-    .rating-option {
-        position: relative;
-        flex: 1 1 120px;
-    }
+            color:
+                rgba(255, 255, 255, 0.90);
 
-    .rating-option input {
-        position: absolute;
-        opacity: 0;
-        pointer-events: none;
-    }
+            font-size: 16px;
 
-    .rating-option label {
-        display: block;
-        text-align: center;
-        border: 1px solid #374151;
-        border-radius: 10px;
-        padding: 12px 10px;
-        cursor: pointer;
-        background: #1f2937;
-        color: #d1d5db;
-        transition: 0.2s;
-        height: 100%;
-    }
+            margin-right: 8px;
+        }
 
-    .rating-option label:hover {
-        border-color: #60a5fa;
-        background: #26364d;
-        color: #ffffff;
-    }
+        .student-navbar .dashboard-btn {
 
-    .rating-option input:checked + label {
-        border-color: #3b82f6;
-        background: #2563eb;
-        color: #ffffff;
-    }
+            color: #ffffff !important;
 
+            background:
+                rgba(255, 255, 255, 0.08);
 
-    /* ============================================================
-       TEXTAREA
-       ============================================================ */
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.35);
 
-    textarea.form-control {
-        min-height: 120px;
-        resize: vertical;
+            border-radius: 10px;
 
-        background: #1f2937;
-        border: 1px solid #374151;
-        color: #f9fafb;
-    }
+            padding: 7px 14px;
 
-    textarea.form-control::placeholder {
-        color: #9ca3af;
-    }
+            text-decoration: none;
 
-    textarea.form-control:focus {
-        background: #1f2937;
-        color: #ffffff;
-        border-color: #3b82f6;
-        box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.2);
-    }
+            transition: 0.2s ease;
+
+            backdrop-filter: blur(8px);
+
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .student-navbar .dashboard-btn:hover {
+
+            background:
+                rgba(255, 255, 255, 0.18);
+
+            border-color:
+                rgba(255, 255, 255, 0.55);
+
+            color: #ffffff !important;
+        }
+
+        .student-navbar .logout-btn {
+
+            color: #ffb4b4 !important;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            border:
+                1px solid
+                rgba(248, 113, 113, 0.55);
+
+            border-radius: 10px;
+
+            padding: 7px 14px;
+
+            text-decoration: none;
+
+            transition: 0.2s ease;
+
+            backdrop-filter: blur(8px);
+
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .student-navbar .logout-btn:hover {
+
+            background:
+                rgba(248, 113, 113, 0.15);
+
+            color: #ffffff !important;
+
+            border-color:
+                rgba(248, 113, 113, 0.75);
+        }
 
 
-    /* ============================================================
-       SUBMIT SECTION
-       ============================================================ */
-
-    .submit-section {
-        background: #111827;
-        border: 1px solid #1f2937;
-        border-radius: 14px;
-        padding: 20px;
-        margin-top: 20px;
-        box-shadow: 0 3px 14px rgba(0, 0, 0, 0.25);
-    }
-
-    .submit-section strong {
-        color: #ffffff;
-    }
-
-    .submit-section .text-muted {
-        color: #9ca3af !important;
-    }
-
-
-    /* ============================================================
-       ALREADY SUBMITTED CARD
-       ============================================================ */
-
-    .submitted-card {
-        background: #111827;
-        border: 1px solid #1f2937;
-        border-radius: 16px;
-        padding: 35px 25px;
-        text-align: center;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
-    }
-
-    .submitted-card h3 {
-        color: #ffffff;
-    }
-
-    .submitted-card .text-muted {
-        color: #9ca3af !important;
-    }
-
-    .submitted-icon {
-        font-size: 50px;
-        margin-bottom: 15px;
-    }
-
-
-    /* ============================================================
-       FLASH / ALERTS
-       ============================================================ */
-
-    .alert {
-        border-radius: 12px;
-    }
-
-    .alert-success {
-        background: #123524;
-        border-color: #198754;
-        color: #d1fae5;
-    }
-
-    .alert-danger {
-        background: #3a1717;
-        border-color: #dc3545;
-        color: #fecaca;
-    }
-
-    .alert-warning {
-        background: #3a2d0b;
-        border-color: #ffc107;
-        color: #fde68a;
-    }
-
-
-    /* ============================================================
-       MOBILE
-       ============================================================ */
-
-    @media (max-width: 768px) {
+        /* =========================================================
+           MAIN PAGE
+           ========================================================= */
 
         .program-page {
-            padding: 20px 10px 40px;
+
+            max-width: 1000px;
+
+            margin: 0 auto;
+
+            padding:
+                30px 15px 50px;
         }
+
+
+        /* =========================================================
+           FEEDBACK HEADER
+           ========================================================= */
 
         .feedback-header {
-            padding: 18px;
+
+            background:
+                rgba(255, 255, 255, 0.10) !important;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.25) !important;
+
+            border-radius: 18px;
+
+            padding: 24px;
+
+            margin-bottom: 20px;
+
+            backdrop-filter: blur(16px);
+
+            -webkit-backdrop-filter: blur(16px);
+
+            box-shadow:
+                0 10px 35px
+                rgba(0, 0, 0, 0.20);
+
+            color: #ffffff;
         }
+
+        .feedback-header h1 {
+
+            margin-bottom: 8px;
+
+            font-weight: 700;
+
+            color: #ffffff !important;
+        }
+
+        .feedback-header p {
+
+            color:
+                rgba(255, 255, 255, 0.75) !important;
+        }
+
+
+        /* =========================================================
+           STUDENT INFORMATION
+           ========================================================= */
 
         .student-info {
-            grid-template-columns: 1fr;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+
+            margin-top: 20px;
         }
+
+        .info-box {
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.22);
+
+            border-radius: 12px;
+
+            padding: 12px 15px;
+
+            backdrop-filter: blur(10px);
+
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .info-label {
+
+            display: block;
+
+            font-size: 12px;
+
+            color:
+                rgba(255, 255, 255, 0.65);
+
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+
+            font-weight: 600;
+
+            color: #ffffff;
+        }
+
+
+        /* =========================================================
+           QUESTION CARDS
+           ========================================================= */
 
         .question-card {
-            padding: 16px;
+
+            background:
+                rgba(255, 255, 255, 0.08) !important;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.22) !important;
+
+            border-radius: 16px;
+
+            padding: 20px;
+
+            margin-bottom: 15px;
+
+            backdrop-filter: blur(14px);
+
+            -webkit-backdrop-filter: blur(14px);
+
+            box-shadow:
+                0 6px 22px
+                rgba(0, 0, 0, 0.14);
+
+            color: #ffffff;
         }
 
+        .question-card:hover {
+
+            background:
+                rgba(255, 255, 255, 0.11) !important;
+
+            border-color:
+                rgba(255, 255, 255, 0.32) !important;
+        }
+
+        .question-number {
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #facc15;
+
+            margin-bottom: 5px;
+        }
+
+        .question-text {
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+            margin-bottom: 15px;
+
+            color: #ffffff;
+        }
+
+        .required-star {
+
+            color: #f87171;
+        }
+
+
+        /* =========================================================
+           RATING OPTIONS
+           ========================================================= */
+
         .rating-options {
-            flex-direction: column;
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
         }
 
         .rating-option {
-            flex-basis: auto;
+
+            position: relative;
+
+            flex: 1 1 120px;
         }
+
+        .rating-option input {
+
+            position: absolute;
+
+            opacity: 0;
+
+            pointer-events: none;
+        }
+
+        .rating-option label {
+
+            display: block;
+
+            text-align: center;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.25);
+
+            border-radius: 10px;
+
+            padding: 12px 10px;
+
+            cursor: pointer;
+
+            background:
+                rgba(255, 255, 255, 0.07);
+
+            color:
+                rgba(255, 255, 255, 0.88);
+
+            transition: 0.2s;
+
+            height: 100%;
+
+            backdrop-filter: blur(8px);
+
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .rating-option label:hover {
+
+            border-color:
+                rgba(250, 204, 21, 0.70);
+
+            background:
+                rgba(255, 255, 255, 0.14);
+
+            color: #ffffff;
+        }
+
+        .rating-option input:checked + label {
+
+            border-color: #facc15;
+
+            background:
+                rgba(250, 204, 21, 0.85);
+
+            color: #111827;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================================
+           TEXTAREA
+           ========================================================= */
+
+        textarea.form-control {
+
+            min-height: 120px;
+
+            resize: vertical;
+
+            background:
+                rgba(255, 255, 255, 0.08) !important;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.25) !important;
+
+            color: #ffffff !important;
+
+            border-radius: 12px !important;
+
+            backdrop-filter: blur(8px);
+
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        textarea.form-control::placeholder {
+
+            color:
+                rgba(255, 255, 255, 0.60);
+        }
+
+        textarea.form-control:focus {
+
+            background:
+                rgba(255, 255, 255, 0.12) !important;
+
+            color: #ffffff !important;
+
+            border-color:
+                #facc15 !important;
+
+            box-shadow:
+                0 0 0 0.2rem
+                rgba(250, 204, 21, 0.18);
+        }
+
+
+        /* =========================================================
+           SUBMIT SECTION
+           ========================================================= */
 
         .submit-section {
-            padding: 16px;
+
+            background:
+                rgba(255, 255, 255, 0.09) !important;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.23) !important;
+
+            border-radius: 16px;
+
+            padding: 20px;
+
+            margin-top: 20px;
+
+            backdrop-filter: blur(14px);
+
+            -webkit-backdrop-filter: blur(14px);
+
+            box-shadow:
+                0 6px 22px
+                rgba(0, 0, 0, 0.14);
         }
 
-    }
+        .submit-section strong {
 
-</style>
+            color: #ffffff;
+        }
+
+        .submit-section .text-muted {
+
+            color:
+                rgba(255, 255, 255, 0.70) !important;
+        }
+
+
+        /* =========================================================
+           ALREADY SUBMITTED CARD
+           ========================================================= */
+
+        .submitted-card {
+
+            display: block !important;
+
+            width: 100%;
+
+            background:
+                rgba(255, 255, 255, 0.10) !important;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.25) !important;
+
+            border-radius: 18px;
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            backdrop-filter: blur(16px);
+
+            -webkit-backdrop-filter: blur(16px);
+
+            box-shadow:
+                0 10px 35px
+                rgba(0, 0, 0, 0.20);
+
+            color: #ffffff !important;
+        }
+
+        .submitted-card h3 {
+
+            color: #ffffff !important;
+
+            font-weight: 700;
+        }
+
+        .submitted-card .text-muted {
+
+            color:
+                rgba(255, 255, 255, 0.75) !important;
+        }
+
+        .submitted-icon {
+
+            font-size: 50px;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================================================
+           BUTTONS
+           ========================================================= */
+
+        .btn-primary {
+
+            background:
+                #facc15 !important;
+
+            border-color:
+                #facc15 !important;
+
+            color:
+                #111827 !important;
+
+            font-weight: 700;
+
+            border-radius: 10px !important;
+
+            box-shadow:
+                0 4px 15px
+                rgba(250, 204, 21, 0.15);
+        }
+
+        .btn-primary:hover {
+
+            background:
+                #fde047 !important;
+
+            border-color:
+                #fde047 !important;
+
+            color:
+                #111827 !important;
+        }
+
+
+        /* =========================================================
+           ALERTS
+           ========================================================= */
+
+        .alert {
+
+            border-radius: 12px;
+
+            backdrop-filter: blur(12px);
+
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .alert-success {
+
+            background:
+                rgba(22, 163, 74, 0.16) !important;
+
+            border:
+                1px solid
+                rgba(74, 222, 128, 0.35) !important;
+
+            color: #ffffff !important;
+        }
+
+        .alert-danger {
+
+            background:
+                rgba(220, 38, 38, 0.15) !important;
+
+            border:
+                1px solid
+                rgba(248, 113, 113, 0.35) !important;
+
+            color: #ffffff !important;
+        }
+
+        .alert-warning {
+
+            background:
+                rgba(250, 204, 21, 0.14) !important;
+
+            border:
+                1px solid
+                rgba(250, 204, 21, 0.35) !important;
+
+            color: #ffffff !important;
+        }
+
+
+        /* =========================================================
+           MOBILE
+           ========================================================= */
+
+        @media (max-width: 768px) {
+
+            .student-navbar {
+
+                min-height: auto;
+            }
+
+            .student-navbar .navbar-inner {
+
+                flex-wrap: wrap;
+
+                gap: 10px;
+            }
+
+            .program-page {
+
+                padding:
+                    20px 10px 40px;
+            }
+
+            .feedback-header {
+
+                padding: 18px;
+            }
+
+            .student-info {
+
+                grid-template-columns: 1fr;
+            }
+
+            .question-card {
+
+                padding: 16px;
+            }
+
+            .rating-options {
+
+                flex-direction: column;
+            }
+
+            .rating-option {
+
+                flex-basis: auto;
+            }
+
+            .submit-section {
+
+                padding: 16px;
+            }
+        }
+
+    </style>
 
 </head>
 
 <body>
 
+
+<!-- ================================================================
+     SAME STUDENT NAVIGATION BAR
+     ================================================================ -->
+
+<nav class="student-navbar">
+
+    <div
+        class="container-fluid px-4 d-flex align-items-center justify-content-between"
+        style="min-height:64px;"
+    >
+
+        <!-- LEFT -->
+        <a
+            href="<?= eProgram(BASE_URL) ?>/student/dashboard.php"
+            class="navbar-brand"
+            style="text-decoration:none;"
+        >
+            CampusFeed - Student
+        </a>
+
+
+        <!-- RIGHT -->
+        <div
+            class="d-flex align-items-center gap-3"
+        >
+
+            <span class="student-label">
+                Student
+            </span>
+
+            <a
+                href="<?= eProgram(BASE_URL) ?>/student/dashboard.php"
+                class="dashboard-btn"
+            >
+                Dashboard
+            </a>
+
+            <a
+                href="<?= eProgram(BASE_URL) ?>/logout.php"
+                class="logout-btn"
+            >
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
 <div class="program-page">
+
 
     <!-- ============================================================
          SUCCESS / FLASH MESSAGE
@@ -978,11 +1465,15 @@ function eProgram($value): string
     <?php if ($flash): ?>
 
         <div
-            class="alert alert-<?= eProgram($flash['type'] ?? 'info') ?> alert-dismissible fade show"
+            class="alert alert-<?= eProgram(
+                $flash['type'] ?? 'info'
+            ) ?> alert-dismissible fade show"
             role="alert"
         >
 
-            <?= eProgram($flash['message'] ?? '') ?>
+            <?= eProgram(
+                $flash['message'] ?? ''
+            ) ?>
 
             <button
                 type="button"
@@ -1005,7 +1496,9 @@ function eProgram($value): string
             class="alert alert-danger"
             role="alert"
         >
+
             <?= eProgram($error) ?>
+
         </div>
 
     <?php endif; ?>
@@ -1020,15 +1513,23 @@ function eProgram($value): string
         <div class="feedback-header">
 
             <h1>
-                <?= eProgram($activation['title']) ?>
+                <?= eProgram(
+                    $activation['title']
+                ) ?>
             </h1>
 
-            <?php if (!empty($activation['description'])): ?>
+            <?php if (
+                !empty($activation['description'])
+            ): ?>
 
                 <p class="text-muted mb-0">
+
                     <?= nl2br(
-                        eProgram($activation['description'])
+                        eProgram(
+                            $activation['description']
+                        )
                     ) ?>
+
                 </p>
 
             <?php endif; ?>
@@ -1047,7 +1548,9 @@ function eProgram($value): string
                     </span>
 
                     <span class="info-value">
-                        <?= eProgram($student['full_name']) ?>
+                        <?= eProgram(
+                            $student['full_name']
+                        ) ?>
                     </span>
 
                 </div>
@@ -1060,7 +1563,9 @@ function eProgram($value): string
                     </span>
 
                     <span class="info-value">
-                        <?= eProgram($student['enrollment_no']) ?>
+                        <?= eProgram(
+                            $student['enrollment_no']
+                        ) ?>
                     </span>
 
                 </div>
@@ -1073,9 +1578,12 @@ function eProgram($value): string
                     </span>
 
                     <span class="info-value">
+
                         <?= eProgram(
-                            $student['department_name'] ?? 'Not assigned'
+                            $student['department_name']
+                                ?? 'Not assigned'
                         ) ?>
+
                     </span>
 
                 </div>
@@ -1088,9 +1596,12 @@ function eProgram($value): string
                     </span>
 
                     <span class="info-value">
+
                         <?= eProgram(
-                            $student['section_code'] ?? 'Not assigned'
+                            $student['section_code']
+                                ?? 'Not assigned'
                         ) ?>
+
                     </span>
 
                 </div>
@@ -1103,9 +1614,11 @@ function eProgram($value): string
                     </span>
 
                     <span class="info-value">
+
                         <?= eProgram(
                             $activation['cycle_name']
                         ) ?>
+
                     </span>
 
                 </div>
@@ -1155,13 +1668,15 @@ function eProgram($value): string
 
                 <p class="text-muted mb-2">
 
-                    Your program feedback for this feedback cycle
-                    has already been submitted.
+                    Your program feedback for this
+                    feedback cycle has already been submitted.
 
                 </p>
 
                 <?php if (
-                    !empty($existingSubmission['submitted_at'])
+                    !empty(
+                        $existingSubmission['submitted_at']
+                    )
                 ): ?>
 
                     <p class="text-muted mb-4">
@@ -1174,7 +1689,9 @@ function eProgram($value): string
                                 date(
                                     'd M Y, h:i A',
                                     strtotime(
-                                        $existingSubmission['submitted_at']
+                                        $existingSubmission[
+                                            'submitted_at'
+                                        ]
                                     )
                                 )
                             ) ?>
@@ -1207,7 +1724,8 @@ function eProgram($value): string
 
                 <div class="alert alert-warning">
 
-                    No active program feedback questions are available.
+                    No active program feedback questions
+                    are available.
 
                 </div>
 
@@ -1223,7 +1741,9 @@ function eProgram($value): string
                     <input
                         type="hidden"
                         name="csrf_token"
-                        value="<?= eProgram(csrfToken()) ?>"
+                        value="<?= eProgram(
+                            csrfToken()
+                        ) ?>"
                     >
 
 
@@ -1232,13 +1752,17 @@ function eProgram($value): string
                          ================================================= -->
 
                     <?php foreach (
-                        $questions as $index => $question
+                        $questions
+                        as $index => $question
                     ): ?>
 
                         <div class="question-card">
 
                             <div class="question-number">
-                                Question <?= $index + 1 ?>
+
+                                Question
+                                <?= $index + 1 ?>
+
                             </div>
 
 
@@ -1249,10 +1773,14 @@ function eProgram($value): string
                                 ) ?>
 
                                 <?php if (
-                                    (int) $question['is_required'] === 1
+                                    (int)
+                                    $question['is_required']
+                                    === 1
                                 ): ?>
 
-                                    <span class="required-star">
+                                    <span
+                                        class="required-star"
+                                    >
                                         *
                                     </span>
 
@@ -1266,45 +1794,67 @@ function eProgram($value): string
                                  ========================================= -->
 
                             <?php if (
-                                $question['question_type'] === 'rating'
+                                $question['question_type']
+                                === 'rating'
                             ): ?>
 
                                 <div class="rating-options">
 
                                     <?php foreach (
                                         $ratingOptions[
-                                            $question['rating_scale_id']
+                                            $question[
+                                                'rating_scale_id'
+                                            ]
                                         ] ?? []
                                         as $option
                                     ): ?>
 
-                                        <div class="rating-option">
+                                        <div
+                                            class="rating-option"
+                                        >
 
                                             <input
                                                 type="radio"
+
                                                 id="q<?= eProgram(
-                                                    $question['question_id']
+                                                    $question[
+                                                        'question_id'
+                                                    ]
                                                 ) ?>_o<?= eProgram(
-                                                    $option['option_id']
+                                                    $option[
+                                                        'option_id'
+                                                    ]
                                                 ) ?>"
+
                                                 name="answers[<?= eProgram(
-                                                    $question['question_id']
+                                                    $question[
+                                                        'question_id'
+                                                    ]
                                                 ) ?>][rating]"
+
                                                 value="<?= eProgram(
-                                                    $option['option_id']
+                                                    $option[
+                                                        'option_id'
+                                                    ]
                                                 ) ?>"
                                             >
 
                                             <label
                                                 for="q<?= eProgram(
-                                                    $question['question_id']
+                                                    $question[
+                                                        'question_id'
+                                                    ]
                                                 ) ?>_o<?= eProgram(
-                                                    $option['option_id']
+                                                    $option[
+                                                        'option_id'
+                                                    ]
                                                 ) ?>"
                                             >
 
                                                 <?= eProgram(
-                                                    $option['option_label']
+                                                    $option[
+                                                        'option_label'
+                                                    ]
                                                 ) ?>
 
                                             </label>
@@ -1321,17 +1871,23 @@ function eProgram($value): string
                                  ========================================= -->
 
                             <?php elseif (
-                                $question['question_type'] === 'text'
+                                $question['question_type']
+                                === 'text'
                             ): ?>
 
                                 <textarea
                                     name="answers[<?= eProgram(
-                                        $question['question_id']
+                                        $question[
+                                            'question_id'
+                                        ]
                                     ) ?>][text]"
                                     class="form-control"
                                     placeholder="Enter your response..."
                                     <?= (
-                                        (int) $question['is_required'] === 1
+                                        (int)
+                                        $question[
+                                            'is_required'
+                                        ] === 1
                                     )
                                         ? 'required'
                                         : ''
@@ -1363,9 +1919,9 @@ function eProgram($value): string
 
                                 <div class="text-muted small">
 
-                                    Please review your answers before
-                                    submitting. You cannot submit this
-                                    feedback again.
+                                    Please review your answers
+                                    before submitting. You cannot
+                                    submit this feedback again.
 
                                 </div>
 
@@ -1377,7 +1933,9 @@ function eProgram($value): string
                                 class="btn btn-primary btn-lg"
                                 id="submitProgramFeedback"
                             >
+
                                 Submit Program Feedback
+
                             </button>
 
                         </div>
@@ -1403,22 +1961,25 @@ function eProgram($value): string
 
 document
     .getElementById('programFeedbackForm')
-    ?.addEventListener('submit', function () {
+    ?.addEventListener(
+        'submit',
+        function () {
 
-        const button =
-            document.getElementById(
-                'submitProgramFeedback'
-            );
+            const button =
+                document.getElementById(
+                    'submitProgramFeedback'
+                );
 
-        if (button) {
+            if (button) {
 
-            button.disabled = true;
+                button.disabled = true;
 
-            button.innerHTML =
-                'Submitting...';
+                button.innerHTML =
+                    'Submitting...';
+            }
+
         }
-
-    });
+    );
 
 </script>
 

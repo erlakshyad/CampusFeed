@@ -11,21 +11,6 @@ $flash = getFlash();
 
 $user = currentUser();
 
-/*
-|--------------------------------------------------------------------------
-| Load Student Profile
-|--------------------------------------------------------------------------
-|
-| USERS
-|   ↓
-| STUDENTS
-|   ↓
-| SECTIONS
-|   ↓
-| DEPARTMENTS
-|
-*/
-
 $stmt = $pdo->prepare(
     'SELECT
         s.student_id,
@@ -98,14 +83,20 @@ if (!$student) {
             min-height: calc(100vh - 64px);
         }
 
+
         /* =====================================================
            NAVBAR
            ===================================================== */
 
         .student-navbar {
             min-height: 64px;
-            background-color: #212529;
-            border-bottom: 1px solid #303641;
+
+            background: rgba(0, 0, 0, 0.75);
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
 
         .student-navbar .navbar-brand {
@@ -114,17 +105,18 @@ if (!$student) {
         }
 
         .student-navbar .navbar-toggler {
-            border-color: #495057;
+            border-color: rgba(255, 255, 255, 0.35);
         }
 
         .student-navbar .navbar-toggler:focus {
-            box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
+            box-shadow: 0 0 0 0.15rem rgba(255, 255, 255, 0.15);
         }
 
         .student-user-name {
-            color: #d9dee5;
+            color: #ffffff;
             font-size: 0.95rem;
         }
+
 
         /* =====================================================
            HERO
@@ -143,9 +135,10 @@ if (!$student) {
 
         .dashboard-subtitle {
             margin-bottom: 0;
-            color: #8fa1b8;
+            color: rgba(255, 255, 255, 0.88);
             font-size: 1rem;
         }
+
 
         /* =====================================================
            SECTION TITLE
@@ -157,21 +150,32 @@ if (!$student) {
             font-weight: 600;
         }
 
+
         /* =====================================================
            PROFILE CARD
            ===================================================== */
 
         .profile-card {
             height: 100%;
-            background-color: #191c22;
-            border: 1px solid #303641;
+
+            background: rgba(255, 255, 255, 0.12);
+
+            border: 1px solid rgba(255, 255, 255, 0.28);
+
             border-radius: 12px;
+
             overflow: hidden;
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
         }
 
         .profile-card-header {
             padding: 20px 22px;
-            border-bottom: 1px solid #303641;
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+            background: rgba(255, 255, 255, 0.04);
         }
 
         .profile-card-body {
@@ -201,7 +205,7 @@ if (!$student) {
         .profile-name {
             margin: 0;
 
-            color: #f1f3f5;
+            color: #ffffff;
 
             font-size: 1.1rem;
             font-weight: 600;
@@ -210,7 +214,7 @@ if (!$student) {
         .profile-enrollment {
             margin-top: 3px;
 
-            color: #8fa1b8;
+            color: rgba(255, 255, 255, 0.70);
 
             font-size: 0.88rem;
         }
@@ -224,7 +228,7 @@ if (!$student) {
 
             padding: 13px 0;
 
-            border-bottom: 1px solid #303641;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
         }
 
         .profile-row:last-child {
@@ -233,18 +237,19 @@ if (!$student) {
         }
 
         .profile-label {
-            color: #8fa1b8;
+            color: rgba(255, 255, 255, 0.70);
             font-size: 0.9rem;
         }
 
         .profile-value {
-            color: #f1f3f5;
+            color: #ffffff;
 
             font-size: 0.92rem;
             font-weight: 500;
 
             text-align: right;
         }
+
 
         /* =====================================================
            FEEDBACK CARDS
@@ -256,18 +261,27 @@ if (!$student) {
             display: flex;
             flex-direction: column;
 
-            background-color: #191c22;
+            /* FROSTED GLASS */
+            background: rgba(255, 255, 255, 0.12);
 
-            border: 1px solid #303641;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+
             border-radius: 12px;
 
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
             transition:
+                background 0.15s ease,
                 border-color 0.15s ease,
                 transform 0.15s ease;
         }
 
         .feedback-card:hover {
-            border-color: #495057;
+            background: rgba(255, 255, 255, 0.15);
+
+            border-color: rgba(255, 255, 255, 0.40);
+
             transform: translateY(-2px);
         }
 
@@ -288,18 +302,22 @@ if (!$student) {
 
             border-radius: 10px;
 
-            background-color: #202a3a;
+            /* TRANSPARENT ICON */
+            background: rgba(0, 0, 0, 0.45);
 
             color: #6ea8fe;
 
             font-size: 1.2rem;
             font-weight: 700;
+
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
         }
 
         .feedback-title {
             margin-bottom: 7px;
 
-            color: #f1f3f5;
+            color: #ffffff;
 
             font-size: 1.05rem;
             font-weight: 600;
@@ -310,7 +328,7 @@ if (!$student) {
 
             margin-bottom: 18px;
 
-            color: #8fa1b8;
+            color: rgba(255, 255, 255, 0.82);
 
             font-size: 0.9rem;
             line-height: 1.55;
@@ -324,6 +342,7 @@ if (!$student) {
             min-height: 42px;
         }
 
+
         /* =====================================================
            QUICK ACTION
            ===================================================== */
@@ -331,16 +350,31 @@ if (!$student) {
         .quick-card {
             padding: 20px;
 
-            background-color: #191c22;
+            /* SAME FROSTED GLASS AS FEEDBACK CARDS */
+            background: rgba(255, 255, 255, 0.12);
 
-            border: 1px solid #303641;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+
             border-radius: 12px;
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            transition:
+                background 0.15s ease,
+                border-color 0.15s ease;
+        }
+
+        .quick-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+
+            border-color: rgba(255, 255, 255, 0.40);
         }
 
         .quick-card-title {
             margin-bottom: 5px;
 
-            color: #f1f3f5;
+            color: #ffffff;
 
             font-size: 1rem;
             font-weight: 600;
@@ -349,10 +383,11 @@ if (!$student) {
         .quick-card-text {
             margin-bottom: 0;
 
-            color: #8fa1b8;
+            color: rgba(255, 255, 255, 0.80);
 
             font-size: 0.88rem;
         }
+
 
         /* =====================================================
            STATUS BADGE
@@ -367,13 +402,14 @@ if (!$student) {
 
             border-radius: 999px;
 
-            background-color: #13261d;
+            background-color: rgba(19, 38, 29, 0.85);
 
             color: #75b798;
 
             font-size: 0.78rem;
             font-weight: 600;
         }
+
 
         /* =====================================================
            FOOTER
@@ -382,12 +418,13 @@ if (!$student) {
         .dashboard-footer {
             padding: 30px 0 24px;
 
-            color: #66758a;
+            color: rgba(255, 255, 255, 0.55);
 
             font-size: 0.82rem;
 
             text-align: center;
         }
+
 
         /* =====================================================
            TABLET
@@ -409,7 +446,7 @@ if (!$student) {
 
                 padding: 10px 0;
 
-                border-bottom: 1px solid #343a40;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.18);
             }
 
             .student-navbar .logout-link {
@@ -417,6 +454,7 @@ if (!$student) {
             }
 
         }
+
 
         /* =====================================================
            MOBILE
@@ -470,6 +508,7 @@ if (!$student) {
 
         }
 
+
         /* =====================================================
            VERY SMALL PHONES
            ===================================================== */
@@ -507,10 +546,6 @@ if (!$student) {
 
 <body>
 
-<!-- =========================================================
-     NAVIGATION
-     ========================================================= -->
-
 <nav class="navbar navbar-expand-lg navbar-dark student-navbar">
 
     <div class="container">
@@ -521,9 +556,6 @@ if (!$student) {
         >
             <?= e(APP_NAME) ?>
         </a>
-
-
-        <!-- Mobile menu button -->
 
         <button
             class="navbar-toggler"
@@ -536,9 +568,6 @@ if (!$student) {
         >
             <span class="navbar-toggler-icon"></span>
         </button>
-
-
-        <!-- Navigation links -->
 
         <div
             class="collapse navbar-collapse"
@@ -567,18 +596,9 @@ if (!$student) {
 </nav>
 
 
-<!-- =========================================================
-     MAIN DASHBOARD
-     ========================================================= -->
-
 <main class="student-dashboard">
 
     <div class="container">
-
-
-        <!-- =================================================
-             FLASH MESSAGE
-             ================================================= -->
 
         <?php if ($flash): ?>
 
@@ -609,10 +629,6 @@ if (!$student) {
         <?php endif; ?>
 
 
-        <!-- =================================================
-             HERO
-             ================================================= -->
-
         <section class="dashboard-hero">
 
             <h1 class="dashboard-title">
@@ -627,16 +643,9 @@ if (!$student) {
         </section>
 
 
-        <!-- =================================================
-             PROFILE + QUICK INFO
-             ================================================= -->
-
         <section class="mb-4">
 
             <div class="row g-4">
-
-
-                <!-- STUDENT PROFILE -->
 
                 <div class="col-12 col-lg-5">
 
@@ -667,9 +676,7 @@ if (!$student) {
                                     </h2>
 
                                     <div class="profile-enrollment">
-
                                         <?= e($student['enrollment_no']) ?>
-
                                     </div>
 
                                 </div>
@@ -680,8 +687,6 @@ if (!$student) {
 
 
                         <div class="profile-card-body">
-
-                            <!-- Department -->
 
                             <div class="profile-row">
 
@@ -714,8 +719,6 @@ if (!$student) {
                             </div>
 
 
-                            <!-- Section -->
-
                             <div class="profile-row">
 
                                 <span class="profile-label">
@@ -734,8 +737,6 @@ if (!$student) {
                             </div>
 
 
-                            <!-- Enrollment -->
-
                             <div class="profile-row">
 
                                 <span class="profile-label">
@@ -748,8 +749,6 @@ if (!$student) {
 
                             </div>
 
-
-                            <!-- Account Status -->
 
                             <div class="profile-row">
 
@@ -780,12 +779,9 @@ if (!$student) {
                 </div>
 
 
-                <!-- QUICK INFORMATION -->
-
                 <div class="col-12 col-lg-7">
 
                     <div class="row g-3 h-100">
-
 
                         <div class="col-12 col-sm-6">
 
@@ -867,10 +863,6 @@ if (!$student) {
         </section>
 
 
-        <!-- =================================================
-             FEEDBACK
-             ================================================= -->
-
         <section>
 
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -883,9 +875,6 @@ if (!$student) {
 
 
             <div class="row g-4">
-
-
-                <!-- COURSE OUTCOME -->
 
                 <div class="col-12 col-md-6 col-xl-4">
 
@@ -924,8 +913,6 @@ if (!$student) {
                 </div>
 
 
-                <!-- FACILITY -->
-
                 <div class="col-12 col-md-6 col-xl-4">
 
                     <div class="feedback-card">
@@ -963,8 +950,6 @@ if (!$student) {
 
                 </div>
 
-
-                <!-- PROGRAM -->
 
                 <div class="col-12 col-md-6 col-xl-4">
 
@@ -1007,10 +992,6 @@ if (!$student) {
         </section>
 
 
-        <!-- =================================================
-             FOOTER
-             ================================================= -->
-
         <footer class="dashboard-footer">
 
             <?= e(APP_NAME) ?>
@@ -1021,13 +1002,10 @@ if (!$student) {
 
         </footer>
 
-
     </div>
 
 </main>
 
-
-<!-- Bootstrap JavaScript -->
 
 <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"

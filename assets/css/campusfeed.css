@@ -6905,3 +6905,1718 @@ body:has(.admin-navbar) .dashboard-time {
 body:has(.admin-navbar) .welcome-section {
     gap: 0 !important;
 }
+/* =========================================================
+   STUDENT DASHBOARD - BLACK CARDS
+   ========================================================= */
+
+/* Main student information card */
+.student-dashboard .card,
+.student-dashboard .dashboard-card,
+.student-dashboard .profile-card {
+    background: #000000 !important;
+}
+
+/* Feedback information cards */
+.student-dashboard .feedback-card,
+.student-dashboard .action-card,
+.student-dashboard .module-card {
+    background: #000000 !important;
+}
+/* =====================================================
+   STUDENT DASHBOARD - FROSTED GLASS CARDS
+   ===================================================== */
+
+body:has(.student-dashboard) .profile-card {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+body:has(.student-dashboard) .quick-card {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+body:has(.student-dashboard) .feedback-card {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+body:has(.student-dashboard) .feedback-card:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.40) !important;
+}
+/* =========================================================
+   STUDENT DASHBOARD - MATCH FROSTED GLASS CARDS
+   ========================================================= */
+
+body:has(.student-dashboard) .profile-card {
+    background: rgba(255, 255, 255, 0.12) !important;
+    background-color: rgba(255, 255, 255, 0.12) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+}
+
+
+body:has(.student-dashboard) .quick-card {
+    background: rgba(255, 255, 255, 0.12) !important;
+    background-color: rgba(255, 255, 255, 0.12) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+}
+
+
+body:has(.student-dashboard) .feedback-card {
+    background: rgba(255, 255, 255, 0.12) !important;
+    background-color: rgba(255, 255, 255, 0.12) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+}
+
+
+body:has(.student-dashboard) .feedback-card:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    background-color: rgba(255, 255, 255, 0.15) !important;
+
+    border-color: rgba(255, 255, 255, 0.40) !important;
+}
+/* =========================================================
+   STUDENT COURSE FEEDBACK - GLOBAL GLASS THEME
+   ========================================================= */
+
+/* Course feedback page background */
+body:has(form input[name="course_offering_id"]) {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.28),
+            rgba(0, 0, 0, 0.38)
+        ),
+        url("../campus-background.jpg")
+        center center / cover fixed no-repeat !important;
+
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) .navbar {
+    background: rgba(0, 0, 0, 0.45) !important;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.20);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+body:has(form input[name="course_offering_id"]) .navbar-brand,
+body:has(form input[name="course_offering_id"]) .nav-link {
+    color: #ffffff !important;
+}
+
+body:has(form input[name="course_offering_id"]) .navbar-brand:hover {
+    color: #ffd84d !important;
+}
+
+
+/* =========================================================
+   HEADINGS
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) h1,
+body:has(form input[name="course_offering_id"]) h2,
+body:has(form input[name="course_offering_id"]) h3 {
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   MUTED TEXT
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) .muted {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+
+/* =========================================================
+   GLASS CARDS
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) .card {
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+
+    color: #ffffff !important;
+
+    border-radius: 18px !important;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+
+/* =========================================================
+   QUESTION CARDS
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) .question-card {
+    background: rgba(255, 255, 255, 0.08) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+
+    border-radius: 16px !important;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+body:has(form input[name="course_offering_id"]) .question-card:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    border-color: rgba(255, 216, 77, 0.45) !important;
+}
+
+
+/* =========================================================
+   QUESTION TEXT
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) .question-card label {
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   RADIO BUTTONS
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) .form-check-input {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+
+    cursor: pointer;
+}
+
+body:has(form input[name="course_offering_id"]) .form-check-input:checked {
+    background-color: #ffd84d !important;
+
+    border-color: #ffd84d !important;
+}
+
+body:has(form input[name="course_offering_id"]) .form-check-input:focus {
+    border-color: #ffd84d !important;
+
+    box-shadow:
+        0 0 0 0.2rem rgba(255, 216, 77, 0.20) !important;
+}
+
+body:has(form input[name="course_offering_id"]) .form-check-label {
+    color: #ffffff !important;
+}
+
+body:has(form input[name="course_offering_id"]) .form-check-label:hover {
+    color: #ffd84d !important;
+}
+
+
+/* =========================================================
+   TEXTAREA / INPUT
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) .form-control,
+body:has(form input[name="course_offering_id"]) .form-select {
+    background: rgba(0, 0, 0, 0.28) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    border-radius: 12px !important;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+body:has(form input[name="course_offering_id"]) .form-control:focus,
+body:has(form input[name="course_offering_id"]) .form-select:focus {
+    background: rgba(0, 0, 0, 0.35) !important;
+
+    color: #ffffff !important;
+
+    border-color: #ffd84d !important;
+
+    box-shadow:
+        0 0 0 0.2rem rgba(255, 216, 77, 0.15) !important;
+}
+
+body:has(form input[name="course_offering_id"]) .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.55) !important;
+}
+
+
+/* =========================================================
+   PROGRESS BAR
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) .progress {
+    height: 12px;
+
+    background: rgba(0, 0, 0, 0.30) !important;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body:has(form input[name="course_offering_id"]) .progress-bar {
+    background: linear-gradient(
+        90deg,
+        #ffd84d,
+        #ffc107
+    ) !important;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 12px rgba(255, 216, 77, 0.35);
+}
+
+
+/* =========================================================
+   PRIMARY BUTTON
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) .btn-primary {
+    background: #ffd84d !important;
+
+    border-color: #ffd84d !important;
+
+    color: #171717 !important;
+
+    font-weight: 700;
+
+    border-radius: 12px !important;
+
+    box-shadow:
+        0 6px 18px rgba(255, 216, 77, 0.18);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+body:has(form input[name="course_offering_id"]) .btn-primary:hover {
+    background: #ffe477 !important;
+
+    border-color: #ffe477 !important;
+
+    color: #111111 !important;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 9px 24px rgba(255, 216, 77, 0.28);
+}
+
+
+/* =========================================================
+   DASHBOARD BUTTON
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.45) !important;
+
+    color: #ffffff !important;
+
+    border-radius: 10px !important;
+}
+
+body:has(form input[name="course_offering_id"]) .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+
+    border-color: #ffffff !important;
+
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   LOGOUT BUTTON
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) .btn-outline-danger {
+    border-color: rgba(255, 100, 100, 0.65) !important;
+
+    color: #ffb3b3 !important;
+
+    border-radius: 10px !important;
+}
+
+body:has(form input[name="course_offering_id"]) .btn-outline-danger:hover {
+    background: rgba(220, 53, 69, 0.18) !important;
+
+    border-color: #ff7777 !important;
+
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   ALERTS
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) .alert {
+    border-radius: 14px !important;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+body:has(form input[name="course_offering_id"]) .alert-danger {
+    background: rgba(220, 53, 69, 0.18) !important;
+
+    border: 1px solid rgba(255, 120, 120, 0.35) !important;
+
+    color: #ffffff !important;
+}
+
+body:has(form input[name="course_offering_id"]) .alert-success {
+    background: rgba(25, 135, 84, 0.20) !important;
+
+    border: 1px solid rgba(100, 220, 160, 0.35) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   RATING SCALE
+   ========================================================= */
+
+body:has(form input[name="course_offering_id"]) small.muted {
+    color: rgba(255, 255, 255, 0.60) !important;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    body:has(form input[name="course_offering_id"]) h1 {
+        font-size: 28px;
+    }
+
+    body:has(form input[name="course_offering_id"]) h2 {
+        font-size: 22px;
+    }
+
+    body:has(form input[name="course_offering_id"]) h3 {
+        font-size: 20px;
+    }
+
+    body:has(form input[name="course_offering_id"]) .card {
+        border-radius: 15px !important;
+    }
+
+    body:has(form input[name="course_offering_id"]) .question-card {
+        padding: 18px !important;
+    }
+
+    body:has(form input[name="course_offering_id"]) .btn-lg {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    body:has(form input[name="course_offering_id"]) .navbar-brand {
+        font-size: 14px;
+    }
+
+    body:has(form input[name="course_offering_id"]) .navbar .btn {
+        font-size: 12px;
+        padding: 6px 9px;
+    }
+
+    body:has(form input[name="course_offering_id"]) .card {
+        padding: 18px !important;
+    }
+
+    body:has(form input[name="course_offering_id"]) .question-card {
+        padding: 15px !important;
+    }
+}
+/* =========================================================
+   STUDENT FAULTY FEEDBACK - GLASS / FROSTED THEME
+   ========================================================= */
+
+/* Page background */
+body:has(.faulty-feedback-page) {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.30),
+            rgba(0, 0, 0, 0.30)
+        ),
+        url("../campus-background.jpg") center center / cover fixed no-repeat !important;
+
+    color: #ffffff !important;
+}
+
+/* Navbar */
+body:has(.faulty-feedback-page) .navbar {
+    background: rgba(0, 0, 0, 0.35) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Main glass container/card */
+body:has(.faulty-feedback-page) .card {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 18px !important;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.20) !important;
+    color: #ffffff !important;
+}
+
+/* Card header */
+body:has(.faulty-feedback-page) .card-header {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+}
+
+/* Form controls */
+body:has(.faulty-feedback-page) .form-control,
+body:has(.faulty-feedback-page) .form-select,
+body:has(.faulty-feedback-page) textarea,
+body:has(.faulty-feedback-page) input {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 10px !important;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Input focus */
+body:has(.faulty-feedback-page) .form-control:focus,
+body:has(.faulty-feedback-page) .form-select:focus,
+body:has(.faulty-feedback-page) textarea:focus,
+body:has(.faulty-feedback-page) input:focus {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+
+    border-color: #facc15 !important;
+
+    box-shadow:
+        0 0 0 0.2rem rgba(250, 204, 21, 0.18) !important;
+}
+
+/* Placeholder */
+body:has(.faulty-feedback-page) input::placeholder,
+body:has(.faulty-feedback-page) textarea::placeholder {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Labels and headings */
+body:has(.faulty-feedback-page) label,
+body:has(.faulty-feedback-page) h1,
+body:has(.faulty-feedback-page) h2,
+body:has(.faulty-feedback-page) h3,
+body:has(.faulty-feedback-page) h4,
+body:has(.faulty-feedback-page) h5,
+body:has(.faulty-feedback-page) h6,
+body:has(.faulty-feedback-page) strong {
+    color: #ffffff !important;
+}
+
+/* Muted text */
+body:has(.faulty-feedback-page) .text-muted,
+body:has(.faulty-feedback-page) .muted {
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Yellow primary buttons */
+body:has(.faulty-feedback-page) .btn-primary {
+    background: #facc15 !important;
+    border-color: #facc15 !important;
+    color: #111827 !important;
+
+    border-radius: 10px !important;
+    font-weight: 600;
+}
+
+body:has(.faulty-feedback-page) .btn-primary:hover {
+    background: #fde047 !important;
+    border-color: #fde047 !important;
+    color: #111827 !important;
+}
+
+/* Glass outline buttons */
+body:has(.faulty-feedback-page) .btn-outline-light {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.40) !important;
+    color: #ffffff !important;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+body:has(.faulty-feedback-page) .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+}
+
+/* Danger button */
+body:has(.faulty-feedback-page) .btn-danger {
+    background: rgba(220, 38, 38, 0.65) !important;
+    border-color: rgba(248, 113, 113, 0.70) !important;
+    color: #ffffff !important;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Alerts */
+body:has(.faulty-feedback-page) .alert {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+
+    border-radius: 14px !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Tables */
+body:has(.faulty-feedback-page) .table {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: #ffffff !important;
+    color: #ffffff !important;
+    background: transparent !important;
+}
+
+body:has(.faulty-feedback-page) .table th {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+body:has(.faulty-feedback-page) .table td {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Radio / checkbox */
+body:has(.faulty-feedback-page) input[type="radio"],
+body:has(.faulty-feedback-page) input[type="checkbox"] {
+    accent-color: #facc15;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    body:has(.faulty-feedback-page) .card {
+        border-radius: 14px !important;
+    }
+
+    body:has(.faulty-feedback-page) .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+/* ============================================================
+   STUDENT PROGRAM FEEDBACK
+   GLASS / FROSTED CAMPUS THEME
+   ============================================================ */
+
+body:has(.program-page) {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.30),
+            rgba(0, 0, 0, 0.30)
+        ),
+        url("../campus-background.jpg")
+        center center / cover fixed no-repeat !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ============================================================
+   MAIN PAGE
+   ============================================================ */
+
+body:has(.program-page) .program-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 15px 50px;
+}
+
+
+/* ============================================================
+   FEEDBACK HEADER
+   ============================================================ */
+
+body:has(.program-page) .feedback-header {
+    background: rgba(255, 255, 255, 0.11) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    border-radius: 18px !important;
+    padding: 24px;
+    margin-bottom: 20px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+body:has(.program-page) .feedback-header h1 {
+    color: #ffffff !important;
+}
+
+body:has(.program-page) .feedback-header p {
+    color: rgba(255, 255, 255, 0.78) !important;
+}
+
+
+/* ============================================================
+   STUDENT INFORMATION
+   ============================================================ */
+
+body:has(.program-page) .student-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+body:has(.program-page) .info-box {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.20) !important;
+    border-radius: 12px !important;
+    padding: 12px 15px;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    transition: 0.2s ease;
+}
+
+body:has(.program-page) .info-box:hover {
+    background: rgba(255, 255, 255, 0.13) !important;
+    border-color: rgba(255, 255, 255, 0.32) !important;
+}
+
+body:has(.program-page) .info-label {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+
+body:has(.program-page) .info-value {
+    color: #ffffff !important;
+}
+
+
+/* ============================================================
+   QUESTION CARDS
+   ============================================================ */
+
+body:has(.program-page) .question-card {
+    background: rgba(255, 255, 255, 0.11) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 16px !important;
+    padding: 20px;
+    margin-bottom: 15px;
+
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    transition: 0.2s ease;
+}
+
+body:has(.program-page) .question-card:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+body:has(.program-page) .question-number {
+    color: #facc15 !important;
+}
+
+body:has(.program-page) .question-text {
+    color: #ffffff !important;
+}
+
+body:has(.program-page) .required-star {
+    color: #f87171 !important;
+}
+
+
+/* ============================================================
+   RATING OPTIONS
+   ============================================================ */
+
+body:has(.program-page) .rating-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+body:has(.program-page) .rating-option {
+    position: relative;
+    flex: 1 1 120px;
+}
+
+body:has(.program-page) .rating-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+body:has(.program-page) .rating-option label {
+    display: block;
+    text-align: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 11px !important;
+
+    padding: 12px 10px;
+
+    cursor: pointer;
+
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+
+    transition: 0.2s ease;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+body:has(.program-page) .rating-option label:hover {
+    border-color: rgba(250, 204, 21, 0.75) !important;
+    background: rgba(250, 204, 21, 0.12) !important;
+    color: #ffffff !important;
+}
+
+body:has(.program-page) .rating-option input:checked + label {
+    border-color: #facc15 !important;
+    background: rgba(250, 204, 21, 0.20) !important;
+    color: #ffffff !important;
+
+    box-shadow:
+        0 0 0 1px rgba(250, 204, 21, 0.25),
+        0 4px 15px rgba(0, 0, 0, 0.18);
+}
+
+
+/* ============================================================
+   TEXTAREA
+   ============================================================ */
+
+body:has(.program-page) textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    color: #ffffff !important;
+
+    border-radius: 12px !important;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+body:has(.program-page) textarea.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.55) !important;
+}
+
+body:has(.program-page) textarea.form-control:focus {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+
+    border-color: #facc15 !important;
+
+    box-shadow:
+        0 0 0 0.2rem rgba(250, 204, 21, 0.15) !important;
+}
+
+
+/* ============================================================
+   SUBMIT SECTION
+   ============================================================ */
+
+body:has(.program-page) .submit-section {
+    background: rgba(255, 255, 255, 0.11) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    border-radius: 16px !important;
+
+    padding: 20px;
+    margin-top: 20px;
+
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+body:has(.program-page) .submit-section strong {
+    color: #ffffff !important;
+}
+
+body:has(.program-page) .submit-section .text-muted {
+    color: rgba(255, 255, 255, 0.68) !important;
+}
+
+
+/* ============================================================
+   YELLOW BUTTON
+   ============================================================ */
+
+body:has(.program-page) .submit-section .btn-primary,
+body:has(.program-page) .submitted-card .btn-primary {
+    background: #facc15 !important;
+    border-color: #facc15 !important;
+    color: #111827 !important;
+
+    font-weight: 700;
+
+    border-radius: 10px !important;
+
+    transition: 0.2s ease;
+}
+
+body:has(.program-page) .submit-section .btn-primary:hover,
+body:has(.program-page) .submitted-card .btn-primary:hover {
+    background: #fde047 !important;
+    border-color: #fde047 !important;
+    color: #111827 !important;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 18px rgba(250, 204, 21, 0.25);
+}
+
+
+/* ============================================================
+   ALREADY SUBMITTED CARD
+   ============================================================ */
+
+body:has(.program-page) .submitted-card {
+    background: rgba(255, 255, 255, 0.11) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+
+    border-radius: 18px !important;
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+body:has(.program-page) .submitted-card h3 {
+    color: #ffffff !important;
+}
+
+body:has(.program-page) .submitted-card .text-muted {
+    color: rgba(255, 255, 255, 0.70) !important;
+}
+
+
+/* ============================================================
+   ALERTS
+   ============================================================ */
+
+body:has(.program-page) .alert {
+    border-radius: 12px !important;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+body:has(.program-page) .alert-success {
+    background: rgba(25, 135, 84, 0.20) !important;
+    border: 1px solid rgba(25, 135, 84, 0.50) !important;
+    color: #d1fae5 !important;
+}
+
+body:has(.program-page) .alert-danger {
+    background: rgba(220, 53, 69, 0.20) !important;
+    border: 1px solid rgba(220, 53, 69, 0.50) !important;
+    color: #fecaca !important;
+}
+
+body:has(.program-page) .alert-warning {
+    background: rgba(250, 204, 21, 0.15) !important;
+    border: 1px solid rgba(250, 204, 21, 0.50) !important;
+    color: #fef3c7 !important;
+}
+
+
+/* ============================================================
+   CLOSE BUTTON
+   ============================================================ */
+
+body:has(.program-page) .btn-close {
+    filter: invert(1);
+    opacity: 0.8;
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    body:has(.program-page) .program-page {
+        padding: 20px 10px 40px;
+    }
+
+    body:has(.program-page) .feedback-header {
+        padding: 18px;
+    }
+
+    body:has(.program-page) .student-info {
+        grid-template-columns: 1fr;
+    }
+
+    body:has(.program-page) .question-card {
+        padding: 16px;
+    }
+
+    body:has(.program-page) .rating-options {
+        flex-direction: column;
+    }
+
+    body:has(.program-page) .rating-option {
+        flex-basis: auto;
+    }
+
+    body:has(.program-page) .submit-section {
+        padding: 16px;
+    }
+
+    body:has(.program-page) .submit-section .btn {
+        width: 100%;
+    }
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    body:has(.program-page) .program-page {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    body:has(.program-page) .feedback-header {
+        padding: 15px;
+    }
+
+    body:has(.program-page) .feedback-header h1 {
+        font-size: 22px;
+    }
+
+    body:has(.program-page) .question-card {
+        padding: 14px;
+    }
+
+    body:has(.program-page) .question-text {
+        font-size: 15px;
+    }
+
+    body:has(.program-page) .info-box {
+        padding: 11px 13px;
+    }
+}
+/* ============================================================
+   PROGRAM FEEDBACK - ALREADY SUBMITTED
+   GLASS DESIGN ONLY
+   ============================================================ */
+
+body:has(.program-page) .submitted-card {
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+
+    border-radius: 20px !important;
+
+    padding: 40px 25px !important;
+
+    text-align: center;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.25) !important;
+
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+}
+
+
+/* Heading */
+
+body:has(.program-page) .submitted-card h3 {
+    color: #ffffff !important;
+
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+
+/* Description and submitted date */
+
+body:has(.program-page) .submitted-card .text-muted {
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+
+
+/* Submitted date */
+
+body:has(.program-page) .submitted-card strong {
+    color: #ffffff !important;
+}
+
+
+/* ============================================================
+   SUBMITTED ICON
+   ============================================================ */
+
+body:has(.program-page) .submitted-icon {
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 42px;
+
+    background: rgba(34, 197, 94, 0.18) !important;
+
+    border: 1px solid rgba(74, 222, 128, 0.45);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.20);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* ============================================================
+   BACK TO DASHBOARD BUTTON
+   ============================================================ */
+
+body:has(.program-page) .submitted-card .btn-primary {
+    background: #facc15 !important;
+
+    border: 1px solid #facc15 !important;
+
+    color: #111827 !important;
+
+    font-weight: 700;
+
+    border-radius: 10px !important;
+
+    padding: 10px 22px;
+
+    transition: all 0.2s ease;
+}
+
+body:has(.program-page) .submitted-card .btn-primary:hover {
+    background: #fde047 !important;
+
+    border-color: #fde047 !important;
+
+    color: #111827 !important;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(250, 204, 21, 0.25);
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    body:has(.program-page) .submitted-card {
+        padding: 30px 18px !important;
+
+        border-radius: 16px !important;
+    }
+
+    body:has(.program-page) .submitted-card h3 {
+        font-size: 22px;
+    }
+
+    body:has(.program-page) .submitted-icon {
+        width: 60px;
+        height: 60px;
+
+        font-size: 36px;
+    }
+
+    body:has(.program-page) .submitted-card .btn-primary {
+        width: 100%;
+    }
+}
+/* ============================================================
+   PROGRAM FEEDBACK - FINAL GLASS OVERRIDE
+   ============================================================ */
+
+/* Campus background */
+html body:has(.program-page) {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.28),
+            rgba(0, 0, 0, 0.28)
+        ),
+        url("../campus-background.jpg")
+        center center / cover fixed no-repeat !important;
+
+    color: #ffffff !important;
+}
+
+
+/* Main header glass */
+html body:has(.program-page) .feedback-header {
+    background: rgba(255, 255, 255, 0.10) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+
+    border-radius: 20px !important;
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.25) !important;
+
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+}
+
+
+/* Student information boxes */
+html body:has(.program-page) .info-box {
+    background: rgba(255, 255, 255, 0.08) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    border-radius: 12px !important;
+
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+}
+
+
+/* Question cards */
+html body:has(.program-page) .question-card {
+    background: rgba(255, 255, 255, 0.10) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+
+    border-radius: 18px !important;
+
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.25) !important;
+
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+}
+
+
+/* Question text */
+html body:has(.program-page) .question-text {
+    color: #ffffff !important;
+}
+
+html body:has(.program-page) .question-number {
+    color: #facc15 !important;
+}
+
+
+/* Rating buttons */
+html body:has(.program-page) .rating-option label {
+    background: rgba(255, 255, 255, 0.07) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    color: #ffffff !important;
+
+    border-radius: 12px !important;
+
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+
+html body:has(.program-page) .rating-option label:hover {
+    background: rgba(250, 204, 21, 0.12) !important;
+
+    border-color: #facc15 !important;
+}
+
+
+/* Selected rating */
+html body:has(.program-page)
+.rating-option input:checked + label {
+
+    background: rgba(250, 204, 21, 0.22) !important;
+
+    border: 1px solid #facc15 !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        0 0 15px rgba(250, 204, 21, 0.18) !important;
+}
+
+
+/* Text area */
+html body:has(.program-page) textarea.form-control {
+
+    background: rgba(255, 255, 255, 0.07) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    color: #ffffff !important;
+
+    border-radius: 12px !important;
+
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+
+html body:has(.program-page) textarea.form-control:focus {
+
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    border-color: #facc15 !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        0 0 0 3px rgba(250, 204, 21, 0.15) !important;
+}
+
+
+/* ============================================================
+   PROGRAM FEEDBACK - GLASS / FROSTED THEME
+   ============================================================ */
+
+/* Campus background */
+body:has(.program-page) {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.28),
+            rgba(0, 0, 0, 0.28)
+        ),
+        url("../campus-background.jpg") center center / cover fixed no-repeat !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ============================================================
+   MAIN FEEDBACK HEADER
+   ============================================================ */
+
+body:has(.program-page) .feedback-header {
+    background: rgba(255, 255, 255, 0.10) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+
+    border-radius: 20px !important;
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.25) !important;
+
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+}
+
+
+/* ============================================================
+   STUDENT INFORMATION
+   ============================================================ */
+
+body:has(.program-page) .info-box {
+    background: rgba(255, 255, 255, 0.08) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    border-radius: 12px !important;
+
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+}
+
+
+/* ============================================================
+   QUESTION CARDS
+   ============================================================ */
+
+body:has(.program-page) .question-card {
+    background: rgba(255, 255, 255, 0.10) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+
+    border-radius: 18px !important;
+
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.25) !important;
+
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+}
+
+
+/* Question text */
+body:has(.program-page) .question-text {
+    color: #ffffff !important;
+}
+
+
+/* Question number */
+body:has(.program-page) .question-number {
+    color: #facc15 !important;
+}
+
+
+/* ============================================================
+   RATING BUTTONS
+   ============================================================ */
+
+body:has(.program-page) .rating-option label {
+    background: rgba(255, 255, 255, 0.07) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    color: #ffffff !important;
+
+    border-radius: 12px !important;
+
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+
+/* Rating hover */
+body:has(.program-page) .rating-option label:hover {
+    background: rgba(250, 204, 21, 0.12) !important;
+
+    border-color: #facc15 !important;
+}
+
+
+/* Selected rating */
+body:has(.program-page) .rating-option input:checked + label {
+    background: rgba(250, 204, 21, 0.22) !important;
+
+    border: 1px solid #facc15 !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        0 0 15px rgba(250, 204, 21, 0.18) !important;
+}
+
+
+/* ============================================================
+   TEXT AREA
+   ============================================================ */
+
+body:has(.program-page) textarea.form-control {
+    background: rgba(255, 255, 255, 0.07) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    color: #ffffff !important;
+
+    border-radius: 12px !important;
+
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+
+/* Textarea placeholder */
+body:has(.program-page) textarea.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.60) !important;
+}
+
+
+/* Textarea focus */
+body:has(.program-page) textarea.form-control:focus {
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    border-color: #facc15 !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        0 0 0 3px rgba(250, 204, 21, 0.15) !important;
+}
+
+
+/* ============================================================
+   ALREADY SUBMITTED CARD
+   ============================================================ */
+
+body:has(.program-page) .submitted-card {
+    background: rgba(255, 255, 255, 0.11) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+
+    border-radius: 20px !important;
+
+    padding: 40px 25px !important;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.28) !important;
+
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+}
+
+
+/* Submitted heading */
+body:has(.program-page) .submitted-card h3 {
+    color: #ffffff !important;
+
+    font-weight: 700 !important;
+}
+
+
+/* Submitted text */
+body:has(.program-page) .submitted-card .text-muted {
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+
+
+/* Submitted date */
+body:has(.program-page) .submitted-card strong {
+    color: #ffffff !important;
+}
+
+
+/* ============================================================
+   SUBMITTED ICON
+   ============================================================ */
+
+body:has(.program-page) .submitted-icon {
+    width: 72px;
+
+    height: 72px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 42px;
+
+    background: rgba(34, 197, 94, 0.18) !important;
+
+    border: 1px solid rgba(74, 222, 128, 0.45) !important;
+
+    border-radius: 18px !important;
+
+    backdrop-filter: blur(10px) !important;
+
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+
+/* ============================================================
+   BACK TO DASHBOARD BUTTON
+   ============================================================ */
+
+body:has(.program-page) .submitted-card .btn-primary {
+    background: #facc15 !important;
+
+    border: 1px solid #facc15 !important;
+
+    color: #111827 !important;
+
+    font-weight: 700 !important;
+
+    border-radius: 10px !important;
+
+    padding: 10px 22px !important;
+}
+
+
+/* Back button hover */
+body:has(.program-page) .submitted-card .btn-primary:hover {
+    background: #fde047 !important;
+
+    border-color: #fde047 !important;
+
+    color: #111827 !important;
+
+    transform: translateY(-2px);
+}
+
+
+/* ============================================================
+   SUBMIT SECTION
+   ============================================================ */
+
+body:has(.program-page) .submit-section {
+    background: rgba(255, 255, 255, 0.10) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+
+    border-radius: 18px !important;
+
+    backdrop-filter: blur(18px) !important;
+
+    -webkit-backdrop-filter: blur(18px) !important;
+}
+
+
+/* ============================================================
+   SUBMIT BUTTON
+   ============================================================ */
+
+body:has(.program-page) .submit-section .btn-primary {
+    background: #facc15 !important;
+
+    border-color: #facc15 !important;
+
+    color: #111827 !important;
+
+    font-weight: 700 !important;
+
+    border-radius: 10px !important;
+}
+
+
+/* Submit button hover */
+body:has(.program-page) .submit-section .btn-primary:hover {
+    background: #fde047 !important;
+
+    border-color: #fde047 !important;
+
+    color: #111827 !important;
+
+    transform: translateY(-2px);
+}
+
+
+/* ============================================================
+   ALERTS
+   ============================================================ */
+
+body:has(.program-page) .alert {
+    backdrop-filter: blur(12px) !important;
+
+    -webkit-backdrop-filter: blur(12px) !important;
+
+    border-radius: 12px !important;
+}
+
+
+/* ============================================================
+   GENERAL TEXT
+   ============================================================ */
+
+body:has(.program-page) .text-muted {
+    color: rgba(255, 255, 255, 0.70) !important;
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    body:has(.program-page) .student-info {
+        grid-template-columns: 1fr !important;
+    }
+
+    body:has(.program-page) .submitted-card {
+        padding: 30px 18px !important;
+    }
+
+    body:has(.program-page) .submitted-card .btn-primary {
+        width: 100%;
+    }
+}

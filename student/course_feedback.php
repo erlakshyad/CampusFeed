@@ -585,63 +585,433 @@ $flash = getFlash();
     >
 
     <style>
-        body {
-            background: #101217;
-            color: #f1f3f5;
+        /* =========================================================
+           COURSE FEEDBACK - FROSTED GLASS DESIGN
+           CSS ONLY
+           ========================================================= */
+
+        * {
+            box-sizing: border-box;
         }
 
+        body {
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.22),
+                    rgba(0, 0, 0, 0.38)
+                ),
+                url("../assets/campus-background.jpg")
+                center center / cover fixed no-repeat !important;
+
+            color: #ffffff !important;
+        }
+
+        /* =========================================================
+           NAVBAR
+           ========================================================= */
+
         .navbar {
-            background: #212529;
+            background: rgba(255, 255, 255, 0.10) !important;
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.20);
         }
 
         .navbar-brand,
         .nav-link {
-            color: #f1f3f5 !important;
+            color: #ffffff !important;
         }
+
+        .navbar-brand {
+            font-weight: 700;
+        }
+
+        .navbar-brand:hover {
+            color: #ffd84d !important;
+        }
+
+        .navbar span {
+            color: #ffffff !important;
+        }
+
+        /* =========================================================
+           CONTAINER
+           ========================================================= */
 
         .container {
             max-width: 1100px;
         }
 
-        .card {
-            background: #191c22;
-            border: 1px solid #343a40;
-            color: #f1f3f5;
+        /* =========================================================
+           HEADINGS
+           ========================================================= */
+
+        h1,
+        h2,
+        h3 {
+            color: #ffffff !important;
+            font-weight: 700;
         }
 
-        .question-card {
-            background: #191c22;
-            border: 1px solid #343a40;
-        }
+        /* =========================================================
+           MUTED TEXT
+           ========================================================= */
 
         .muted {
-            color: #8fa1b8;
+            color: rgba(255, 255, 255, 0.78) !important;
         }
 
-        .progress {
-            background: #343a40;
-            height: 12px;
+        /* =========================================================
+           GLASS CARDS
+           ========================================================= */
+
+        .card {
+            background: rgba(255, 255, 255, 0.11) !important;
+
+            border: 1px solid rgba(255, 255, 255, 0.28) !important;
+
+            color: #ffffff !important;
+
+            border-radius: 18px !important;
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            box-shadow:
+                0 12px 40px rgba(0, 0, 0, 0.20),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* =========================================================
+           QUESTION CARDS
+           ========================================================= */
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.075) !important;
+
+            border: 1px solid rgba(255, 255, 255, 0.23) !important;
+
+            color: #ffffff !important;
+
+            border-radius: 16px !important;
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .question-card:hover {
+            background: rgba(255, 255, 255, 0.12) !important;
+
+            border-color: rgba(255, 216, 77, 0.45) !important;
+        }
+
+        .question-card label {
+            color: #ffffff !important;
+        }
+
+        /* =========================================================
+           RADIO BUTTONS
+           ========================================================= */
+
+        .form-check-input {
+            background-color: rgba(255, 255, 255, 0.10) !important;
+
+            border: 1px solid rgba(255, 255, 255, 0.55) !important;
+
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: #ffd84d !important;
+
+            border-color: #ffd84d !important;
+        }
+
+        .form-check-input:focus {
+            border-color: #ffd84d !important;
+
+            box-shadow:
+                0 0 0 0.2rem rgba(255, 216, 77, 0.18) !important;
         }
 
         .form-check-label {
-            color: #f1f3f5;
+            color: #ffffff !important;
+
+            cursor: pointer;
         }
+
+        .form-check-label:hover {
+            color: #ffd84d !important;
+        }
+
+        /* =========================================================
+           TEXTAREA
+           ========================================================= */
 
         .form-control,
         .form-select {
-            background: #101217;
-            color: #f1f3f5;
-            border-color: #495057;
+            background: rgba(255, 255, 255, 0.08) !important;
+
+            color: #ffffff !important;
+
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+            border-radius: 12px !important;
+
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         .form-control:focus,
         .form-select:focus {
-            background: #101217;
-            color: #f1f3f5;
+            background: rgba(255, 255, 255, 0.12) !important;
+
+            color: #ffffff !important;
+
+            border-color: #ffd84d !important;
+
+            box-shadow:
+                0 0 0 0.2rem rgba(255, 216, 77, 0.15) !important;
         }
 
         .form-control::placeholder {
-            color: #8fa1b8;
+            color: rgba(255, 255, 255, 0.55) !important;
+        }
+
+        /* =========================================================
+           PROGRESS
+           ========================================================= */
+
+        .progress {
+            height: 12px !important;
+
+            background: rgba(255, 255, 255, 0.10) !important;
+
+            border: 1px solid rgba(255, 255, 255, 0.16);
+
+            border-radius: 20px !important;
+
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(
+                90deg,
+                #ffd84d,
+                #ffc107
+            ) !important;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 0 14px rgba(255, 216, 77, 0.35);
+        }
+
+        /* =========================================================
+           PRIMARY BUTTON
+           ========================================================= */
+
+        .btn-primary {
+            background: #ffd84d !important;
+
+            border-color: #ffd84d !important;
+
+            color: #171717 !important;
+
+            font-weight: 700;
+
+            border-radius: 12px !important;
+
+            box-shadow:
+                0 6px 18px rgba(255, 216, 77, 0.18);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: #ffe477 !important;
+
+            border-color: #ffe477 !important;
+
+            color: #111111 !important;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 26px rgba(255, 216, 77, 0.25);
+        }
+
+        /* =========================================================
+           DASHBOARD BUTTON
+           ========================================================= */
+
+        .btn-outline-light {
+            color: #ffffff !important;
+
+            border-color: rgba(255, 255, 255, 0.50) !important;
+
+            border-radius: 10px !important;
+        }
+
+        .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.14) !important;
+
+            border-color: #ffffff !important;
+
+            color: #ffffff !important;
+        }
+
+        /* =========================================================
+           LOGOUT BUTTON
+           ========================================================= */
+
+        .btn-outline-danger {
+            color: #ffb3b3 !important;
+
+            border-color: rgba(255, 100, 100, 0.60) !important;
+
+            border-radius: 10px !important;
+        }
+
+        .btn-outline-danger:hover {
+            background: rgba(220, 53, 69, 0.18) !important;
+
+            border-color: #ff7777 !important;
+
+            color: #ffffff !important;
+        }
+
+        /* =========================================================
+           ALERTS
+           ========================================================= */
+
+        .alert {
+            border-radius: 14px !important;
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .alert-danger {
+            background: rgba(220, 53, 69, 0.18) !important;
+
+            border: 1px solid rgba(255, 120, 120, 0.35) !important;
+
+            color: #ffffff !important;
+        }
+
+        .alert-success {
+            background: rgba(25, 135, 84, 0.20) !important;
+
+            border: 1px solid rgba(100, 220, 160, 0.35) !important;
+
+            color: #ffffff !important;
+        }
+
+        /* =========================================================
+           REQUIRED STAR
+           ========================================================= */
+
+        .text-danger {
+            color: #ff9999 !important;
+        }
+
+        /* =========================================================
+           RATING SCALE
+           ========================================================= */
+
+        small.muted {
+            color: rgba(255, 255, 255, 0.62) !important;
+        }
+
+        /* =========================================================
+           MOBILE
+           ========================================================= */
+
+        @media (max-width: 768px) {
+
+            .navbar .container-fluid {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+            }
+
+            .navbar-brand {
+                font-size: 15px;
+            }
+
+            .navbar .d-flex > span {
+                display: none;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+
+            .card {
+                border-radius: 15px !important;
+            }
+
+            .question-card {
+                padding: 18px !important;
+            }
+
+            .btn-lg {
+                width: 100%;
+            }
+        }
+
+        /* =========================================================
+           SMALL MOBILE
+           ========================================================= */
+
+        @media (max-width: 480px) {
+
+            .navbar-brand {
+                font-size: 14px;
+            }
+
+            .navbar .btn {
+                font-size: 12px;
+                padding: 6px 9px;
+            }
+
+            .container {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .card {
+                padding: 18px !important;
+            }
+
+            .question-card {
+                padding: 15px !important;
+            }
         }
     </style>
 </head>

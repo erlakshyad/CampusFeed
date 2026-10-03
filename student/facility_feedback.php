@@ -13,10 +13,6 @@ $user = currentUser();
 |--------------------------------------------------------------------------
 | Flash message
 |--------------------------------------------------------------------------
-|
-| A successful submission redirects back to this same page.
-| The flash message is then displayed here.
-|
 */
 
 $flash = getFlash();
@@ -25,13 +21,6 @@ $flash = getFlash();
 |--------------------------------------------------------------------------
 | Load Student Profile
 |--------------------------------------------------------------------------
-|
-| STUDENTS
-|    ↓
-| SECTIONS
-|    ↓
-| DEPARTMENTS
-|
 */
 
 $studentStmt = $pdo->prepare("
@@ -151,19 +140,278 @@ if (!$activation) {
 
     <style>
 
+        /* =========================================================
+           BODY
+           ========================================================= */
+
         body {
-            background: #0f172a;
-            color: #e2e8f0;
+
+            margin: 0;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.30),
+                    rgba(0, 0, 0, 0.30)
+                ),
+                url("../assets/campus-background.jpg")
+                center center / cover fixed no-repeat !important;
+
+            color: #ffffff !important;
+
+            min-height: 100vh;
         }
 
+
+        /* =========================================================
+           STUDENT NAVBAR
+           SAME GLASS DESIGN AS COURSE FEEDBACK
+           ========================================================= */
+
+        .student-navbar {
+
+            width: 100%;
+
+            min-height: 60px;
+
+            background:
+                rgba(255, 255, 255, 0.16) !important;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.25) !important;
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            box-shadow:
+                0 4px 18px rgba(0, 0, 0, 0.12);
+
+            color: #ffffff !important;
+
+            position: relative;
+
+            z-index: 1000;
+        }
+
+
+        .student-navbar-inner {
+
+            width: 100%;
+
+            min-height: 60px;
+
+            padding:
+                0 28px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .student-brand {
+
+            color: #ffffff !important;
+
+            text-decoration: none;
+
+            font-size: 21px;
+
+            font-weight: 700;
+        }
+
+
+        .student-brand:hover {
+
+            color: #ffffff !important;
+        }
+
+
+        .student-nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #ffffff;
+        }
+
+
+        .student-nav-links span {
+
+            color: #ffffff !important;
+
+            margin-right: 4px;
+        }
+
+
+        .student-nav-links a {
+
+            color: #ffffff !important;
+
+            text-decoration: none;
+
+            padding:
+                7px 13px;
+
+            border-radius: 10px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.30);
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            transition:
+                0.2s ease;
+        }
+
+
+        .student-nav-links a:hover {
+
+            background:
+                rgba(255, 255, 255, 0.18);
+
+            border-color:
+                rgba(255, 255, 255, 0.50);
+
+            color: #ffffff !important;
+        }
+
+
+        .student-nav-links .logout-link {
+
+            border-color:
+                rgba(248, 113, 113, 0.65);
+
+            color:
+                #fecaca !important;
+
+            background:
+                rgba(248, 113, 113, 0.05);
+        }
+
+
+        .student-nav-links .logout-link:hover {
+
+            background:
+                rgba(248, 113, 113, 0.15);
+
+            color:
+                #ffffff !important;
+        }
+
+
+        /* =========================================================
+           NO ACTIVE FEEDBACK CARD
+           ========================================================= */
+
         .message-card {
+
             max-width: 650px;
+
             margin: 80px auto;
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 18px;
+
             padding: 40px;
+
+            background:
+                rgba(255, 255, 255, 0.10);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.25);
+
+            border-radius: 20px;
+
             text-align: center;
+
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+
+            box-shadow:
+                0 10px 35px
+                rgba(0, 0, 0, 0.25);
+
+            color: #ffffff;
+        }
+
+
+        .message-card h2 {
+
+            color: #ffffff;
+        }
+
+
+        .message-card .text-secondary {
+
+            color:
+                rgba(255, 255, 255, 0.75) !important;
+        }
+
+
+        .message-card .btn-primary {
+
+            background:
+                #facc15 !important;
+
+            border-color:
+                #facc15 !important;
+
+            color:
+                #111827 !important;
+
+            font-weight: 600;
+
+            border-radius: 10px;
+        }
+
+
+        .message-card .btn-primary:hover {
+
+            background:
+                #fde047 !important;
+
+            border-color:
+                #fde047 !important;
+        }
+
+
+        /* =========================================================
+           MOBILE NAVBAR
+           ========================================================= */
+
+        @media (max-width: 600px) {
+
+            .student-navbar-inner {
+
+                padding:
+                    0 14px;
+            }
+
+            .student-brand {
+
+                font-size: 17px;
+            }
+
+            .student-nav-links {
+
+                gap: 5px;
+            }
+
+            .student-nav-links span {
+
+                display: none;
+            }
+
+            .student-nav-links a {
+
+                padding:
+                    6px 9px;
+
+                font-size: 13px;
+            }
         }
 
     </style>
@@ -172,28 +420,81 @@ if (!$activation) {
 
 <body>
 
-    <div class="container">
 
-        <div class="message-card">
+<!-- =============================================================
+     STUDENT NAVBAR
+     ============================================================= -->
 
-            <h2 class="mb-3">
-                Facility Feedback
-            </h2>
+<nav class="student-navbar">
 
-            <p class="text-secondary mb-4">
-                There is currently no active Institute Facility Feedback
-                form available.
-            </p>
+    <div class="student-navbar-inner">
+
+        <a
+            href="<?= e(BASE_URL) ?>/student/dashboard.php"
+            class="student-brand">
+
+            CampusFeed - Student
+
+        </a>
+
+
+        <div class="student-nav-links">
+
+            <span>
+                Student
+            </span>
+
 
             <a
-                href="<?= e(BASE_URL) ?>/student/dashboard.php"
-                class="btn btn-primary">
-                Back to Dashboard
+                href="<?= e(BASE_URL) ?>/student/dashboard.php">
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="<?= e(BASE_URL) ?>/logout.php"
+                class="logout-link">
+
+                Logout
+
             </a>
 
         </div>
 
     </div>
+
+</nav>
+
+
+<div class="container">
+
+    <div class="message-card">
+
+        <h2 class="mb-3">
+            Facility Feedback
+        </h2>
+
+        <p class="text-secondary mb-4">
+
+            There is currently no active Institute Facility Feedback
+            form available.
+
+        </p>
+
+        <a
+            href="<?= e(BASE_URL) ?>/student/dashboard.php"
+            class="btn btn-primary">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
 
 </body>
 
@@ -207,11 +508,6 @@ if (!$activation) {
 |--------------------------------------------------------------------------
 | Check Existing Submission
 |--------------------------------------------------------------------------
-|
-| Facility feedback is submitted once per student per activation.
-|
-| course_offering_id IS NULL identifies this as non-course feedback.
-|
 */
 
 $existingStmt = $pdo->prepare("
@@ -418,12 +714,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $selectedOption =
                 $answers[$questionId] ?? '';
 
-            /*
-            |--------------------------------------------------------------------------
-            | Required Rating
-            |--------------------------------------------------------------------------
-            */
-
             if (
                 $isRequired &&
                 $selectedOption === ''
@@ -434,12 +724,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 continue;
             }
-
-            /*
-            |--------------------------------------------------------------------------
-            | Validate Selected Option
-            |--------------------------------------------------------------------------
-            */
 
             if ($selectedOption !== '') {
 
@@ -521,10 +805,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             |--------------------------------------------------------------------------
             | Re-check Duplicate Before Insert
             |--------------------------------------------------------------------------
-            |
-            | This protects against duplicate submissions caused by
-            | multiple requests/tabs.
-            |
             */
 
             $duplicateStmt = $pdo->prepare("
@@ -726,16 +1006,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $pdo->commit();
 
-            /*
-            |--------------------------------------------------------------------------
-            | Success Notification
-            |--------------------------------------------------------------------------
-            |
-            | The message survives the redirect and is displayed
-            | at the top of this same Facility Feedback page.
-            |
-            */
-
             setFlash(
                 'success',
                 'Facility feedback submitted successfully. Thank you for your feedback.'
@@ -789,78 +1059,402 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <style>
 
+        /* =========================================================
+           BODY
+           ========================================================= */
+
         body {
-            background: #0f172a;
-            color: #e2e8f0;
+
+            margin: 0;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.30),
+                    rgba(0, 0, 0, 0.30)
+                ),
+                url("../assets/campus-background.jpg")
+                center center / cover fixed no-repeat !important;
+
+            color: #ffffff !important;
+
+            min-height: 100vh;
         }
 
-        .feedback-container {
-            max-width: 1050px;
-            margin: 35px auto;
+
+        /* =========================================================
+           STUDENT NAVBAR
+           SAME DESIGN AS COURSE FEEDBACK
+           ========================================================= */
+
+        .student-navbar {
+
+            width: 100%;
+
+            min-height: 60px;
+
+            background:
+                rgba(255, 255, 255, 0.16) !important;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.25) !important;
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            box-shadow:
+                0 4px 18px rgba(0, 0, 0, 0.12);
+
+            color: #ffffff !important;
+
+            position: relative;
+
+            z-index: 1000;
         }
 
-        .feedback-card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 18px;
+
+        .student-navbar-inner {
+
+            width: 100%;
+
+            min-height: 60px;
+
+            padding:
+                0 28px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
         }
 
-        .student-info {
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 18px;
-        }
 
-        .question-card {
-            background: #111827;
-            border: 1px solid #374151;
-            border-radius: 14px;
-            padding: 22px;
-            margin-bottom: 16px;
-        }
+        .student-brand {
 
-        .question-number {
-            color: #60a5fa;
+            color: #ffffff !important;
+
+            text-decoration: none;
+
+            font-size: 21px;
+
             font-weight: 700;
         }
 
-        .required {
-            color: #f87171;
+
+        .student-brand:hover {
+
+            color: #ffffff !important;
         }
 
+
+        .student-nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #ffffff;
+        }
+
+
+        .student-nav-links span {
+
+            color: #ffffff !important;
+
+            margin-right: 4px;
+        }
+
+
+        .student-nav-links a {
+
+            color: #ffffff !important;
+
+            text-decoration: none;
+
+            padding:
+                7px 13px;
+
+            border-radius: 10px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.30);
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            transition:
+                0.2s ease;
+        }
+
+
+        .student-nav-links a:hover {
+
+            background:
+                rgba(255, 255, 255, 0.18);
+
+            border-color:
+                rgba(255, 255, 255, 0.50);
+
+            color: #ffffff !important;
+        }
+
+
+        .student-nav-links .logout-link {
+
+            border-color:
+                rgba(248, 113, 113, 0.65);
+
+            color:
+                #fecaca !important;
+
+            background:
+                rgba(248, 113, 113, 0.05);
+        }
+
+
+        .student-nav-links .logout-link:hover {
+
+            background:
+                rgba(248, 113, 113, 0.15);
+
+            color:
+                #ffffff !important;
+        }
+
+
+        /* =========================================================
+           MAIN CONTAINER
+           ========================================================= */
+
+        .feedback-container {
+
+            max-width: 1050px;
+
+            margin: 35px auto;
+
+            padding-left: 15px;
+
+            padding-right: 15px;
+        }
+
+
+        /* =========================================================
+           PAGE TITLE
+           ========================================================= */
+
+        .feedback-container h2 {
+
+            color: #ffffff !important;
+
+            font-weight: 700;
+
+            text-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.30);
+        }
+
+
+        .feedback-container .text-secondary {
+
+            color:
+                rgba(255, 255, 255, 0.72) !important;
+        }
+
+
+        /* =========================================================
+           MAIN GLASS CARD
+           ========================================================= */
+
+        .feedback-card {
+
+            background:
+                rgba(255, 255, 255, 0.10) !important;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.25) !important;
+
+            border-radius: 20px !important;
+
+            backdrop-filter: blur(16px);
+
+            -webkit-backdrop-filter: blur(16px);
+
+            box-shadow:
+                0 10px 35px
+                rgba(0, 0, 0, 0.22);
+
+            color: #ffffff !important;
+        }
+
+
+        .feedback-card-inner {
+
+            color: #ffffff;
+        }
+
+
+        /* =========================================================
+           STUDENT INFORMATION
+           ========================================================= */
+
+        .student-info {
+
+            background:
+                rgba(255, 255, 255, 0.08) !important;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.22) !important;
+
+            border-radius: 14px;
+
+            padding: 18px;
+
+            backdrop-filter: blur(10px);
+
+            -webkit-backdrop-filter: blur(10px);
+
+            color: #ffffff !important;
+        }
+
+
+        .student-info strong {
+
+            color:
+                #facc15 !important;
+        }
+
+
+        /* =========================================================
+           FACILITY HEADING
+           ========================================================= */
+
         .facility-heading {
-            color: #f1f5f9;
+
+            color:
+                #ffffff !important;
+
             font-size: 1rem;
-            font-weight: 600;
+
+            font-weight: 700;
+
             margin-bottom: 6px;
         }
 
+
         .facility-code {
-            color: #94a3b8;
+
+            color:
+                rgba(255, 255, 255, 0.65) !important;
+
             font-size: 0.8rem;
         }
 
+
+        /* =========================================================
+           QUESTION CARD
+           ========================================================= */
+
+        .question-card {
+
+            background:
+                rgba(255, 255, 255, 0.08) !important;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.22) !important;
+
+            border-radius: 16px;
+
+            padding: 22px;
+
+            margin-bottom: 16px;
+
+            backdrop-filter: blur(12px);
+
+            -webkit-backdrop-filter: blur(12px);
+
+            box-shadow:
+                0 6px 22px
+                rgba(0, 0, 0, 0.12);
+
+            color: #ffffff !important;
+        }
+
+
+        .question-card:hover {
+
+            background:
+                rgba(255, 255, 255, 0.11) !important;
+
+            border-color:
+                rgba(255, 255, 255, 0.32) !important;
+        }
+
+
+        /* =========================================================
+           QUESTION NUMBER
+           ========================================================= */
+
+        .question-number {
+
+            color:
+                #facc15 !important;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================================
+           REQUIRED
+           ========================================================= */
+
+        .required {
+
+            color:
+                #f87171 !important;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================================
+           RATING OPTIONS
+           ========================================================= */
+
         .rating-options {
+
             display: flex;
+
             flex-wrap: wrap;
+
             gap: 8px;
+
             margin-top: 15px;
         }
 
+
         .rating-option {
+
             cursor: pointer;
         }
 
+
         .rating-option input {
+
             position: absolute;
+
             opacity: 0;
+
             pointer-events: none;
         }
 
+
         .rating-label {
+
             display: inline-flex;
+
             align-items: center;
+
             justify-content: center;
 
             min-width: 120px;
@@ -869,99 +1463,467 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             padding: 10px 14px;
 
-            border: 1px solid #475569;
+            border:
+                1px solid rgba(255, 255, 255, 0.25);
 
             border-radius: 10px;
 
-            color: #cbd5e1;
+            color:
+                rgba(255, 255, 255, 0.85);
 
-            background: #172033;
+            background:
+                rgba(255, 255, 255, 0.07);
 
             cursor: pointer;
 
             transition:
                 background-color 0.15s ease,
                 border-color 0.15s ease,
-                color 0.15s ease;
+                color 0.15s ease,
+                transform 0.15s ease;
+
+            backdrop-filter: blur(8px);
+
+            -webkit-backdrop-filter: blur(8px);
         }
+
 
         .rating-label:hover {
-            border-color: #60a5fa;
+
+            background:
+                rgba(255, 255, 255, 0.14);
+
+            border-color:
+                rgba(250, 204, 21, 0.70);
+
+            color:
+                #ffffff;
+
+            transform:
+                translateY(-1px);
         }
+
+
+        /* Selected rating */
 
         .rating-option input:checked + .rating-label {
-            background: #2563eb;
-            border-color: #60a5fa;
-            color: #ffffff;
+
+            background:
+                rgba(250, 204, 21, 0.85);
+
+            border-color:
+                #facc15;
+
+            color:
+                #111827;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 4px 15px
+                rgba(250, 204, 21, 0.20);
         }
+
+
+        /* =========================================================
+           TEXTAREA
+           ========================================================= */
 
         textarea {
-            background: #0f172a !important;
-            color: #e2e8f0 !important;
-            border-color: #475569 !important;
+
+            background:
+                rgba(255, 255, 255, 0.08) !important;
+
+            color:
+                #ffffff !important;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.25) !important;
+
+            border-radius:
+                12px !important;
+
+            backdrop-filter:
+                blur(8px);
+
+            -webkit-backdrop-filter:
+                blur(8px);
         }
+
+
+        textarea::placeholder {
+
+            color:
+                rgba(255, 255, 255, 0.60) !important;
+        }
+
 
         textarea:focus {
-            border-color: #60a5fa !important;
+
+            background:
+                rgba(255, 255, 255, 0.12) !important;
+
+            color:
+                #ffffff !important;
+
+            border-color:
+                #facc15 !important;
+
             box-shadow:
-                0 0 0 0.15rem rgba(37, 99, 235, 0.25) !important;
+                0 0 0 0.15rem
+                rgba(250, 204, 21, 0.18) !important;
         }
+
+
+        /* =========================================================
+           FORM CONTROLS
+           ========================================================= */
+
+        .form-control {
+
+            background:
+                rgba(255, 255, 255, 0.08) !important;
+
+            color:
+                #ffffff !important;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.25) !important;
+
+            border-radius:
+                10px !important;
+        }
+
+
+        .form-control::placeholder {
+
+            color:
+                rgba(255, 255, 255, 0.60) !important;
+        }
+
+
+        /* =========================================================
+           ALERTS
+           ========================================================= */
+
+        .alert {
+
+            background:
+                rgba(255, 255, 255, 0.09) !important;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.22) !important;
+
+            border-radius:
+                14px !important;
+
+            color:
+                #ffffff !important;
+
+            backdrop-filter:
+                blur(12px);
+
+            -webkit-backdrop-filter:
+                blur(12px);
+        }
+
+
+        .alert-secondary {
+
+            background:
+                rgba(255, 255, 255, 0.08) !important;
+
+            color:
+                #ffffff !important;
+        }
+
+
+        .alert-info {
+
+            background:
+                rgba(14, 165, 233, 0.14) !important;
+
+            border-color:
+                rgba(125, 211, 252, 0.35) !important;
+
+            color:
+                #ffffff !important;
+        }
+
+
+        .alert-danger {
+
+            background:
+                rgba(220, 38, 38, 0.15) !important;
+
+            border-color:
+                rgba(248, 113, 113, 0.35) !important;
+
+            color:
+                #ffffff !important;
+        }
+
+
+        .alert-success {
+
+            background:
+                rgba(22, 163, 74, 0.16) !important;
+
+            border-color:
+                rgba(74, 222, 128, 0.35) !important;
+
+            color:
+                #ffffff !important;
+        }
+
+
+        /* =========================================================
+           PRIMARY BUTTON
+           ========================================================= */
+
+        .btn-primary {
+
+            background:
+                #facc15 !important;
+
+            border-color:
+                #facc15 !important;
+
+            color:
+                #111827 !important;
+
+            font-weight:
+                700;
+
+            border-radius:
+                10px !important;
+
+            box-shadow:
+                0 4px 15px
+                rgba(250, 204, 21, 0.15);
+        }
+
+
+        .btn-primary:hover {
+
+            background:
+                #fde047 !important;
+
+            border-color:
+                #fde047 !important;
+
+            color:
+                #111827 !important;
+        }
+
+
+        /* =========================================================
+           OUTLINE BUTTONS
+           ========================================================= */
+
+        .btn-outline-light,
+        .btn-outline-secondary {
+
+            background:
+                rgba(255, 255, 255, 0.08) !important;
+
+            border-color:
+                rgba(255, 255, 255, 0.35) !important;
+
+            color:
+                #ffffff !important;
+
+            border-radius:
+                10px !important;
+
+            backdrop-filter:
+                blur(8px);
+
+            -webkit-backdrop-filter:
+                blur(8px);
+        }
+
+
+        .btn-outline-light:hover,
+        .btn-outline-secondary:hover {
+
+            background:
+                rgba(255, 255, 255, 0.18) !important;
+
+            border-color:
+                rgba(255, 255, 255, 0.55) !important;
+
+            color:
+                #ffffff !important;
+        }
+
+
+        /* =========================================================
+           SUBMIT AREA
+           ========================================================= */
 
         .submit-area {
-            position: sticky;
-            bottom: 0;
 
-            margin-top: 24px;
+            position:
+                sticky;
 
-            padding: 16px;
+            bottom:
+                0;
 
-            background: rgba(30, 41, 59, 0.97);
+            margin-top:
+                24px;
 
-            border: 1px solid #334155;
+            padding:
+                16px;
 
-            border-radius: 14px;
+            background:
+                rgba(0, 0, 0, 0.28) !important;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.22) !important;
+
+            border-radius:
+                14px;
+
+            backdrop-filter:
+                blur(16px);
+
+            -webkit-backdrop-filter:
+                blur(16px);
+
+            box-shadow:
+                0 -5px 20px
+                rgba(0, 0, 0, 0.12);
         }
+
+
+        /* =========================================================
+           FOOTER
+           ========================================================= */
+
+        .feedback-container > .text-center {
+
+            color:
+                rgba(255, 255, 255, 0.65) !important;
+        }
+
+
+        /* =========================================================
+           MOBILE
+           ========================================================= */
 
         @media (max-width: 767.98px) {
 
-            .feedback-container {
-                margin-top: 15px;
+            .student-navbar-inner {
+
+                padding:
+                    0 14px;
             }
+
+
+            .student-brand {
+
+                font-size:
+                    17px;
+            }
+
+
+            .student-nav-links {
+
+                gap:
+                    5px;
+            }
+
+
+            .student-nav-links span {
+
+                display:
+                    none;
+            }
+
+
+            .student-nav-links a {
+
+                padding:
+                    6px 9px;
+
+                font-size:
+                    13px;
+            }
+
+
+            .feedback-container {
+
+                margin-top:
+                    15px;
+
+                padding-left:
+                    12px;
+
+                padding-right:
+                    12px;
+            }
+
 
             .feedback-card {
-                border-radius: 12px;
+
+                border-radius:
+                    14px !important;
             }
+
 
             .feedback-card-inner {
-                padding: 16px !important;
+
+                padding:
+                    16px !important;
             }
+
 
             .question-card {
-                padding: 17px;
+
+                padding:
+                    17px;
+
+                border-radius:
+                    14px;
             }
+
 
             .rating-options {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
+
+                display:
+                    grid;
+
+                grid-template-columns:
+                    1fr 1fr;
             }
+
 
             .rating-label {
-                width: 100%;
-                min-width: 0;
+
+                width:
+                    100%;
+
+                min-width:
+                    0;
             }
+
 
             .submit-area {
-                position: static;
-            }
 
+                position:
+                    static;
+            }
         }
+
 
         @media (max-width: 400px) {
 
             .rating-options {
-                grid-template-columns: 1fr;
-            }
 
+                grid-template-columns:
+                    1fr;
+            }
         }
 
     </style>
@@ -970,7 +1932,56 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <body>
 
+
+<!-- =============================================================
+     STUDENT NAVBAR
+     ============================================================= -->
+
+<nav class="student-navbar">
+
+    <div class="student-navbar-inner">
+
+        <a
+            href="<?= e(BASE_URL) ?>/student/dashboard.php"
+            class="student-brand">
+
+            CampusFeed - Student
+
+        </a>
+
+
+        <div class="student-nav-links">
+
+            <span>
+                Student
+            </span>
+
+
+            <a
+                href="<?= e(BASE_URL) ?>/student/dashboard.php">
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="<?= e(BASE_URL) ?>/logout.php"
+                class="logout-link">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
 <div class="container feedback-container">
+
 
     <!-- =====================================================
          PAGE HEADER
@@ -992,14 +2003,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
 
         </div>
-
-        <a
-            href="<?= e(BASE_URL) ?>/student/dashboard.php"
-            class="btn btn-outline-light">
-
-            Dashboard
-
-        </a>
 
     </div>
 
@@ -1056,13 +2059,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     </div>
 
-                    <h3 class="text-success mb-3">
+                    <h3
+                        class="mb-3"
+                        style="color:#ffffff !important;">
 
                         Facility Feedback Submitted
 
                     </h3>
 
-                    <p class="text-secondary mb-4">
+                    <p
+                        class="text-secondary mb-4">
 
                         You have already submitted Institute Facility
                         Feedback for this feedback cycle.
@@ -1094,7 +2100,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <div class="row">
 
-                        <div class="col-12 col-md-4 mb-3 mb-md-0">
+                        <div
+                            class="col-12 col-md-4 mb-3 mb-md-0">
 
                             <strong>
                                 Student
@@ -1107,7 +2114,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
 
 
-                        <div class="col-12 col-md-4 mb-3 mb-md-0">
+                        <div
+                            class="col-12 col-md-4 mb-3 mb-md-0">
 
                             <strong>
                                 Enrollment No.
@@ -1120,7 +2128,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
 
 
-                        <div class="col-12 col-md-4">
+                        <div
+                            class="col-12 col-md-4">
 
                             <strong>
                                 Department
@@ -1201,6 +2210,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $currentFacilityId = null;
                     ?>
 
+
                     <?php foreach (
                         $questions
                         as $question
@@ -1208,11 +2218,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
                         <?php
-                        /*
-                        |--------------------------------------------------------------------------
-                        | Facility Heading
-                        |--------------------------------------------------------------------------
-                        */
 
                         $facilityId =
                             $question['facility_id'];
@@ -1224,6 +2229,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                             $currentFacilityId =
                                 $facilityId;
+
                         ?>
 
                             <div class="mt-4 mb-3">
@@ -1413,7 +2419,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <div class="alert alert-info mt-4">
 
-                        <strong>Note:</strong>
+                        <strong>
+                            Note:
+                        </strong>
 
                         Please provide your honest feedback about the
                         institute facilities.
@@ -1441,6 +2449,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 Cancel
 
                             </a>
+
 
                             <button
                                 type="submit"
@@ -1506,6 +2515,12 @@ document
     );
 
 </script>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
 
 </body>
 
