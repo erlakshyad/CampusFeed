@@ -298,68 +298,428 @@ $pageTitle = 'Reports';
     </title>
 
 
-    <!-- Bootstrap provides the basic responsive layout and components. -->
+    <!-- Bootstrap -->
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet"
     >
 
 
+    <!-- CampusFeed Global CSS -->
+    <link
+        rel="stylesheet"
+        href="<?= e(BASE_URL) ?>/assets/css/campusfeed.css"
+    >
+
+
     <style>
 
-        /*
-        |--------------------------------------------------------------
-        | CampusFeed dark theme
-        |--------------------------------------------------------------
-        */
+        /* ============================================================
+           CAMPUSFEED ADMIN REPORTS - GLASS THEME
+           Design only - no PHP/database changes
+        ============================================================ */
+
+        html,
+        body {
+            min-height: 100%;
+        }
 
         body {
-            background: #101217;
-            color: #f1f3f5;
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.48),
+                    rgba(0, 0, 0, 0.58)
+                ),
+                url("../assets/campus-background.jpg")
+                center center / cover fixed no-repeat !important;
+
+            color: #ffffff !important;
         }
+
+
+        /* ============================================================
+           NAVBAR
+        ============================================================ */
 
         .navbar {
-            background: #212529;
+            background: rgba(0, 0, 0, 0.35) !important;
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.18);
+
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.25);
         }
 
-        .card {
-            background: #191c22;
-            border: 1px solid #2b3038;
-        }
-
-        .card-header {
-            background: #21252b;
-            border-bottom: 1px solid #2b3038;
-        }
-
-        .form-select {
-            background: #21252b;
-            color: #f1f3f5;
-            border-color: #3a4049;
-        }
-
-        .form-select option {
-            background: #21252b;
-            color: #f1f3f5;
-        }
-
-        .table {
-            --bs-table-bg: #191c22;
-            --bs-table-color: #f1f3f5;
-        }
-
-        .text-muted {
-            color: #c5ccd6 !important;
-        }
-
-        .stat-number {
-            font-size: 2rem;
+        .navbar-brand {
+            color: #ffffff !important;
             font-weight: 700;
         }
+
+
+        /* ============================================================
+           PAGE CONTAINER
+        ============================================================ */
 
         .page-container {
             max-width: 1600px;
             margin: 0 auto;
+        }
+
+
+        /* ============================================================
+           GLASS CARDS
+        ============================================================ */
+
+        .card {
+            background:
+                rgba(255, 255, 255, 0.10) !important;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.20) !important;
+
+            border-radius: 18px !important;
+
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.22) !important;
+
+            color: #ffffff !important;
+
+            overflow: hidden;
+        }
+
+        .card-header {
+            background:
+                rgba(255, 255, 255, 0.08) !important;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.16) !important;
+
+            color: #ffffff !important;
+
+            padding: 16px 20px;
+        }
+
+        .card-body {
+            color: #ffffff !important;
+        }
+
+
+        /* ============================================================
+           PAGE TITLE
+        ============================================================ */
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: #ffffff !important;
+        }
+
+        .text-muted {
+            color:
+                rgba(255, 255, 255, 0.72) !important;
+        }
+
+
+        /* ============================================================
+           FORM CONTROLS
+        ============================================================ */
+
+        .form-label {
+            color: #ffffff !important;
+
+            font-weight: 600;
+        }
+
+        .form-select {
+            background:
+                rgba(0, 0, 0, 0.25) !important;
+
+            color: #ffffff !important;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.25) !important;
+
+            border-radius: 10px !important;
+
+            min-height: 45px;
+        }
+
+        .form-select:focus {
+            background:
+                rgba(0, 0, 0, 0.35) !important;
+
+            color: #ffffff !important;
+
+            border-color:
+                #ffc107 !important;
+
+            box-shadow:
+                0 0 0 0.2rem
+                rgba(255, 193, 7, 0.20) !important;
+        }
+
+        .form-select option {
+            background: #202020 !important;
+            color: #ffffff !important;
+        }
+
+
+        /* ============================================================
+           APPLY BUTTON
+        ============================================================ */
+
+        .btn-primary {
+            background:
+                #ffc107 !important;
+
+            border-color:
+                #ffc107 !important;
+
+            color:
+                #111111 !important;
+
+            font-weight: 700;
+
+            border-radius:
+                10px !important;
+
+            min-height:
+                45px;
+        }
+
+        .btn-primary:hover {
+            background:
+                #ffca2c !important;
+
+            border-color:
+                #ffca2c !important;
+
+            color:
+                #111111 !important;
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        /* ============================================================
+           SUMMARY NUMBERS
+        ============================================================ */
+
+        .stat-number {
+            font-size: 2rem;
+
+            font-weight: 700;
+
+            color:
+                #ffc107 !important;
+        }
+
+        .stat-number.text-success {
+            color:
+                #63e6be !important;
+        }
+
+
+        /* ============================================================
+           STATUS BOXES
+        ============================================================ */
+
+        .border {
+            border-color:
+                rgba(255, 255, 255, 0.18) !important;
+        }
+
+        .p-3.border.rounded {
+            background:
+                rgba(255, 255, 255, 0.06) !important;
+
+            border-radius:
+                14px !important;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .p-3.border.rounded:hover {
+            background:
+                rgba(255, 255, 255, 0.11) !important;
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        /* ============================================================
+           STATUS COLORS
+        ============================================================ */
+
+        .text-success {
+            color:
+                #63e6be !important;
+        }
+
+        .text-danger {
+            color:
+                #ff8787 !important;
+        }
+
+        .text-warning {
+            color:
+                #ffc107 !important;
+        }
+
+
+        /* ============================================================
+           TABLE
+        ============================================================ */
+
+        .table.table-dark {
+            --bs-table-bg:
+                transparent !important;
+
+            --bs-table-striped-bg:
+                rgba(255, 255, 255, 0.04) !important;
+
+            --bs-table-hover-bg:
+                rgba(255, 193, 7, 0.10) !important;
+
+            --bs-table-color:
+                #ffffff !important;
+
+            background:
+                transparent !important;
+
+            color:
+                #ffffff !important;
+        }
+
+        .table.table-dark thead {
+            background:
+                rgba(255, 255, 255, 0.08) !important;
+        }
+
+        .table.table-dark th {
+            color:
+                #ffc107 !important;
+
+            font-weight:
+                700;
+
+            border-bottom:
+                1px solid
+                rgba(255, 255, 255, 0.20) !important;
+        }
+
+        .table.table-dark td {
+            color:
+                #ffffff !important;
+
+            background:
+                transparent !important;
+
+            border-color:
+                rgba(255, 255, 255, 0.10) !important;
+        }
+
+        .table.table-dark tbody tr {
+            background:
+                transparent !important;
+
+            transition:
+                background 0.2s ease;
+        }
+
+        .table.table-dark tbody tr:hover {
+            background:
+                rgba(255, 193, 7, 0.10) !important;
+        }
+
+
+        /* ============================================================
+           TABLE RESPONSIVE AREA
+        ============================================================ */
+
+        .table-responsive {
+            border-radius:
+                0 0 18px 18px;
+        }
+
+
+        /* ============================================================
+           DASHBOARD BUTTON
+        ============================================================ */
+
+        .btn-outline-light {
+            border-color:
+                rgba(255, 255, 255, 0.45) !important;
+
+            color:
+                #ffffff !important;
+
+            border-radius:
+                9px !important;
+        }
+
+        .btn-outline-light:hover {
+            background:
+                rgba(255, 255, 255, 0.15) !important;
+
+            border-color:
+                #ffffff !important;
+        }
+
+
+        /* ============================================================
+           LOGOUT BUTTON
+        ============================================================ */
+
+        .btn-outline-danger {
+            border-radius:
+                9px !important;
+        }
+
+
+        /* ============================================================
+           MOBILE
+        ============================================================ */
+
+        @media (max-width: 768px) {
+
+            .page-container {
+                padding-left:
+                    12px;
+
+                padding-right:
+                    12px;
+            }
+
+            .stat-number {
+                font-size:
+                    1.7rem;
+            }
+
+            .card-header {
+                padding:
+                    14px 16px;
+            }
+
+            .card-body {
+                padding:
+                    16px;
+            }
+
         }
 
     </style>
