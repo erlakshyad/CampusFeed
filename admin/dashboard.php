@@ -73,9 +73,9 @@ $courseOfferingCount = (int) $pdo
     ->fetchColumn();
 
 $studentCount = (int) $pdo
-    ->query("SELECT COUNT(*) FROM STUDENTS")
+    ->query("SELECT COUNT(*) FROM USERS WHERE role = 'student'")
     ->fetchColumn();
-
+    
 $alumniCount = (int) $pdo
     ->query("SELECT COUNT(*) FROM ALUMNI")
     ->fetchColumn();
