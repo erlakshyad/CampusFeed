@@ -20,20 +20,20 @@ $user = currentUser();
 
 // Get the number of records in some important master tables.
 // These counts will later be replaced/expanded with real dashboard statistics.
-$academicYearCount = (int) $pdo
-    ->query('SELECT COUNT(*) FROM ACADEMIC_YEARS')
+$academicYearCount = (int)$pdo
+    ->query('SELECT COUNT(*) FROM `ACADEMIC_YEARS`')
     ->fetchColumn();
 
-$departmentCount = (int) $pdo
-    ->query('SELECT COUNT(*) FROM DEPARTMENTS')
+$departmentCount = (int)$pdo
+    ->query('SELECT COUNT(*) FROM `DEPARTMENTS`')
     ->fetchColumn();
 
-$courseCount = (int) $pdo
-    ->query('SELECT COUNT(*) FROM COURSES')
+$courseCount = (int)$pdo
+    ->query('SELECT COUNT(*) FROM `COURSES`')
     ->fetchColumn();
 
-$formCount = (int) $pdo
-    ->query('SELECT COUNT(*) FROM FEEDBACK_FORMS')
+$formCount = (int)$pdo
+    ->query('SELECT COUNT(*) FROM `FEEDBACK_FORMS`')
     ->fetchColumn();
 
 ?>
@@ -285,6 +285,14 @@ $formCount = (int) $pdo
                         Submissions
                     </a>
                 </div>
+                <div class="col-12 col-md-6 col-lg-4">
+    <a
+        href="<?= e(BASE_URL) ?>/admin/reports.php"
+        class="btn btn-outline-info w-100"
+    >
+        Reports & Analytics
+    </a>
+</div>
 
             </div>
 

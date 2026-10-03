@@ -1,347 +1,180 @@
 <?php
 
-// Load application configuration such as APP_NAME and BASE_URL.
+// Load application configuration.
 require_once __DIR__ . '/../config/app.php';
 
-// Load the database connection.
+// Load database connection.
 require_once __DIR__ . '/../config/database.php';
 
-// Load common helper functions such as e().
+// Load helper functions.
 require_once __DIR__ . '/../includes/functions.php';
 
 // Load session and authentication functions.
 require_once __DIR__ . '/../includes/auth.php';
 
-// Only users with the alumni role can access this page.
+// Only logged-in alumni can access this page.
 requireRole('alumni');
 
-// Get the currently logged-in user's session data.
 $user = currentUser();
+$flash = getFlash();
 
-/*
- * Get the alumni profile information.
- *
- * The database relationship is:
- *
- * USERS
- *   ↓
- * ALUMNI
- *   ↓
- * DEPARTMENTS
- *
- * We use the actual department_name column from DEPARTMENTS.
- */
-$stmt = $pdo->prepare(
-    'SELECT
-        a.alumni_id,
-        a.alumni_code,
-        a.full_name,
-        a.passing_year,
-        a.present_qualification,
-        a.present_position,
-        a.area_of_expertise,
-        a.contact_email,
-        a.contact_number,
-        a.status,
-        d.department_code,
-        d.department_name
-     FROM ALUMNI a
-     LEFT JOIN DEPARTMENTS d
-        ON d.department_id = a.department_id
-     WHERE a.user_id = ?
-     LIMIT 1'
-);
+try {
+    // 1. Fetch alumni profile details
+    $alumniStmt = $pdo->prepare(
+        'SELECT 
+            a.alumni_id,
+            a.user_id,
+            a.alumni_code,
+            a.full_name,
+            a.passing_year,
+            a.present_qualification,
+            a.present_position,
+            a.area_of_expertise,
+            d.department_name
+        FROM ALUMNI a
+        LEFT JOIN DEPARTMENTS d ON a.department_id = d.department_id
+        WHERE a.user_id = :uid
+        LIMIT 1'
+    );
+    $alumniStmt->execute([':uid' => $user['user_id']]);
+    $alumni = $alumniStmt->fetch();
 
-$stmt->execute([$user['user_id']]);
+    // 2. Fetch active Alumni feedback forms via activations
+    $formsStmt = $pdo->prepare(
+        'SELECT 
+            ffa.activation_id,
+            ff.feedback_form_id,
+            ff.title,
+            ff.description,
+            ffa.opens_at,
+            ffa.closes_at,
+            (
+                SELECT COUNT(*) 
+                FROM FEEDBACK_SUBMISSIONS fs 
+                WHERE fs.activation_id = ffa.activation_id 
+                  AND fs.submitted_by_user_id = :uid
+            ) AS has_submitted
+        FROM FEEDBACK_FORM_ACTIVATIONS ffa
+        JOIN FEEDBACK_FORMS ff ON ffa.feedback_form_id = ff.feedback_form_id
+        JOIN FEEDBACK_TYPES ft ON ff.feedback_type_id = ft.feedback_type_id
+        WHERE ft.code = "ALUMNI"
+          AND ffa.is_active = 1
+          AND NOW() BETWEEN ffa.opens_at AND ffa.closes_at
+        ORDER BY ffa.opens_at DESC'
+    );
+    $formsStmt->execute([':uid' => $user['user_id']]);
+    $availableForms = $formsStmt->fetchAll();
 
-// Get the alumni profile.
-$alumni = $stmt->fetch();
-
-// An alumni login must have a corresponding ALUMNI record.
-if (!$alumni) {
-    http_response_code(403);
-    die('Alumni profile not found.');
+} catch (PDOException $e) {
+    http_response_code(500);
+    die('Database query error: ' . htmlspecialchars($e->getMessage()));
 }
 
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <!-- Makes the dashboard responsive on mobile and desktop. -->
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Alumni Dashboard - <?= e(APP_NAME) ?>
-    </title>
-
-    <!-- Bootstrap provides the basic responsive layout. -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
-
-    <!-- CampusFeed's own global styling. -->
-    <link
-        rel="stylesheet"
-        href="<?= e(BASE_URL) ?>/assets/css/campusfeed.css"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Dashboard - <?= e(APP_NAME) ?></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="<?= e(BASE_URL) ?>/assets/css/campusfeed.css">
 </head>
 
-<body>
+<body class="bg-light">
 
-<!-- =========================================================
-     NAVIGATION BAR
-     ========================================================= -->
-
-<nav class="navbar navbar-dark bg-dark">
-
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
     <div class="container">
-
-        <a
-            class="navbar-brand"
-            href="<?= e(BASE_URL) ?>/alumni/dashboard.php"
-        >
-            <?= e(APP_NAME) ?> - Alumni
+        <a class="navbar-brand fw-bold" href="<?= e(BASE_URL) ?>/alumni/dashboard.php">
+            <?= e(APP_NAME) ?> - Alumni Portal
         </a>
-
-        <div class="d-flex align-items-center">
-
-            <!-- Display the alumni name in the navigation bar. -->
-            <span class="text-white me-3">
-                <?= e($alumni['full_name']) ?>
-            </span>
-
-            <!-- End the current session. -->
-            <a
-                href="<?= e(BASE_URL) ?>/logout.php"
-                class="btn btn-outline-light btn-sm"
-            >
-                Logout
-            </a>
-
+        <div class="navbar-nav ms-auto d-flex align-items-center gap-3">
+            <span class="text-light small"><?= e($user['email']) ?></span>
+            <a href="<?= e(BASE_URL) ?>/logout.php" class="btn btn-outline-danger btn-sm">Logout</a>
         </div>
-
     </div>
-
 </nav>
 
+<!-- MAIN CONTAINER -->
+<main class="container pb-5" style="max-width: 960px;">
 
-<!-- =========================================================
-     MAIN DASHBOARD CONTENT
-     ========================================================= -->
+    <?php if ($flash): ?>
+        <div class="alert alert-<?= e($flash['type']) ?> alert-dismissible fade show" role="alert">
+            <?= e($flash['message']) ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <?php endif; ?>
 
-<main class="container py-4">
+    <!-- PROFILE CARD -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4 class="card-title fw-bold text-dark mb-1">
+                Welcome, <?= e($alumni['full_name'] ?? 'Alumni Member') ?>!
+            </h4>
+            <p class="text-muted small mb-3">Keep your institutional records and feedback contributions up to date.</p>
 
-    <div class="mb-4">
-
-        <h1>
-            Alumni Dashboard
-        </h1>
-
-        <p class="text-muted">
-            Welcome to CampusFeed.
-        </p>
-
+            <div class="row g-3">
+                <div class="col-sm-6 col-md-3">
+                    <small class="text-muted d-block">Alumni Code</small>
+                    <strong><?= e($alumni['alumni_code'] ?? '—') ?></strong>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <small class="text-muted d-block">Department</small>
+                    <strong><?= e($alumni['department_name'] ?? '—') ?></strong>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <small class="text-muted d-block">Passing Year</small>
+                    <strong><?= e($alumni['passing_year'] ?? '—') ?></strong>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <small class="text-muted d-block">Present Role</small>
+                    <strong><?= e($alumni['present_position'] ?? '—') ?></strong>
+                </div>
+            </div>
+        </div>
     </div>
 
+    <!-- AVAILABLE FEEDBACK FORMS -->
+    <h5 class="text-secondary mb-3">Available Feedback Forms</h5>
 
-    <div class="row g-3">
+    <?php if (empty($availableForms)): ?>
+        <div class="alert alert-info">
+            There are currently no active alumni feedback forms scheduled. Please check back later.
+        </div>
+    <?php else: ?>
+        <div class="row g-3">
+            <?php foreach ($availableForms as $form): ?>
+                <div class="col-12">
+                    <div class="card shadow-sm">
+                        <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1"><?= e($form['title']) ?></h6>
+                                <p class="text-muted small mb-1"><?= e($form['description'] ?? 'Institutional alumni survey.') ?></p>
+                                <span class="badge bg-light text-secondary border small">
+                                    Closes: <?= date('d M Y, h:i A', strtotime($form['closes_at'])) ?>
+                                </span>
+                            </div>
 
-        <!-- =================================================
-             ALUMNI PROFILE
-             ================================================= -->
-
-        <div class="col-12 col-lg-7">
-
-            <div class="card shadow-sm h-100">
-
-                <div class="card-body">
-
-                    <h4 class="mb-4">
-                        Alumni Profile
-                    </h4>
-
-
-                    <!-- Alumni code -->
-                    <div class="row mb-3">
-
-                        <div class="col-sm-5">
-                            <strong>Alumni Code</strong>
-                        </div>
-
-                        <div class="col-sm-7">
-                            <?= e($alumni['alumni_code']) ?>
-                        </div>
-
-                    </div>
-
-
-                    <!-- Alumni name -->
-                    <div class="row mb-3">
-
-                        <div class="col-sm-5">
-                            <strong>Name</strong>
-                        </div>
-
-                        <div class="col-sm-7">
-                            <?= e($alumni['full_name']) ?>
-                        </div>
-
-                    </div>
-
-
-                    <!-- Department -->
-                    <div class="row mb-3">
-
-                        <div class="col-sm-5">
-                            <strong>Department</strong>
-                        </div>
-
-                        <div class="col-sm-7">
-
-                            <?php if ($alumni['department_name']): ?>
-
-                                <?= e($alumni['department_name']) ?>
-
-                                <?php if ($alumni['department_code']): ?>
-                                    (<?= e($alumni['department_code']) ?>)
+                            <div>
+                                <?php if ($form['has_submitted'] > 0): ?>
+                                    <button class="btn btn-secondary btn-sm" disabled>Already Submitted</button>
+                                <?php else: ?>
+                                    <a href="<?= e(BASE_URL) ?>/alumni/feedback.php?activation_id=<?= (int)$form['activation_id'] ?>" class="btn btn-primary btn-sm">
+                                        Fill Feedback &rarr;
+                                    </a>
                                 <?php endif; ?>
-
-                            <?php else: ?>
-
-                                Not available
-
-                            <?php endif; ?>
-
+                            </div>
                         </div>
-
                     </div>
-
-
-                    <!-- Passing year -->
-                    <div class="row mb-3">
-
-                        <div class="col-sm-5">
-                            <strong>Passing Year</strong>
-                        </div>
-
-                        <div class="col-sm-7">
-                            <?= e($alumni['passing_year']) ?>
-                        </div>
-
-                    </div>
-
-
-                    <!-- Present qualification -->
-                    <div class="row mb-3">
-
-                        <div class="col-sm-5">
-                            <strong>Present Qualification</strong>
-                        </div>
-
-                        <div class="col-sm-7">
-
-                            <?= e(
-                                $alumni['present_qualification']
-                                ?: 'Not available'
-                            ) ?>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Present position -->
-                    <div class="row mb-3">
-
-                        <div class="col-sm-5">
-                            <strong>Present Position</strong>
-                        </div>
-
-                        <div class="col-sm-7">
-
-                            <?= e(
-                                $alumni['present_position']
-                                ?: 'Not available'
-                            ) ?>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Area of expertise -->
-                    <div class="row">
-
-                        <div class="col-sm-5">
-                            <strong>Area of Expertise</strong>
-                        </div>
-
-                        <div class="col-sm-7">
-
-                            <?= e(
-                                $alumni['area_of_expertise']
-                                ?: 'Not available'
-                            ) ?>
-
-                        </div>
-
-                    </div>
-
                 </div>
-
-            </div>
-
+            <?php endforeach; ?>
         </div>
-
-
-        <!-- =================================================
-             ALUMNI FEEDBACK SECTION
-             ================================================= -->
-
-        <div class="col-12 col-lg-5">
-
-            <div class="card shadow-sm h-100">
-
-                <div class="card-body">
-
-                    <h4 class="mb-3">
-                        Alumni Feedback
-                    </h4>
-
-                    <p class="text-muted">
-                        Your alumni feedback form will appear here.
-                    </p>
-
-                    <!--
-                        This button will be connected to SFB1
-                        through the reusable feedback engine.
-                    -->
-                    <a
-                        href="#"
-                        class="btn btn-primary w-100"
-                    >
-                        Give Alumni Feedback
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
+    <?php endif; ?>
 
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

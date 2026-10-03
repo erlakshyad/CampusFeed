@@ -32,9 +32,10 @@ function requireRole($roles)
 {
     requireLogin();
 
-    $roles = (array) $roles;
+    $roles = array_map('strtolower', (array) $roles);
+    $userRole = strtolower(currentUser()['role'] ?? '');
 
-    if (!in_array(currentUser()['role'], $roles, true)) {
+    if (!in_array($userRole, $roles, true)) {
         http_response_code(403);
         die('Access denied.');
     }
@@ -42,7 +43,7 @@ function requireRole($roles)
 
 function dashboardUrlForRole($role)
 {
-    switch ($role) {
+    switch (strtolower(trim((string)$role))) {
         case 'admin':
             return '/admin/dashboard.php';
 
@@ -62,7 +63,7 @@ function dashboardUrlForRole($role)
             return '/iqac/dashboard.php';
 
         default:
-            return '/login.php';
+            return '/logout.php'; // Never redirect back to /login.php if unknown!
     }
 }
 
