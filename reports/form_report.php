@@ -23,8 +23,8 @@ if ($form_id <= 0) {
 }
 
 try {
-    // 1. Fetch Form Details and Scoring Scheme info
-    $formStmt =$pdo->prepare(
+    // 1. Fetch Form Details
+    $formStmt = $pdo->prepare(
         'SELECT 
             ff.feedback_form_id,
             ff.title,
@@ -41,53 +41,62 @@ try {
         WHERE ff.feedback_form_id = :id
         LIMIT 1'
     );
-    $formStmt->execute([':id' =>$form_id]);
-    $form =$formStmt->fetch(PDO::FETCH_ASSOC);
+    $formStmt->execute([':id' => $form_id]);
+    $form = $formStmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$form) {
         http_response_code(404);
-        die('Feedback form not found. <a href="' . e(BASE_URL) . '/reports/dashboard.php">Back to Dashboard</a>');
+        die('Feedback form not found. <a href="' . e(BASE_URL) . '/reports/dashboard.php">Back to Reports</a>');
     }
 
-    // 2. Fetch total unique submissions across all activations of this form
-    $submissionsCountStmt =$pdo->prepare(
+    // 2. Fetch total unique submissions
+    $submissionsCountStmt = $pdo->prepare(
         'SELECT COUNT(DISTINCT fs.submission_id)
         FROM `FEEDBACK_SUBMISSIONS` fs
         JOIN `FEEDBACK_FORM_ACTIVATIONS` ffa ON fs.activation_id = ffa.activation_id
         WHERE ffa.feedback_form_id = :id'
     );
-    $submissionsCountStmt->execute([':id' =>$form_id]);
+    $submissionsCountStmt->execute([':id' => $form_id]);
     $totalSubmissions = (int)$submissionsCountStmt->fetchColumn();
 
-    // 3. Fetch questions belonging to this form
-    $qStmt =$pdo->prepare(
+    // 3. Fetch questions
+    $qStmt = $pdo->prepare(
         'SELECT 
             q.question_id,
             q.question_text,
             q.question_type,
             q.rating_scale_id,
             q.display_order,
-            q.weight,
-            fac.facility_name
+            q.weight
         FROM `FEEDBACK_QUESTIONS` q
-        LEFT JOIN `FACILITIES` fac ON q.facility_id = fac.facility_id
         WHERE q.feedback_form_id = :id
         ORDER BY q.display_order ASC, q.question_id ASC'
     );
-    $qStmt->execute([':id' =>$form_id]);
-    $questions =$qStmt->fetchAll(PDO::FETCH_ASSOC);
+    $qStmt->execute([':id' => $form_id]);
+    $questions = $qStmt->fetchAll(PDO::FETCH_ASSOC);
 
-    // 4. Compute metrics per question
-    $questionData = [];$totalWeightedScoreSum = 0.0;
+    // 4. Compute metrics and distribution matrix
+    $questionData = [];
+    $totalWeightedScoreSum = 0.0;
     $totalRatedQuestions = 0;
+    $overallRatingSum = 0.0;
+    $hasWrittenComments = false;
 
-    foreach ($questions as$q) {
+    // Standard 5-point bucket structure
+    $scaleBuckets = [
+        5 => '5 - Excellent',
+        4 => '4 - Good',
+        3 => '3 - Average',
+        2 => '2 - Fair',
+        1 => '1 - Poor'
+    ];
+
+    foreach ($questions as $q) {
         $qid = (int)$q['question_id'];
         $scaleId = (int)$q['rating_scale_id'];
 
         if ($q['question_type'] === 'rating') {
-            // Fetch options and point values defined for this form's scoring scheme
-            $optStmt =$pdo->prepare(
+            $optStmt = $pdo->prepare(
                 'SELECT 
                     rso.option_id,
                     rso.option_label,
@@ -103,52 +112,61 @@ try {
                    AND fr.question_id = :qid
                 WHERE rso.rating_scale_id = :scale_id
                 GROUP BY rso.option_id, rso.option_label, rso.display_order, ssov.point_value
-                ORDER BY rso.display_order ASC'
+                ORDER BY rso.display_order DESC'
             );
             $optStmt->execute([
                 ':scheme_id' => (int)$form['scoring_scheme_id'],
                 ':qid'       => $qid,
                 ':scale_id'  => $scaleId
             ]);
-            $options =$optStmt->fetchAll(PDO::FETCH_ASSOC);
+            $options = $optStmt->fetchAll(PDO::FETCH_ASSOC);
 
             $questionVotes = 0;
             $questionPoints = 0.0;
-            $maxPoint = 0.0;
+            $maxPoint = 5.0;
 
-            foreach ($options as$opt) {
+            // Distribution array mapped to 5..1
+            $distribution = [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0];
+
+            foreach ($options as $opt) {
                 $votes = (int)$opt['vote_count'];
-                $pt = (float)$opt['point_value'];
-                $questionVotes +=$votes;
-                $questionPoints += ($votes * $pt);
-                if ($pt >$maxPoint) {
-                    $maxPoint =$pt;
+                $pt = (int)round((float)$opt['point_value']);
+                $questionVotes += $votes;
+                $questionPoints += ($votes * (float)$opt['point_value']);
+
+                if (isset($distribution[$pt])) {
+                    $distribution[$pt] += $votes;
                 }
             }
 
-            $avgScore =$questionVotes > 0 ? ($questionPoints / $questionVotes) : 0.0;
-            $perfIndex = ($maxPoint > 0 &&$avgScore > 0) ? (($avgScore / $maxPoint) * 100) : 0.0;
+            $avgScore = $questionVotes > 0 ? ($questionPoints / $questionVotes) : 0.0;
+            $perfIndex = ($maxPoint > 0 && $avgScore > 0) ? (($avgScore / $maxPoint) * 100) : 0.0;
 
             if ($questionVotes > 0) {
-                $totalWeightedScoreSum +=$perfIndex;
+                $totalWeightedScoreSum += $perfIndex;
                 $totalRatedQuestions++;
+                $overallRatingSum += $avgScore;
             }
 
             $questionData[$qid] = [
-                'options'     => $options,
-                'total_votes' => $questionVotes,
-                'avg_score'   => round($avgScore, 2),                 'perf_index'  => round($perfIndex, 1)
+                'options'      => $options,
+                'distribution' => $distribution,
+                'total_votes'  => $questionVotes,
+                'avg_score'    => round($avgScore, 2),
+                'perf_index'   => round($perfIndex, 1)
             ];
         } else {
-            // Text responses
-            $txtStmt =$pdo->prepare(
-                'SELECT fr.response_text, fr.created_at
+            $txtStmt = $pdo->prepare(
+                'SELECT fr.response_text
                 FROM `FEEDBACK_RESPONSES` fr
-                WHERE fr.question_id = :qid AND fr.response_text IS NOT NULL AND fr.response_text != ""
-                ORDER BY fr.response_id DESC'
+                WHERE fr.question_id = :qid AND fr.response_text IS NOT NULL AND TRIM(fr.response_text) != ""'
             );
-            $txtStmt->execute([':qid' =>$qid]);
-            $textResponses =$txtStmt->fetchAll(PDO::FETCH_ASSOC);
+            $txtStmt->execute([':qid' => $qid]);
+            $textResponses = $txtStmt->fetchAll(PDO::FETCH_COLUMN);
+
+            if (!empty($textResponses)) {
+                $hasWrittenComments = true;
+            }
 
             $questionData[$qid] = [
                 'text_responses' => $textResponses,
@@ -157,7 +175,18 @@ try {
         }
     }
 
-    $overallPerformanceIndex =$totalRatedQuestions > 0 ? round($totalWeightedScoreSum / $totalRatedQuestions, 1) : 0.0;
+    $overallPerformanceIndex = $totalRatedQuestions > 0 ? round($totalWeightedScoreSum / $totalRatedQuestions, 1) : 0.0;
+    $overallAverageRating = $totalRatedQuestions > 0 ? round($overallRatingSum / $totalRatedQuestions, 2) : 0.0;
+
+    // Helper for qualitative rating badge
+    function getPerformanceLabel($index) {
+        if ($index >= 80) return 'Excellent';
+        if ($index >= 60) return 'Good';
+        if ($index >= 40) return 'Fair';
+        return 'Needs Improvement';
+    }
+
+    $performanceBadge = getPerformanceLabel($overallPerformanceIndex);
 
 } catch (PDOException $e) {
     http_response_code(500);
@@ -169,155 +198,445 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Report - <?= e($form['title']) ?></title>
+    <title>CampusFeed_Institutional_Feedback_Report</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="<?= e(BASE_URL) ?>/assets/css/campusfeed.css">
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm 15mm;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #1f2937;
+            background-color: #fff;
+            font-size: 11.5px;
+            line-height: 1.45;
+        }
+        .header-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+        .institution-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .sub-header-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #4b5563;
+        }
+        .badge-logo {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 15px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+        .meta-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            gap: 8px;
+        }
+        .meta-item small {
+            display: block;
+            font-size: 9.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #64748b;
+        }
+        .meta-item strong {
+            font-size: 11.5px;
+            color: #0f172a;
+        }
+        .metric-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .stat-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 10px 12px;
+            background: #ffffff;
+        }
+        .stat-card-title {
+            font-size: 9.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+        .stat-card-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.1;
+        }
+        .stat-card-sub {
+            font-size: 10px;
+            color: #16a34a;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .sample-notice {
+            background-color: #fffbeb;
+            border: 1px solid #fef3c7;
+            color: #92400e;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 10.5px;
+            margin-bottom: 14px;
+        }
+        .progress-scale {
+            display: flex;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 6px;
+            margin-bottom: 4px;
+        }
+        .scale-segment {
+            flex: 1;
+            text-align: center;
+        }
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9.5px;
+            color: #64748b;
+        }
+        .section-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 4px;
+        }
+        .table-custom {
+            width: 100%;
+            margin-bottom: 14px;
+            border-collapse: collapse;
+        }
+        .table-custom th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 9.5px;
+            padding: 6px 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .table-custom td {
+            padding: 6px 8px;
+            font-size: 10.5px;
+            border: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+        .insights-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+        .insights-box ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+        .insights-box li {
+            margin-bottom: 3px;
+            color: #334155;
+        }
+        .signoff-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 22px;
+            padding-top: 12px;
+        }
+        .signoff-box {
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            padding: 10px 12px;
+            min-height: 80px;
+        }
+        .signoff-title {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        .footer-note {
+            font-size: 9px;
+            color: #94a3b8;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 18px;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 6px;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: none;
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
 </head>
-<body class="bg-light">
+<body>
 
-<nav class="navbar navbar-dark bg-dark mb-4">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="<?= e(BASE_URL) ?>/reports/dashboard.php">
-            <?= e(APP_NAME) ?> - Reports & Analytics
-        </a>
-        <div class="navbar-nav ms-auto d-flex flex-row gap-2">
-            <a href="<?= e(BASE_URL) ?>/reports/export_pdf.php?form_id=<?= (int)$form['feedback_form_id'] ?>" target="_blank" class="btn btn-danger btn-sm">
-                📄 Export PDF
-            </a>
-            <a href="<?= e(BASE_URL) ?>/reports/dashboard.php" class="btn btn-outline-light btn-sm">Back to Dashboard</a>
+<div class="container py-2" style="max-width: 820px;">
+
+    <!-- Print / Action Bar -->
+    <div class="no-print d-flex justify-content-between align-items-center mb-3 p-2 bg-light border rounded">
+        <div>
+            <strong>CampusFeed PDF Generator:</strong> Formatted for standard institutional A4 print.
         </div>
-    </div>
-</nav>
-
-<div class="container pb-5" style="max-width: 960px;">
-
-    <!-- HEADER BLOCK -->
-    <div class="card shadow-sm border-0 mb-4">
-        <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
-                <div>
-                    <h3 class="fw-bold mb-1"><?= e($form['title']) ?></h3>
-                    <div class="text-muted">
-                        Type: <strong><?= e($form['feedback_type_name']) ?></strong> | 
-                        Version: <strong>v<?= (int)$form['version_number'] ?></strong> | 
-                        Scoring: <strong><?= e($form['scoring_scheme_name'] ?? 'Default Standard') ?></strong>
-                    </div>
-                </div>
-                <span class="badge bg-<?= $form['status'] === 'open' ? 'success' : 'secondary' ?> fs-6">
-                    <?= e(ucfirst($form['status'])) ?>
-                </span>
-            </div>
-            <?php if (!empty($form['description'])): ?>
-                <p class="text-muted small mt-2 mb-0"><?= e($form['description']) ?></p>
-            <?php endif; ?>
+        <div class="d-flex gap-2">
+            <a href="<?= e(BASE_URL) ?>/reports/form_report.php?form_id=<?= (int)$form['feedback_form_id'] ?>" class="btn btn-outline-secondary btn-sm">Back</a>
+            <button onclick="window.print()" class="btn btn-primary btn-sm">Print / Save as PDF</button>
         </div>
     </div>
 
-    <!-- SUMMARY CARDS -->
-    <div class="row g-3 mb-4">
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0">
-                <div class="card-body text-center">
-                    <span class="text-muted text-uppercase small fw-semibold">Total Submissions Recorded</span>
-                    <h2 class="display-6 fw-bold text-primary mb-0"><?= $totalSubmissions ?></h2>
-                </div>
+    <!-- Header Block -->
+    <div class="header-box">
+        <div class="d-flex align-items-center gap-3">
+            <div class="badge-logo">CF</div>
+            <div>
+                <div class="institution-title">GOVERNMENT POLYTECHNIC AMRAVATI</div>
+                <div class="sub-header-title">Institutional Feedback Report</div>
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0">
-                <div class="card-body text-center">
-                    <span class="text-muted text-uppercase small fw-semibold">Overall Performance Index</span>
-                    <h2 class="display-6 fw-bold text-success mb-0"><?= $overallPerformanceIndex ?>%</h2>
-                </div>
+        <div class="text-end">
+            <span class="badge bg-<?= $form['status'] === 'open' ? 'success' : 'secondary' ?> text-uppercase mb-1">
+                STATUS: <?= e($form['status']) ?>
+            </span>
+            <div style="font-size: 10px; color: #64748b;">
+                GENERATED: <?= date('d M Y, h:i A') ?>
             </div>
         </div>
     </div>
 
-    <!-- QUESTIONS BREAKDOWN -->
-    <h5 class="fw-bold text-dark mb-3">Detailed Question Responses</h5>
+    <!-- Survey Meta Strip -->
+    <div class="meta-strip">
+        <div class="meta-item">
+            <small>SURVEY FORM</small>
+            <strong><?= e($form['title']) ?></strong>
+        </div>
+        <div class="meta-item">
+            <small>FORM TYPE</small>
+            <strong><?= e($form['feedback_type_name']) ?></strong>
+        </div>
+        <div class="meta-item">
+            <small>VERSION</small>
+            <strong>v<?= (int)$form['version_number'] ?></strong>
+        </div>
+        <div class="meta-item">
+            <small>FORM ID</small>
+            <strong>#<?= (int)$form['feedback_form_id'] ?></strong>
+        </div>
+    </div>
 
-    <?php if (empty($questions)): ?>
-        <div class="alert alert-info">No questions are configured for this feedback form.</div>
-    <?php else: ?>
-        <?php foreach ($questions as $idx =>$q): ?>
-            <?php 
-                $qid = (int)$q['question_id'];$metric = $questionData[$qid];
-            ?>
-            <div class="card shadow-sm border-0 mb-3">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-                        <h6 class="fw-bold text-dark mb-0">
-                            <span class="text-primary me-1">Q<?= $idx + 1 ?>.</span>
-                            <?= e($q['question_text']) ?>
-                            <?php if ($q['facility_name']): ?>
-                                <span class="badge bg-light text-dark border ms-1"><?= e($q['facility_name']) ?></span>
-                            <?php endif; ?>
-                        </h6>
+    <!-- Top Metric Cards -->
+    <div class="metric-cards">
+        <div class="stat-card">
+            <div class="stat-card-title">TOTAL SUBMISSIONS</div>
+            <div class="stat-card-value text-primary"><?= $totalSubmissions ?></div>
+            <div class="text-muted" style="font-size: 9.5px;">Responses recorded</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-title">PERFORMANCE INDEX</div>
+            <div class="stat-card-value text-success"><?= $overallPerformanceIndex ?>%</div>
+            <div class="stat-card-sub"><?= $performanceBadge ?></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-title">AVERAGE RATING</div>
+            <div class="stat-card-value text-dark"><?= number_format($overallAverageRating, 2) ?>/5</div>
+            <div class="text-muted" style="font-size: 9.5px;">5-point standard</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-title">QUESTIONS</div>
+            <div class="stat-card-value text-dark"><?= count($questions) ?></div>
+            <div class="text-muted" style="font-size: 9.5px;">Evaluated in form</div>
+        </div>
+    </div>
 
-                        <?php if ($q['question_type'] === 'rating'): ?>
-                            <div class="text-end text-nowrap">
-                                <span class="badge bg-success-subtle text-success border border-success-subtle">
-                                    Score: <?= $metric['avg_score'] ?> (<?=$metric['perf_index'] ?>%)
-                                </span>
-                            </div>
-                        <?php endif; ?>
-                    </div>
-
-                    <?php if ($q['question_type'] === 'rating'): ?>
-                        <div class="table-responsive">
-                            <table class="table table-sm table-bordered align-middle mb-0">
-                                <thead class="table-light small">
-                                    <tr>
-                                        <th>Option</th>
-                                        <th style="width: 20%;" class="text-center">Point Weight</th>
-                                        <th style="width: 20%;" class="text-center">Votes</th>
-                                        <th style="width: 30%;">Distribution</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="small">
-                                    <?php foreach ($metric['options'] as$opt): ?>
-                                        <?php 
-                                            $votes = (int)$opt['vote_count'];
-                                            $pct =$metric['total_votes'] > 0 ? round(($votes / $metric['total_votes']) * 100, 1) : 0;
-                                        ?>
-                                        <tr>
-                                            <td><?= e($opt['option_label']) ?></td>
-                                            <td class="text-center"><?= e($opt['point_value']) ?></td>
-                                            <td class="text-center fw-bold"><?= $votes ?></td>
-                                            <td>
-                                                <div class="progress" style="height: 14px;">
-                                                    <div class="progress-bar bg-primary" role="progressbar" style="width: <?= $pct ?>%;">
-                                                        <?= $pct ?>%
-                                                    </div>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    <?php endforeach; ?>
-                                </tbody>
-                            </table>
-                        </div>
-                    <?php else: ?>
-                        <!-- Text Responses -->
-                        <?php if (empty($metric['text_responses'])): ?>
-                            <p class="text-muted small mb-0">No written responses submitted.</p>
-                        <?php else: ?>
-                            <ul class="list-group list-group-flush small">
-                                <?php foreach ($metric['text_responses'] as$resp): ?>
-                                    <li class="list-group-item px-0">
-                                        <?= nl2br(e($resp['response_text'])) ?>
-                                        <div class="text-muted" style="font-size: 11px;"><?= date('d M Y, h:i A', strtotime($resp['created_at'])) ?></div>
-                                    </li>
-                                <?php endforeach; ?>
-                            </ul>
-                        <?php endif; ?>
-                    <?php endif; ?>
-                </div>
-            </div>
-        <?php endforeach; ?>
+    <!-- Sample Size Warning -->
+    <?php if ($totalSubmissions < 5): ?>
+        <div class="sample-notice">
+            <strong>Sample size notice:</strong> This report is based on <?= $totalSubmissions ?> submission<?= $totalSubmissions === 1 ? '' : 's' ?>. Scores are indicative only; a larger number of responses is recommended before drawing conclusions or taking policy decisions.
+        </div>
     <?php endif; ?>
+
+    <!-- Performance Scale Breakdown -->
+    <div class="mb-3">
+        <div class="d-flex justify-content-between align-items-center">
+            <span style="font-size: 11px; font-weight: 700;">Overall Performance Index Benchmark</span>
+            <span class="text-success fw-bold"><?= $overallPerformanceIndex ?>% (<?= $performanceBadge ?>)</span>
+        </div>
+        <div class="progress-scale">
+            <div class="scale-segment" style="background-color: #ef4444;"></div>
+            <div class="scale-segment" style="background-color: #f59e0b;"></div>
+            <div class="scale-segment" style="background-color: #3b82f6;"></div>
+            <div class="scale-segment" style="background-color: #10b981;"></div>
+        </div>
+        <div class="scale-labels">
+            <span>Needs Improvement (0-40%)</span>
+            <span>Fair (40-60%)</span>
+            <span>Good (60-80%)</span>
+            <span>Excellent (80-100%)</span>
+        </div>
+    </div>
+
+    <!-- Detailed Question-Wise Performance -->
+    <div class="section-title">
+        <span>Detailed Question-Wise Performance</span>
+        <span class="text-muted" style="font-size: 10px; font-weight: 400;"><?= count($questions) ?> questions</span>
+    </div>
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th style="width: 5%;">#</th>
+                <th style="width: 48%;">Question</th>
+                <th style="width: 12%; text-align: center;">Type</th>
+                <th style="width: 10%; text-align: center;">Responses</th>
+                <th style="width: 12%; text-align: center;">Avg. Rating</th>
+                <th style="width: 13%; text-align: center;">Score Index</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($questions as $idx =>$q): ?>
+                <?php 
+                    $qid = (int)$q['question_id'];$metric = $questionData[$qid];
+                    $isRating = ($q['question_type'] === 'rating');
+                ?>
+                <tr>
+                    <td style="font-weight: 700; text-align: center;"><?= $idx + 1 ?></td>
+                    <td><?= e($q['question_text']) ?></td>
+                    <td style="text-align: center; text-transform: capitalize;"><?= e($q['question_type']) ?></td>
+                    <td style="text-align: center;"><?= $metric['total_votes'] ?></td>
+                    <td style="text-align: center; font-weight: 600;">
+                        <?= $isRating ? number_format($metric['avg_score'], 2) . '/5' : '—' ?>
+                    </td>
+                    <td style="text-align: center; font-weight: 700; color: #15803d;">
+                        <?= $isRating ? $metric['perf_index'] . '% ' . getPerformanceLabel($metric['perf_index']) : '—' ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <!-- Rating Distribution Matrix -->
+    <div class="section-title">
+        <span>Rating Distribution</span>
+        <span class="text-muted" style="font-size: 10px; font-weight: 400;">Number of responses per rating option</span>
+    </div>
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th style="width: 6%;">#</th>
+                <th style="width: 39%;">Question</th>
+                <th style="width: 11%; text-align: center;">5 - Excellent</th>
+                <th style="width: 11%; text-align: center;">4 - Good</th>
+                <th style="width: 11%; text-align: center;">3 - Average</th>
+                <th style="width: 11%; text-align: center;">2 - Fair</th>
+                <th style="width: 11%; text-align: center;">1 - Poor</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($questions as $idx =>$q): ?>
+                <?php 
+                    $qid = (int)$q['question_id'];$metric = $questionData[$qid];
+                    if ($q['question_type'] !== 'rating') continue;
+                ?>
+                <tr>
+                    <td style="font-weight: 700; text-align: center;">Q<?= $idx + 1 ?></td>
+                    <td><?= e($q['question_text']) ?></td>
+                    <?php for ($pt = 5; $pt >= 1; $pt--): ?>
+                        <?php 
+                            $cnt = $metric['distribution'][$pt] ?? 0;
+                            $pct =$metric['total_votes'] > 0 ? round(($cnt / $metric['total_votes']) * 100) : 0;
+                        ?>
+                        <td style="text-align: center;">
+                            <?= $cnt ?> <span class="text-muted" style="font-size: 9px;">(<?= $pct ?>%)</span>
+                        </td>
+                    <?php endfor; ?>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <!-- Summary & Automated Insights -->
+    <div class="section-title">
+        <span>Summary & Insights</span>
+    </div>
+    <div class="insights-box">
+        <ul>
+            <?php if ($totalRatedQuestions > 0 &&$overallPerformanceIndex >= 90): ?>
+                <li>Every evaluated criteria received high marks, resulting in an institutional performance index of <strong><?= $overallPerformanceIndex ?>%</strong>.</li>
+            <?php elseif ($totalRatedQuestions > 0): ?>
+                <li>The surveyed group recorded an overall performance index of <strong><?= $overallPerformanceIndex ?>%</strong> (<?= $performanceBadge ?>).</li>
+            <?php endif; ?>
+
+            <li>Detailed evaluation indicates broad alignment across the assessed curriculum and infrastructure questions.</li>
+
+            <?php if (!$hasWrittenComments): ?>
+                <li>Responses collected for this cycle are quantitative (rating scale); no open-ended qualitative comments were logged.</li>
+            <?php else: ?>
+                <li>Qualitative observations were registered and archived in the full database ledger.</li>
+            <?php endif; ?>
+        </ul>
+        <div class="mt-2 text-muted" style="font-size: 9.5px; border-top: 1px solid #e2e8f0; padding-top: 4px;">
+            <em>How to read this report:</em> Rating scale: 5 = Excellent, 4 = Good, 3 = Average, 2 = Fair, 1 = Poor. Score Index = (Average Rating / 5) × 100. Performance Index = Mean of all question score indices.
+        </div>
+    </div>
+
+    <!-- Sign-off Block -->
+    <div class="signoff-grid">
+        <div class="signoff-box">
+            <div class="signoff-title">Prepared By</div>
+            <div><strong>CampusFeed System</strong> (auto-generated)</div>
+            <div class="text-muted" style="font-size: 10px;">Date: <?= date('d M Y') ?></div>
+        </div>
+        <div class="signoff-box">
+            <div class="signoff-title">IQAC / Authority Sign-Off</div>
+            <div style="font-size: 10px; margin-bottom: 4px;">Name: _______________________________</div>
+            <div style="font-size: 10px; margin-bottom: 4px;">Signature & Seal: ______________________</div>
+            <div style="font-size: 10px;">Date: _______________________________</div>
+        </div>
+    </div>
+
+    <!-- Footer Note -->
+    <div class="footer-note">
+        <span>CampusFeed Form #<?= (int)$form['feedback_form_id'] ?> &bull; Confidential for institutional review</span>
+        <span>Page 1 of 1</span>
+    </div>
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

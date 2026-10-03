@@ -19,17 +19,22 @@ $user = currentUser();
 $flash = getFlash();
 
 try {
-    // 1. Fetch alumni profile details
+    // 1. Fetch complete alumni profile details (excluding user_id)
     $alumniStmt = $pdo->prepare(
         'SELECT 
             a.alumni_id,
-            a.user_id,
             a.alumni_code,
             a.full_name,
             a.passing_year,
             a.present_qualification,
             a.present_position,
             a.area_of_expertise,
+            a.address,
+            a.contact_email,
+            a.contact_number,
+            a.status,
+            a.created_at,
+            d.department_code,
             d.department_name
         FROM ALUMNI a
         LEFT JOIN DEPARTMENTS d ON a.department_id = d.department_id
@@ -37,7 +42,7 @@ try {
         LIMIT 1'
     );
     $alumniStmt->execute([':uid' => $user['user_id']]);
-    $alumni = $alumniStmt->fetch();
+    $alumni = $alumniStmt->fetch(PDO::FETCH_ASSOC);
 
     // 2. Fetch active Alumni feedback forms via activations
     $formsStmt = $pdo->prepare(
@@ -63,7 +68,7 @@ try {
         ORDER BY ffa.opens_at DESC'
     );
     $formsStmt->execute([':uid' => $user['user_id']]);
-    $availableForms = $formsStmt->fetchAll();
+    $availableForms = $formsStmt->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
     http_response_code(500);
@@ -80,6 +85,21 @@ try {
     <title>Alumni Dashboard - <?= e(APP_NAME) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(BASE_URL) ?>/assets/css/campusfeed.css">
+    <style>
+        .profile-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #6c757d;
+            margin-bottom: 2px;
+        }
+        .profile-value {
+            font-size: 0.95rem;
+            color: #212529;
+            word-break: break-word;
+        }
+    </style>
 </head>
 
 <body class="bg-light">
@@ -98,56 +118,123 @@ try {
 </nav>
 
 <!-- MAIN CONTAINER -->
-<main class="container pb-5" style="max-width: 960px;">
+<main class="container pb-5" style="max-width: 1000px;">
 
     <?php if ($flash): ?>
         <div class="alert alert-<?= e($flash['type']) ?> alert-dismissible fade show" role="alert">
-            <?= e($flash['message']) ?>
+            <?= $flash['message'] ?>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     <?php endif; ?>
 
     <!-- PROFILE CARD -->
-    <div class="card shadow-sm mb-4">
-        <div class="card-body">
-            <h4 class="card-title fw-bold text-dark mb-1">
-                Welcome, <?= e($alumni['full_name'] ?? 'Alumni Member') ?>!
-            </h4>
-            <p class="text-muted small mb-3">Keep your institutional records and feedback contributions up to date.</p>
+    <div class="card shadow-sm mb-4 border-0">
+        <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <h4 class="fw-bold text-dark mb-0">
+                    <?= e($alumni['full_name'] ?? 'Alumni Member') ?>
+                </h4>
+                <small class="text-muted">Institutional Record &amp; Profile Summary</small>
+            </div>
+            <div>
+                <?php
+                    $status = strtolower($alumni['status'] ?? 'active');
+                    $badgeBg = ($status === 'active') ? 'bg-success' : 'bg-secondary';
+                ?>
+                <span class="badge <?= $badgeBg ?> text-uppercase px-3 py-2">
+                    Status: <?= e($alumni['status'] ?? 'Active') ?>
+                </span>
+            </div>
+        </div>
 
-            <div class="row g-3">
-                <div class="col-sm-6 col-md-3">
-                    <small class="text-muted d-block">Alumni Code</small>
-                    <strong><?= e($alumni['alumni_code'] ?? '—') ?></strong>
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <!-- Row 1: Identifiers & Core Academic Info -->
+                <div class="col-6 col-md-3">
+                    <div class="profile-label">Alumni ID</div>
+                    <div class="profile-value fw-bold">#<?= e($alumni['alumni_id'] ?? '—') ?></div>
                 </div>
-                <div class="col-sm-6 col-md-3">
-                    <small class="text-muted d-block">Department</small>
-                    <strong><?= e($alumni['department_name'] ?? '—') ?></strong>
+                <div class="col-6 col-md-3">
+                    <div class="profile-label">Alumni Code</div>
+                    <div class="profile-value fw-semibold text-primary"><?= e($alumni['alumni_code'] ?? '—') ?></div>
                 </div>
-                <div class="col-sm-6 col-md-3">
-                    <small class="text-muted d-block">Passing Year</small>
-                    <strong><?= e($alumni['passing_year'] ?? '—') ?></strong>
+                <div class="col-6 col-md-3">
+                    <div class="profile-label">Department</div>
+                    <div class="profile-value">
+                        <?= e($alumni['department_name'] ?? '—') ?>
+                        <?php if (!empty($alumni['department_code'])): ?>
+                            <small class="text-muted">(<?= e($alumni['department_code']) ?>)</small>
+                        <?php endif; ?>
+                    </div>
                 </div>
-                <div class="col-sm-6 col-md-3">
-                    <small class="text-muted d-block">Present Role</small>
-                    <strong><?= e($alumni['present_position'] ?? '—') ?></strong>
+                <div class="col-6 col-md-3">
+                    <div class="profile-label">Passing Year</div>
+                    <div class="profile-value fw-bold"><?= e($alumni['passing_year'] ?? '—') ?></div>
+                </div>
+
+                <!-- Row 2: Professional Profile -->
+                <div class="col-12 col-md-4">
+                    <div class="profile-label">Present Qualification</div>
+                    <div class="profile-value"><?= e($alumni['present_qualification'] ?: '—') ?></div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="profile-label">Present Position</div>
+                    <div class="profile-value"><?= e($alumni['present_position'] ?: '—') ?></div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="profile-label">Area of Expertise</div>
+                    <div class="profile-value"><?= e($alumni['area_of_expertise'] ?: '—') ?></div>
+                </div>
+
+                <!-- Row 3: Contact & Address Information -->
+                <div class="col-12 col-md-4">
+                    <div class="profile-label">Contact Email</div>
+                    <div class="profile-value">
+                        <?php if (!empty($alumni['contact_email'])): ?>
+                            <a href="mailto:<?= e($alumni['contact_email']) ?>" class="text-decoration-none">
+                                <?= e($alumni['contact_email']) ?>
+                            </a>
+                        <?php else: ?>
+                            —
+                        <?php endif; ?>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="profile-label">Contact Number</div>
+                    <div class="profile-value">
+                        <?= !empty($alumni['contact_number']) ? e($alumni['contact_number']) : '—' ?>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="profile-label">Registered On</div>
+                    <div class="profile-value text-muted">
+                        <?= !empty($alumni['created_at']) ? date('d M Y, h:i A', strtotime($alumni['created_at'])) : '—' ?>
+                    </div>
+                </div>
+
+                <!-- Row 4: Full Address -->
+                <div class="col-12">
+                    <div class="profile-label">Address</div>
+                    <div class="profile-value bg-light p-3 rounded border">
+                        <?= !empty($alumni['address']) ? nl2br(e($alumni['address'])) : '<span class="text-muted">No address provided.</span>' ?>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- AVAILABLE FEEDBACK FORMS -->
-    <h5 class="text-secondary mb-3">Available Feedback Forms</h5>
+    <h5 class="text-secondary mb-3 fw-bold">Available Feedback Forms</h5>
 
     <?php if (empty($availableForms)): ?>
-        <div class="alert alert-info">
+        <div class="alert alert-info border-0 shadow-sm">
             There are currently no active alumni feedback forms scheduled. Please check back later.
         </div>
     <?php else: ?>
         <div class="row g-3">
             <?php foreach ($availableForms as $form): ?>
                 <div class="col-12">
-                    <div class="card shadow-sm">
+                    <div class="card shadow-sm border-0">
                         <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
                             <div>
                                 <h6 class="fw-bold text-dark mb-1"><?= e($form['title']) ?></h6>
