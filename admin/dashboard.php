@@ -5,18 +5,11 @@
 | CampusFeed - Admin Dashboard
 |--------------------------------------------------------------------------
 |
-| This page is the main control center for administrators.
+| Main control center for administrators.
 |
-| It does not create or modify database records.
-| It only reads existing CampusFeed data and provides links to the
-| existing administration modules.
+| The dashboard reads existing CampusFeed data and provides access to
+| the administration modules.
 |
-|--------------------------------------------------------------------------
-*/
-
-/*
-|--------------------------------------------------------------------------
-| Load application files
 |--------------------------------------------------------------------------
 */
 
@@ -39,11 +32,8 @@ $user = currentUser();
 
 /*
 |--------------------------------------------------------------------------
-| Helper function
+| HTML escaping helper
 |--------------------------------------------------------------------------
-|
-| Safely escapes values before displaying them in HTML.
-|
 */
 
 function eAdmin($value): string
@@ -60,141 +50,56 @@ function eAdmin($value): string
 |--------------------------------------------------------------------------
 | Dashboard statistics
 |--------------------------------------------------------------------------
-|
-| All counts below are read directly from the existing database.
-|
-|--------------------------------------------------------------------------
 */
 
-
-/*
-| Academic years
-*/
 $academicYearCount = (int) $pdo
-    ->query("
-        SELECT COUNT(*)
-        FROM ACADEMIC_YEARS
-    ")
+    ->query("SELECT COUNT(*) FROM ACADEMIC_YEARS")
     ->fetchColumn();
 
-
-/*
-| Departments
-*/
 $departmentCount = (int) $pdo
-    ->query("
-        SELECT COUNT(*)
-        FROM DEPARTMENTS
-    ")
+    ->query("SELECT COUNT(*) FROM DEPARTMENTS")
     ->fetchColumn();
 
-
-/*
-| Sections
-*/
 $sectionCount = (int) $pdo
-    ->query("
-        SELECT COUNT(*)
-        FROM SECTIONS
-    ")
+    ->query("SELECT COUNT(*) FROM SECTIONS")
     ->fetchColumn();
 
-
-/*
-| Courses
-*/
 $courseCount = (int) $pdo
-    ->query("
-        SELECT COUNT(*)
-        FROM COURSES
-    ")
+    ->query("SELECT COUNT(*) FROM COURSES")
     ->fetchColumn();
 
-
-/*
-| Course offerings
-*/
 $courseOfferingCount = (int) $pdo
-    ->query("
-        SELECT COUNT(*)
-        FROM COURSE_OFFERINGS
-    ")
+    ->query("SELECT COUNT(*) FROM COURSE_OFFERINGS")
     ->fetchColumn();
 
-
-/*
-| Students
-*/
 $studentCount = (int) $pdo
-    ->query("
-        SELECT COUNT(*)
-        FROM STUDENTS
-    ")
+    ->query("SELECT COUNT(*) FROM STUDENTS")
     ->fetchColumn();
 
-
-/*
-| Alumni
-*/
 $alumniCount = (int) $pdo
-    ->query("
-        SELECT COUNT(*)
-        FROM ALUMNI
-    ")
+    ->query("SELECT COUNT(*) FROM ALUMNI")
     ->fetchColumn();
 
-
-/*
-| Facilities
-*/
 $facilityCount = (int) $pdo
-    ->query("
-        SELECT COUNT(*)
-        FROM FACILITIES
-    ")
+    ->query("SELECT COUNT(*) FROM FACILITIES")
     ->fetchColumn();
 
-
-/*
-| Feedback forms
-*/
 $formCount = (int) $pdo
-    ->query("
-        SELECT COUNT(*)
-        FROM FEEDBACK_FORMS
-    ")
+    ->query("SELECT COUNT(*) FROM FEEDBACK_FORMS")
     ->fetchColumn();
 
-
-/*
-| Feedback cycles
-*/
 $cycleCount = (int) $pdo
-    ->query("
-        SELECT COUNT(*)
-        FROM FEEDBACK_CYCLES
-    ")
+    ->query("SELECT COUNT(*) FROM FEEDBACK_CYCLES")
     ->fetchColumn();
 
-
-/*
-| Total submissions
-*/
 $submissionCount = (int) $pdo
-    ->query("
-        SELECT COUNT(*)
-        FROM FEEDBACK_SUBMISSIONS
-    ")
+    ->query("SELECT COUNT(*) FROM FEEDBACK_SUBMISSIONS")
     ->fetchColumn();
 
 
 /*
 |--------------------------------------------------------------------------
 | Active feedback cycles
-|--------------------------------------------------------------------------
-|
-| Shows cycles that are currently open.
-|
 |--------------------------------------------------------------------------
 */
 
@@ -209,6 +114,7 @@ $stmt = $pdo->query("
         s.semester_number,
         s.name AS semester_name,
         ay.label AS academic_year_label
+
     FROM FEEDBACK_CYCLES c
 
     INNER JOIN SEMESTERS s
@@ -242,6 +148,7 @@ $stmt = $pdo->query("
         f.version_number,
         f.status,
         ft.name AS feedback_type_name
+
     FROM FEEDBACK_FORMS f
 
     INNER JOIN FEEDBACK_TYPES ft
@@ -257,10 +164,6 @@ $feedbackForms = $stmt->fetchAll(PDO::FETCH_ASSOC);
 /*
 |--------------------------------------------------------------------------
 | Recent submissions
-|--------------------------------------------------------------------------
-|
-| Displays the latest feedback submissions made by users.
-|
 |--------------------------------------------------------------------------
 */
 
@@ -323,10 +226,6 @@ $recentSubmissions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 |--------------------------------------------------------------------------
 | Submission counts by feedback type
 |--------------------------------------------------------------------------
-|
-| These are useful for the dashboard overview.
-|
-|--------------------------------------------------------------------------
 */
 
 $stmt = $pdo->query("
@@ -358,7 +257,7 @@ $submissionByType = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 /*
 |--------------------------------------------------------------------------
-| Current date/time for dashboard display
+| Current date/time
 |--------------------------------------------------------------------------
 */
 
@@ -574,7 +473,44 @@ $currentDateTime = date('d M Y, h:i A');
 
         /*
         |--------------------------------------------------------------------------
-        | Administration modules
+        | Authority sections
+        |--------------------------------------------------------------------------
+        */
+
+        .authority-section {
+            margin-bottom: 28px;
+        }
+
+        .authority-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .authority-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .authority-heading .authority-icon {
+            font-size: 20px;
+        }
+
+        .authority-description {
+            color: #9ca3af;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Module cards
         |--------------------------------------------------------------------------
         */
 
@@ -617,6 +553,49 @@ $currentDateTime = date('d M Y, h:i A');
 
         /*
         |--------------------------------------------------------------------------
+        | Planned module cards
+        |--------------------------------------------------------------------------
+        */
+
+        .module-card-planned {
+            background: #172033;
+            border: 1px dashed #4b5563;
+            border-radius: 12px;
+
+            padding: 16px;
+
+            height: 100%;
+        }
+
+        .module-card-planned .module-title {
+            color: #d1d5db;
+        }
+
+        .module-card-planned .module-description {
+            color: #9ca3af;
+        }
+
+        .planned-badge {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding: 4px 8px;
+
+            border-radius: 999px;
+
+            background: #374151;
+            color: #9ca3af;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
         | Cycle cards
         |--------------------------------------------------------------------------
         */
@@ -646,7 +625,7 @@ $currentDateTime = date('d M Y, h:i A');
 
         /*
         |--------------------------------------------------------------------------
-        | Badges
+        | Status badges
         |--------------------------------------------------------------------------
         */
 
@@ -769,7 +748,7 @@ $currentDateTime = date('d M Y, h:i A');
 
         /*
         |--------------------------------------------------------------------------
-        | Quick action buttons
+        | Quick actions
         |--------------------------------------------------------------------------
         */
 
@@ -850,8 +829,6 @@ $currentDateTime = date('d M Y, h:i A');
             <span class="text-secondary">| Admin</span>
         </a>
 
-
-        <!-- Mobile menu button -->
 
         <button
             class="navbar-toggler"
@@ -949,17 +926,15 @@ $currentDateTime = date('d M Y, h:i A');
                 </h1>
 
                 <p class="mb-0">
-                    Manage CampusFeed data, feedback forms,
-                    cycles, submissions and reports.
+                    Manage CampusFeed data, feedback configuration,
+                    users, monitoring and reports.
                 </p>
 
             </div>
 
 
             <div class="dashboard-time">
-
                 <?= eAdmin($currentDateTime) ?>
-
             </div>
 
         </div>
@@ -974,9 +949,6 @@ $currentDateTime = date('d M Y, h:i A');
     <section class="mb-4">
 
         <div class="row g-3">
-
-
-            <!-- Academic Years -->
 
             <div class="col-6 col-lg-3">
 
@@ -1002,8 +974,6 @@ $currentDateTime = date('d M Y, h:i A');
             </div>
 
 
-            <!-- Departments -->
-
             <div class="col-6 col-lg-3">
 
                 <a
@@ -1027,8 +997,6 @@ $currentDateTime = date('d M Y, h:i A');
 
             </div>
 
-
-            <!-- Courses -->
 
             <div class="col-6 col-lg-3">
 
@@ -1054,8 +1022,6 @@ $currentDateTime = date('d M Y, h:i A');
             </div>
 
 
-            <!-- Feedback Forms -->
-
             <div class="col-6 col-lg-3">
 
                 <a
@@ -1079,7 +1045,6 @@ $currentDateTime = date('d M Y, h:i A');
 
             </div>
 
-
         </div>
 
     </section>
@@ -1093,15 +1058,9 @@ $currentDateTime = date('d M Y, h:i A');
 
         <div class="row g-3">
 
-
-            <!-- Students -->
-
             <div class="col-6 col-md-4 col-lg-2">
 
-                <a
-                    href="<?= eAdmin(BASE_URL) ?>/admin/sections.php"
-                    class="stat-card"
-                >
+                <div class="stat-card">
 
                     <div class="stat-label">
                         Students
@@ -1112,22 +1071,17 @@ $currentDateTime = date('d M Y, h:i A');
                     </div>
 
                     <div class="stat-link">
-                        Sections →
+                        User Management
                     </div>
 
-                </a>
+                </div>
 
             </div>
 
 
-            <!-- Alumni -->
-
             <div class="col-6 col-md-4 col-lg-2">
 
-                <a
-                    href="<?= eAdmin(BASE_URL) ?>/alumni/dashboard.php"
-                    class="stat-card"
-                >
+                <div class="stat-card">
 
                     <div class="stat-label">
                         Alumni
@@ -1138,15 +1092,13 @@ $currentDateTime = date('d M Y, h:i A');
                     </div>
 
                     <div class="stat-link">
-                        View →
+                        User Management
                     </div>
 
-                </a>
+                </div>
 
             </div>
 
-
-            <!-- Sections -->
 
             <div class="col-6 col-md-4 col-lg-2">
 
@@ -1172,8 +1124,6 @@ $currentDateTime = date('d M Y, h:i A');
             </div>
 
 
-            <!-- Course Offerings -->
-
             <div class="col-6 col-md-4 col-lg-2">
 
                 <a
@@ -1197,8 +1147,6 @@ $currentDateTime = date('d M Y, h:i A');
 
             </div>
 
-
-            <!-- Facilities -->
 
             <div class="col-6 col-md-4 col-lg-2">
 
@@ -1224,8 +1172,6 @@ $currentDateTime = date('d M Y, h:i A');
             </div>
 
 
-            <!-- Submissions -->
-
             <div class="col-6 col-md-4 col-lg-2">
 
                 <a
@@ -1249,14 +1195,13 @@ $currentDateTime = date('d M Y, h:i A');
 
             </div>
 
-
         </div>
 
     </section>
 
 
     <!-- ============================================================
-         ADMINISTRATION MODULES
+         ADMIN AUTHORITY SECTIONS
          ============================================================ -->
 
     <section class="dashboard-panel mb-4">
@@ -1268,7 +1213,8 @@ $currentDateTime = date('d M Y, h:i A');
             </h4>
 
             <p>
-                Open and manage CampusFeed configuration modules.
+                CampusFeed administrative authorities are organized
+                according to their responsibilities.
             </p>
 
         </div>
@@ -1276,272 +1222,424 @@ $currentDateTime = date('d M Y, h:i A');
 
         <div class="panel-body">
 
-            <div class="row g-3">
 
+            <!-- ====================================================
+                 ACADEMIC SETUP
+                 ==================================================== -->
 
-                <!-- Academic Years -->
+            <div class="authority-section">
 
-                <div class="col-12 col-sm-6 col-lg-4">
+                <div class="authority-heading">
 
-                    <a
-                        href="<?= eAdmin(BASE_URL) ?>/admin/academic_years.php"
-                        class="module-card"
-                    >
+                    <span class="authority-icon">
+                        📚
+                    </span>
 
-                        <div class="module-title">
-                            Academic Years
-                        </div>
-
-                        <div class="module-description">
-                            Create and manage academic years.
-                        </div>
-
-                    </a>
+                    Academic Setup
 
                 </div>
 
-
-                <!-- Departments -->
-
-                <div class="col-12 col-sm-6 col-lg-4">
-
-                    <a
-                        href="<?= eAdmin(BASE_URL) ?>/admin/departments.php"
-                        class="module-card"
-                    >
-
-                        <div class="module-title">
-                            Departments
-                        </div>
-
-                        <div class="module-description">
-                            Manage institution departments.
-                        </div>
-
-                    </a>
-
+                <div class="authority-description">
+                    Manage the academic structure used throughout
+                    CampusFeed.
                 </div>
 
 
-                <!-- Sections -->
+                <div class="row g-3">
 
-                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="col-12 col-sm-6 col-lg-4">
 
-                    <a
-                        href="<?= eAdmin(BASE_URL) ?>/admin/sections.php"
-                        class="module-card"
-                    >
+                        <a
+                            href="<?= eAdmin(BASE_URL) ?>/admin/academic_years.php"
+                            class="module-card"
+                        >
 
-                        <div class="module-title">
-                            Sections
-                        </div>
+                            <div class="module-title">
+                                Academic Years
+                            </div>
 
-                        <div class="module-description">
-                            Manage department sections.
-                        </div>
+                            <div class="module-description">
+                                Create and manage academic years.
+                            </div>
 
-                    </a>
+                        </a>
 
-                </div>
-
-
-                <!-- Courses -->
-
-                <div class="col-12 col-sm-6 col-lg-4">
-
-                    <a
-                        href="<?= eAdmin(BASE_URL) ?>/admin/courses.php"
-                        class="module-card"
-                    >
-
-                        <div class="module-title">
-                            Courses
-                        </div>
-
-                        <div class="module-description">
-                            Manage course master data.
-                        </div>
-
-                    </a>
-
-                </div>
+                    </div>
 
 
-                <!-- Course Offerings -->
+                    <div class="col-12 col-sm-6 col-lg-4">
 
-                <div class="col-12 col-sm-6 col-lg-4">
+                        <a
+                            href="<?= eAdmin(BASE_URL) ?>/admin/departments.php"
+                            class="module-card"
+                        >
 
-                    <a
-                        href="<?= eAdmin(BASE_URL) ?>/admin/course_offerings.php"
-                        class="module-card"
-                    >
+                            <div class="module-title">
+                                Departments
+                            </div>
 
-                        <div class="module-title">
-                            Course Offerings
-                        </div>
+                            <div class="module-description">
+                                Manage institution departments.
+                            </div>
 
-                        <div class="module-description">
-                            Assign courses to semesters.
-                        </div>
+                        </a>
 
-                    </a>
-
-                </div>
+                    </div>
 
 
-                <!-- Facilities -->
+                    <div class="col-12 col-sm-6 col-lg-4">
 
-                <div class="col-12 col-sm-6 col-lg-4">
+                        <a
+                            href="<?= eAdmin(BASE_URL) ?>/admin/sections.php"
+                            class="module-card"
+                        >
 
-                    <a
-                        href="<?= eAdmin(BASE_URL) ?>/admin/facilities.php"
-                        class="module-card"
-                    >
+                            <div class="module-title">
+                                Sections
+                            </div>
 
-                        <div class="module-title">
-                            Facilities
-                        </div>
+                            <div class="module-description">
+                                Manage department sections.
+                            </div>
 
-                        <div class="module-description">
-                            Manage institute facilities.
-                        </div>
+                        </a>
 
-                    </a>
-
-                </div>
+                    </div>
 
 
-                <!-- Rating Scales -->
+                    <div class="col-12 col-sm-6 col-lg-4">
 
-                <div class="col-12 col-sm-6 col-lg-4">
+                        <a
+                            href="<?= eAdmin(BASE_URL) ?>/admin/courses.php"
+                            class="module-card"
+                        >
 
-                    <a
-                        href="<?= eAdmin(BASE_URL) ?>/admin/rating_scales.php"
-                        class="module-card"
-                    >
+                            <div class="module-title">
+                                Courses
+                            </div>
 
-                        <div class="module-title">
-                            Rating Scales
-                        </div>
+                            <div class="module-description">
+                                Manage course master data.
+                            </div>
 
-                        <div class="module-description">
-                            Manage rating scales and options.
-                        </div>
+                        </a>
 
-                    </a>
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+
+                        <a
+                            href="<?= eAdmin(BASE_URL) ?>/admin/course_offerings.php"
+                            class="module-card"
+                        >
+
+                            <div class="module-title">
+                                Course Offerings
+                            </div>
+
+                            <div class="module-description">
+                                Assign courses to semesters.
+                            </div>
+
+                        </a>
+
+                    </div>
 
                 </div>
 
+            </div>
 
-                <!-- Scoring Schemes -->
 
-                <div class="col-12 col-sm-6 col-lg-4">
+            <!-- ====================================================
+                 FEEDBACK CONFIGURATION
+                 ==================================================== -->
 
-                    <a
-                        href="<?= eAdmin(BASE_URL) ?>/admin/scoring_schemes.php"
-                        class="module-card"
-                    >
+            <div class="authority-section">
 
-                        <div class="module-title">
-                            Scoring Schemes
-                        </div>
+                <div class="authority-heading">
 
-                        <div class="module-description">
-                            Configure feedback scoring rules.
-                        </div>
+                    <span class="authority-icon">
+                        ⚙️
+                    </span>
 
-                    </a>
+                    Feedback Configuration
 
                 </div>
 
-
-                <!-- Feedback Forms -->
-
-                <div class="col-12 col-sm-6 col-lg-4">
-
-                    <a
-                        href="<?= eAdmin(BASE_URL) ?>/admin/feedback_forms.php"
-                        class="module-card"
-                    >
-
-                        <div class="module-title">
-                            Feedback Forms
-                        </div>
-
-                        <div class="module-description">
-                            Create and manage feedback questions.
-                        </div>
-
-                    </a>
-
+                <div class="authority-description">
+                    Configure feedback forms, ratings, scoring,
+                    facilities and feedback periods.
                 </div>
 
 
-                <!-- Feedback Cycles -->
+                <div class="row g-3">
 
-                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="col-12 col-sm-6 col-lg-4">
 
-                    <a
-                        href="<?= eAdmin(BASE_URL) ?>/admin/feedback_cycles.php"
-                        class="module-card"
-                    >
+                        <a
+                            href="<?= eAdmin(BASE_URL) ?>/admin/feedback_forms.php"
+                            class="module-card"
+                        >
 
-                        <div class="module-title">
-                            Feedback Cycles
-                        </div>
+                            <div class="module-title">
+                                Feedback Forms
+                            </div>
 
-                        <div class="module-description">
-                            Open and manage feedback periods.
-                        </div>
+                            <div class="module-description">
+                                Create and manage feedback forms
+                                and questions.
+                            </div>
 
-                    </a>
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+
+                        <a
+                            href="<?= eAdmin(BASE_URL) ?>/admin/rating_scales.php"
+                            class="module-card"
+                        >
+
+                            <div class="module-title">
+                                Rating Scales
+                            </div>
+
+                            <div class="module-description">
+                                Manage rating scales and options.
+                            </div>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+
+                        <a
+                            href="<?= eAdmin(BASE_URL) ?>/admin/scoring_schemes.php"
+                            class="module-card"
+                        >
+
+                            <div class="module-title">
+                                Scoring Schemes
+                            </div>
+
+                            <div class="module-description">
+                                Configure feedback scoring rules.
+                            </div>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+
+                        <a
+                            href="<?= eAdmin(BASE_URL) ?>/admin/feedback_cycles.php"
+                            class="module-card"
+                        >
+
+                            <div class="module-title">
+                                Feedback Cycles
+                            </div>
+
+                            <div class="module-description">
+                                Open and manage feedback periods.
+                            </div>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+
+                        <a
+                            href="<?= eAdmin(BASE_URL) ?>/admin/facilities.php"
+                            class="module-card"
+                        >
+
+                            <div class="module-title">
+                                Facilities
+                            </div>
+
+                            <div class="module-description">
+                                Manage institute facilities used
+                                in facility feedback.
+                            </div>
+
+                        </a>
+
+                    </div>
 
                 </div>
 
+            </div>
 
-                <!-- Submissions -->
 
-                <div class="col-12 col-sm-6 col-lg-4">
+            <!-- ====================================================
+                 USER MANAGEMENT
+                 ==================================================== -->
 
-                    <a
-                        href="<?= eAdmin(BASE_URL) ?>/admin/submissions.php"
-                        class="module-card"
-                    >
+            <div class="authority-section">
 
-                        <div class="module-title">
-                            Submissions
-                        </div>
+                <div class="authority-heading">
 
-                        <div class="module-description">
-                            View submitted feedback records.
-                        </div>
+                    <span class="authority-icon">
+                        👥
+                    </span>
 
-                    </a>
+                    User Management
 
                 </div>
 
+                <div class="authority-description">
+                    Manage the people and accounts that use
+                    CampusFeed.
+                </div>
 
-                <!-- Reports -->
 
-                <div class="col-12 col-sm-6 col-lg-4">
+                <div class="row g-3">
 
-                    <a
-                        href="<?= eAdmin(BASE_URL) ?>/admin/reports.php"
-                        class="module-card"
-                    >
+                    <div class="col-12 col-sm-6 col-lg-4">
 
-                        <div class="module-title">
-                            Reports
+                        <div class="module-card-planned">
+
+                            <div class="module-title">
+                                Students
+                            </div>
+
+                            <div class="module-description">
+                                Manage student profiles, enrollment
+                                details and account status.
+                            </div>
+
+                            <span class="planned-badge">
+                                Module planned
+                            </span>
+
                         </div>
 
-                        <div class="module-description">
-                            View feedback reports and analysis.
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+
+                        <div class="module-card-planned">
+
+                            <div class="module-title">
+                                Alumni
+                            </div>
+
+                            <div class="module-description">
+                                Manage alumni profiles, passing years
+                                and account status.
+                            </div>
+
+                            <span class="planned-badge">
+                                Module planned
+                            </span>
+
                         </div>
 
-                    </a>
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+
+                        <div class="module-card-planned">
+
+                            <div class="module-title">
+                                Import Users
+                            </div>
+
+                            <div class="module-description">
+                                Import student and alumni records
+                                from structured files.
+                            </div>
+
+                            <span class="planned-badge">
+                                Module planned
+                            </span>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
+            </div>
+
+
+            <!-- ====================================================
+                 FEEDBACK MONITORING
+                 ==================================================== -->
+
+            <div class="authority-section">
+
+                <div class="authority-heading">
+
+                    <span class="authority-icon">
+                        📊
+                    </span>
+
+                    Feedback Monitoring
+
+                </div>
+
+                <div class="authority-description">
+                    Monitor submitted feedback and access
+                    institutional reports.
+                </div>
+
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+
+                        <a
+                            href="<?= eAdmin(BASE_URL) ?>/admin/submissions.php"
+                            class="module-card"
+                        >
+
+                            <div class="module-title">
+                                Submissions
+                            </div>
+
+                            <div class="module-description">
+                                View feedback submissions recorded
+                                by CampusFeed.
+                            </div>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+
+                        <a
+                            href="<?= eAdmin(BASE_URL) ?>/admin/reports.php"
+                            class="module-card"
+                        >
+
+                            <div class="module-title">
+                                Reports
+                            </div>
+
+                            <div class="module-description">
+                                View feedback reports and analysis.
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </div>
 
             </div>
 
@@ -1551,7 +1649,7 @@ $currentDateTime = date('d M Y, h:i A');
 
 
     <!-- ============================================================
-         ACTIVE CYCLES + FEEDBACK TYPES
+         ACTIVE CYCLES + FEEDBACK ACTIVITY
          ============================================================ -->
 
     <section class="mb-4">
@@ -1559,9 +1657,7 @@ $currentDateTime = date('d M Y, h:i A');
         <div class="row g-4">
 
 
-            <!-- ====================================================
-                 ACTIVE FEEDBACK CYCLES
-                 ==================================================== -->
+            <!-- Active Feedback Cycles -->
 
             <div class="col-12 col-lg-7">
 
@@ -1574,7 +1670,8 @@ $currentDateTime = date('d M Y, h:i A');
                         </h4>
 
                         <p>
-                            Feedback cycles currently accepting submissions.
+                            Feedback cycles currently accepting
+                            submissions.
                         </p>
 
                     </div>
@@ -1679,9 +1776,7 @@ $currentDateTime = date('d M Y, h:i A');
             </div>
 
 
-            <!-- ====================================================
-                 SUBMISSIONS BY TYPE
-                 ==================================================== -->
+            <!-- Feedback Activity -->
 
             <div class="col-12 col-lg-5">
 
@@ -1794,9 +1889,7 @@ $currentDateTime = date('d M Y, h:i A');
             <?php if (!$feedbackForms): ?>
 
                 <div class="empty-state">
-
                     No feedback forms have been created yet.
-
                 </div>
 
             <?php else: ?>
@@ -1809,7 +1902,9 @@ $currentDateTime = date('d M Y, h:i A');
 
                             <div class="module-card">
 
-                                <div class="d-flex justify-content-between gap-2">
+                                <div
+                                    class="d-flex justify-content-between gap-2"
+                                >
 
                                     <div class="module-title">
 
@@ -1821,13 +1916,16 @@ $currentDateTime = date('d M Y, h:i A');
 
 
                                     <?php
+
                                     $formStatus =
                                         strtolower(
-                                            (string) $form['status']
+                                            (string)
+                                            $form['status']
                                         );
 
                                     $statusClass =
                                         match ($formStatus) {
+
                                             'open' =>
                                                 'status-open',
 
@@ -1846,10 +1944,13 @@ $currentDateTime = date('d M Y, h:i A');
                                             default =>
                                                 'status-closed'
                                         };
+
                                     ?>
 
                                     <span
-                                        class="status-badge <?= eAdmin($statusClass) ?>"
+                                        class="status-badge <?= eAdmin(
+                                            $statusClass
+                                        ) ?>"
                                     >
                                         <?= eAdmin(
                                             $form['status']
@@ -1933,9 +2034,7 @@ $currentDateTime = date('d M Y, h:i A');
             <?php if (!$recentSubmissions): ?>
 
                 <div class="empty-state">
-
                     No feedback submissions have been recorded yet.
-
                 </div>
 
             <?php else: ?>
@@ -1946,29 +2045,17 @@ $currentDateTime = date('d M Y, h:i A');
 
                         <tr>
 
-                            <th>
-                                ID
-                            </th>
+                            <th>ID</th>
 
-                            <th>
-                                Submitted By
-                            </th>
+                            <th>Submitted By</th>
 
-                            <th>
-                                Feedback
-                            </th>
+                            <th>Feedback</th>
 
-                            <th>
-                                Context
-                            </th>
+                            <th>Context</th>
 
-                            <th>
-                                Status
-                            </th>
+                            <th>Status</th>
 
-                            <th>
-                                Submitted At
-                            </th>
+                            <th>Submitted At</th>
 
                         </tr>
 
@@ -2002,7 +2089,9 @@ $currentDateTime = date('d M Y, h:i A');
                                     <div class="fw-semibold text-light">
 
                                         <?= eAdmin(
-                                            $submission['feedback_type_name']
+                                            $submission[
+                                                'feedback_type_name'
+                                            ]
                                         ) ?>
 
                                     </div>
@@ -2055,7 +2144,9 @@ $currentDateTime = date('d M Y, h:i A');
                                             ·
 
                                             <?= eAdmin(
-                                                $submission['section_code']
+                                                $submission[
+                                                    'section_code'
+                                                ]
                                             ) ?>
 
                                         <?php endif; ?>
@@ -2072,16 +2163,20 @@ $currentDateTime = date('d M Y, h:i A');
                                 <td>
 
                                     <?php
+
                                     $submissionStatus =
                                         strtolower(
                                             (string)
-                                            $submission['submission_status']
+                                            $submission[
+                                                'submission_status'
+                                            ]
                                         );
 
                                     $submissionStatusClass =
                                         $submissionStatus === 'submitted'
                                             ? 'status-submitted'
                                             : 'status-closed';
+
                                     ?>
 
                                     <span
@@ -2089,9 +2184,13 @@ $currentDateTime = date('d M Y, h:i A');
                                             $submissionStatusClass
                                         ) ?>"
                                     >
+
                                         <?= eAdmin(
-                                            $submission['submission_status']
+                                            $submission[
+                                                'submission_status'
+                                            ]
                                         ) ?>
+
                                     </span>
 
                                 </td>
@@ -2103,7 +2202,9 @@ $currentDateTime = date('d M Y, h:i A');
                                         date(
                                             'd M Y, h:i A',
                                             strtotime(
-                                                $submission['submitted_at']
+                                                $submission[
+                                                    'submitted_at'
+                                                ]
                                             )
                                         )
                                     ) ?>
@@ -2147,7 +2248,6 @@ $currentDateTime = date('d M Y, h:i A');
         <div class="panel-body">
 
             <div class="row g-2">
-
 
                 <div class="col-12 col-sm-6 col-lg-3">
 
