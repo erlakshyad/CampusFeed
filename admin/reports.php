@@ -1,12 +1,849 @@
 <?php
 
-// Load application configuration and auth
+/*
+|--------------------------------------------------------------------------
+| CampusFeed - Admin Reports
+|--------------------------------------------------------------------------
+| Purpose:
+| This page gives the administrator a basic summary of feedback
+| submissions and responses.
+|
+| Important:
+| - This page does NOT calculate final feedback scores.
+| - We will handle scoring properly in the Feedback Engine phase.
+| - This page only uses data that already exists in the database.
+|--------------------------------------------------------------------------
+*/
+
+// Load application settings.
 require_once __DIR__ . '/../config/app.php';
+
+// Load the PDO database connection.
+require_once __DIR__ . '/../config/database.php';
+
+// Load helper functions such as e().
+require_once __DIR__ . '/../includes/functions.php';
+
+// Load login and role protection.
 require_once __DIR__ . '/../includes/auth.php';
 
-// Only allow admin or iqac roles
-requireRole(['admin', 'iqac']);
+// Only administrators can access this page.
+requireRole('admin');
 
-// Seamlessly redirect to the full analytics & reporting dashboard
-header('Location: ' . BASE_URL . '/reports/dashboard.php');
-exit;
+
+/*
+|--------------------------------------------------------------------------
+| Read selected filters
+|--------------------------------------------------------------------------
+*/
+
+// Selected feedback type.
+// 0 means "all feedback types".
+$feedbackTypeId = isset($_GET['feedback_type_id'])
+    ? (int) $_GET['feedback_type_id']
+    : 0;
+
+// Selected feedback cycle.
+// 0 means "all cycles".
+$cycleId = isset($_GET['feedback_cycle_id'])
+    ? (int) $_GET['feedback_cycle_id']
+    : 0;
+
+
+/*
+|--------------------------------------------------------------------------
+| Load feedback types for the filter dropdown
+|--------------------------------------------------------------------------
+*/
+
+$stmt = $pdo->query("
+    SELECT
+        feedback_type_id,
+        code,
+        name
+    FROM FEEDBACK_TYPES
+    WHERE is_active = 1
+    ORDER BY name
+");
+
+$feedbackTypes = $stmt->fetchAll();
+
+
+/*
+|--------------------------------------------------------------------------
+| Load feedback cycles for the filter dropdown
+|--------------------------------------------------------------------------
+*/
+
+$stmt = $pdo->query("
+    SELECT
+        feedback_cycle_id,
+        name,
+        status
+    FROM FEEDBACK_CYCLES
+    ORDER BY start_at DESC, feedback_cycle_id DESC
+");
+
+$cycles = $stmt->fetchAll();
+
+
+/*
+|--------------------------------------------------------------------------
+| Build filter conditions
+|--------------------------------------------------------------------------
+|
+| We use prepared-statement parameters instead of putting user input
+| directly into the SQL query.
+|--------------------------------------------------------------------------
+*/
+
+$where = [];
+$params = [];
+
+if ($feedbackTypeId > 0) {
+
+    $where[] = "ft.feedback_type_id = ?";
+    $params[] = $feedbackTypeId;
+}
+
+if ($cycleId > 0) {
+
+    $where[] = "fc.feedback_cycle_id = ?";
+    $params[] = $cycleId;
+}
+
+$whereSql = '';
+
+if (!empty($where)) {
+
+    $whereSql = 'WHERE ' . implode(' AND ', $where);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Basic submission statistics
+|--------------------------------------------------------------------------
+|
+| This counts submissions matching the selected filters.
+|--------------------------------------------------------------------------
+*/
+
+$stmt = $pdo->prepare("
+    SELECT
+
+        COUNT(*) AS total_submissions,
+
+        SUM(
+            CASE
+                WHEN fs.submission_status = 'submitted'
+                THEN 1
+                ELSE 0
+            END
+        ) AS submitted_count,
+
+        SUM(
+            CASE
+                WHEN fs.submission_status = 'draft'
+                THEN 1
+                ELSE 0
+            END
+        ) AS draft_count,
+
+        SUM(
+            CASE
+                WHEN fs.submission_status = 'invalid'
+                THEN 1
+                ELSE 0
+            END
+        ) AS invalid_count,
+
+        SUM(
+            CASE
+                WHEN fs.submission_status = 'withdrawn'
+                THEN 1
+                ELSE 0
+            END
+        ) AS withdrawn_count
+
+    FROM FEEDBACK_SUBMISSIONS fs
+
+    INNER JOIN FEEDBACK_FORM_ACTIVATIONS a
+        ON a.activation_id = fs.activation_id
+
+    INNER JOIN FEEDBACK_CYCLES fc
+        ON fc.feedback_cycle_id = a.feedback_cycle_id
+
+    INNER JOIN FEEDBACK_FORMS ff
+        ON ff.feedback_form_id = a.feedback_form_id
+
+    INNER JOIN FEEDBACK_TYPES ft
+        ON ft.feedback_type_id = ff.feedback_type_id
+
+    $whereSql
+");
+
+$stmt->execute($params);
+
+$stats = $stmt->fetch();
+
+
+/*
+|--------------------------------------------------------------------------
+| Response statistics
+|--------------------------------------------------------------------------
+|
+| This tells the administrator how many individual answers have been
+| stored for the selected submissions.
+|--------------------------------------------------------------------------
+*/
+
+$stmt = $pdo->prepare("
+    SELECT
+        COUNT(fr.response_id) AS total_responses
+
+    FROM FEEDBACK_RESPONSES fr
+
+    INNER JOIN FEEDBACK_SUBMISSIONS fs
+        ON fs.submission_id = fr.submission_id
+
+    INNER JOIN FEEDBACK_FORM_ACTIVATIONS a
+        ON a.activation_id = fs.activation_id
+
+    INNER JOIN FEEDBACK_CYCLES fc
+        ON fc.feedback_cycle_id = a.feedback_cycle_id
+
+    INNER JOIN FEEDBACK_FORMS ff
+        ON ff.feedback_form_id = a.feedback_form_id
+
+    INNER JOIN FEEDBACK_TYPES ft
+        ON ft.feedback_type_id = ff.feedback_type_id
+
+    $whereSql
+");
+
+$stmt->execute($params);
+
+$responseStats = $stmt->fetch();
+
+
+/*
+|--------------------------------------------------------------------------
+| Submission breakdown by feedback type
+|--------------------------------------------------------------------------
+|
+| This shows how many submissions belong to each feedback type.
+|--------------------------------------------------------------------------
+*/
+
+$stmt = $pdo->prepare("
+    SELECT
+        ft.code,
+        ft.name,
+        COUNT(fs.submission_id) AS submission_count
+
+    FROM FEEDBACK_TYPES ft
+
+    LEFT JOIN FEEDBACK_FORMS ff
+        ON ff.feedback_type_id = ft.feedback_type_id
+
+    LEFT JOIN FEEDBACK_FORM_ACTIVATIONS a
+        ON a.feedback_form_id = ff.feedback_form_id
+
+    LEFT JOIN FEEDBACK_CYCLES fc
+        ON fc.feedback_cycle_id = a.feedback_cycle_id
+
+    LEFT JOIN FEEDBACK_SUBMISSIONS fs
+        ON fs.activation_id = a.activation_id
+
+    WHERE ft.is_active = 1
+
+    GROUP BY
+        ft.feedback_type_id,
+        ft.code,
+        ft.name
+
+    ORDER BY ft.name
+");
+
+$stmt->execute();
+
+$typeBreakdown = $stmt->fetchAll();
+
+
+/*
+|--------------------------------------------------------------------------
+| Page
+|--------------------------------------------------------------------------
+*/
+
+$pageTitle = 'Reports';
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        <?= e($pageTitle) ?> - <?= e(APP_NAME) ?>
+    </title>
+
+
+    <!-- Bootstrap provides the basic responsive layout and components. -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /*
+        |--------------------------------------------------------------
+        | CampusFeed dark theme
+        |--------------------------------------------------------------
+        */
+
+        body {
+            background: #101217;
+            color: #f1f3f5;
+        }
+
+        .navbar {
+            background: #212529;
+        }
+
+        .card {
+            background: #191c22;
+            border: 1px solid #2b3038;
+        }
+
+        .card-header {
+            background: #21252b;
+            border-bottom: 1px solid #2b3038;
+        }
+
+        .form-select {
+            background: #21252b;
+            color: #f1f3f5;
+            border-color: #3a4049;
+        }
+
+        .form-select option {
+            background: #21252b;
+            color: #f1f3f5;
+        }
+
+        .table {
+            --bs-table-bg: #191c22;
+            --bs-table-color: #f1f3f5;
+        }
+
+        .text-muted {
+            color: #c5ccd6 !important;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .page-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================================================================
+     ADMIN NAVBAR
+================================================================ -->
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid">
+
+        <a
+            class="navbar-brand"
+            href="<?= e(BASE_URL) ?>/admin/dashboard.php"
+        >
+            <?= e(APP_NAME) ?> Admin
+        </a>
+
+
+        <div class="d-flex gap-2">
+
+            <a
+                href="<?= e(BASE_URL) ?>/admin/dashboard.php"
+                class="btn btn-outline-light btn-sm"
+            >
+                Dashboard
+            </a>
+
+            <a
+                href="<?= e(BASE_URL) ?>/logout.php"
+                class="btn btn-outline-danger btn-sm"
+            >
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<div class="container-fluid py-4 page-container">
+
+
+    <!-- ============================================================
+         PAGE TITLE
+    ============================================================= -->
+
+    <div class="mb-4">
+
+        <h1 class="h3 mb-1">
+            Reports
+        </h1>
+
+        <p class="text-muted mb-0">
+            View basic feedback submission and response statistics.
+        </p>
+
+    </div>
+
+
+    <!-- ============================================================
+         FILTERS
+    ============================================================= -->
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+
+            <strong>
+                Report Filters
+            </strong>
+
+        </div>
+
+
+        <div class="card-body">
+
+            <form method="get">
+
+                <div class="row g-3 align-items-end">
+
+
+                    <!-- Feedback type filter -->
+
+                    <div class="col-md-5">
+
+                        <label class="form-label">
+                            Feedback Type
+                        </label>
+
+                        <select
+                            name="feedback_type_id"
+                            class="form-select"
+                        >
+
+                            <option value="0">
+                                All feedback types
+                            </option>
+
+
+                            <?php foreach ($feedbackTypes as $type): ?>
+
+                                <option
+                                    value="<?= e($type['feedback_type_id']) ?>"
+                                    <?= $feedbackTypeId === (int) $type['feedback_type_id'] ? 'selected' : '' ?>
+                                >
+
+                                    <?= e($type['name']) ?>
+
+                                    (<?= e($type['code']) ?>)
+
+                                </option>
+
+                            <?php endforeach; ?>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Feedback cycle filter -->
+
+                    <div class="col-md-5">
+
+                        <label class="form-label">
+                            Feedback Cycle
+                        </label>
+
+                        <select
+                            name="feedback_cycle_id"
+                            class="form-select"
+                        >
+
+                            <option value="0">
+                                All cycles
+                            </option>
+
+
+                            <?php foreach ($cycles as $cycle): ?>
+
+                                <option
+                                    value="<?= e($cycle['feedback_cycle_id']) ?>"
+                                    <?= $cycleId === (int) $cycle['feedback_cycle_id'] ? 'selected' : '' ?>
+                                >
+
+                                    <?= e($cycle['name']) ?>
+
+                                    (<?= e($cycle['status']) ?>)
+
+                                </option>
+
+                            <?php endforeach; ?>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Apply filter button -->
+
+                    <div class="col-md-2">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100"
+                        >
+                            Apply
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================================================
+         SUMMARY CARDS
+    ============================================================= -->
+
+    <div class="row g-3 mb-4">
+
+
+        <!-- Total submissions -->
+
+        <div class="col-md-3">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="text-muted">
+                        Total Submissions
+                    </div>
+
+                    <div class="stat-number">
+                        <?= e($stats['total_submissions'] ?? 0) ?>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Submitted -->
+
+        <div class="col-md-3">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="text-muted">
+                        Submitted
+                    </div>
+
+                    <div class="stat-number text-success">
+                        <?= e($stats['submitted_count'] ?? 0) ?>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Draft -->
+
+        <div class="col-md-3">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="text-muted">
+                        Draft
+                    </div>
+
+                    <div class="stat-number">
+                        <?= e($stats['draft_count'] ?? 0) ?>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Responses -->
+
+        <div class="col-md-3">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="text-muted">
+                        Total Responses
+                    </div>
+
+                    <div class="stat-number">
+                        <?= e($responseStats['total_responses'] ?? 0) ?>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================================================
+         SUBMISSION STATUS SUMMARY
+    ============================================================= -->
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+
+            <strong>
+                Submission Status
+            </strong>
+
+        </div>
+
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+
+                <div class="col-md-3">
+
+                    <div class="p-3 border rounded">
+
+                        <div class="text-muted">
+                            Submitted
+                        </div>
+
+                        <h4 class="mb-0 text-success">
+                            <?= e($stats['submitted_count'] ?? 0) ?>
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <div class="p-3 border rounded">
+
+                        <div class="text-muted">
+                            Draft
+                        </div>
+
+                        <h4 class="mb-0">
+                            <?= e($stats['draft_count'] ?? 0) ?>
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <div class="p-3 border rounded">
+
+                        <div class="text-muted">
+                            Invalid
+                        </div>
+
+                        <h4 class="mb-0 text-danger">
+                            <?= e($stats['invalid_count'] ?? 0) ?>
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <div class="p-3 border rounded">
+
+                        <div class="text-muted">
+                            Withdrawn
+                        </div>
+
+                        <h4 class="mb-0 text-warning">
+                            <?= e($stats['withdrawn_count'] ?? 0) ?>
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================================================
+         FEEDBACK TYPE BREAKDOWN
+    ============================================================= -->
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <strong>
+                Submission Breakdown by Feedback Type
+            </strong>
+
+        </div>
+
+
+        <div class="card-body p-0">
+
+
+            <?php if (empty($typeBreakdown)): ?>
+
+                <div class="p-4 text-muted">
+                    No feedback types found.
+                </div>
+
+
+            <?php else: ?>
+
+                <div class="table-responsive">
+
+                    <table class="table table-dark table-hover mb-0">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Code
+                                </th>
+
+                                <th>
+                                    Feedback Type
+                                </th>
+
+                                <th>
+                                    Submissions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                        <?php foreach ($typeBreakdown as $row): ?>
+
+                            <tr>
+
+                                <td>
+                                    <?= e($row['code']) ?>
+                                </td>
+
+                                <td>
+                                    <?= e($row['name']) ?>
+                                </td>
+
+                                <td>
+                                    <?= e($row['submission_count']) ?>
+                                </td>
+
+                            </tr>
+
+                        <?php endforeach; ?>
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <?php endif; ?>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- Bootstrap JavaScript -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+</body>
+
+</html>
