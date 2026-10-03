@@ -3133,3 +3133,3775 @@ body.campusfeed-home {
         width: 100%;
     }
 }
+/* =========================================================
+   CAMPUSFEED INDEX PAGE - MODERN COLLEGE PORTAL
+   ========================================================= */
+
+body.campusfeed-index {
+    margin: 0;
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            rgba(4, 12, 24, 0.72),
+            rgba(4, 12, 24, 0.82)
+        ),
+        url("../campus-background.jpg") center center / cover no-repeat fixed;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ================= CONTAINERS ================= */
+
+.index-container,
+.index-section-container,
+.index-hero-container,
+.index-footer-inner {
+    width: min(1180px, 92%);
+    margin: auto;
+}
+
+
+/* ================= NAVBAR ================= */
+
+.index-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(10, 20, 35, 0.42);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.index-container {
+    min-height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.index-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    color: #ffffff !important;
+    text-decoration: none;
+
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.index-logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.index-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.index-nav-links > a:not(.index-login-btn) {
+    color: #ffffff !important;
+    text-decoration: none;
+
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    transition: 0.25s ease;
+}
+
+.index-nav-links > a:not(.index-login-btn):hover {
+    color: #ffc107 !important;
+}
+
+
+/* Login button */
+
+.index-login-btn {
+    padding: 10px 22px;
+
+    color: #111111 !important;
+    background: #ffc107;
+
+    border: 2px solid #ffc107;
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+
+    transition: 0.25s ease;
+}
+
+.index-login-btn:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+
+    transform: translateY(-2px);
+}
+
+
+/* ================= HERO ================= */
+
+.index-hero {
+    min-height: 620px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 75px 0;
+}
+
+.index-hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+
+    gap: 75px;
+}
+
+
+/* Campus image */
+
+.index-image-card {
+    position: relative;
+
+    min-height: 450px;
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.45);
+
+    background: rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(10px);
+}
+
+.index-image-card img {
+    width: 100%;
+    height: 100%;
+
+    min-height: 450px;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 0.6s ease;
+}
+
+.index-image-card:hover img {
+    transform: scale(1.05);
+}
+
+.index-image-overlay {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    padding: 24px;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(0, 0, 0, 0.85)
+        );
+}
+
+.index-image-overlay span {
+    font-size: 0.8rem;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* Hero content */
+
+.index-hero-content {
+    max-width: 560px;
+}
+
+.index-small-badge {
+    display: inline-block;
+
+    margin-bottom: 18px;
+    padding: 7px 15px;
+
+    background: rgba(255, 193, 7, 0.95);
+
+    color: #111111;
+
+    border-radius: 30px;
+
+    font-size: 0.72rem;
+    font-weight: 900;
+
+    letter-spacing: 1.5px;
+}
+
+.index-hero-content h1 {
+    margin: 0 0 12px;
+
+    color: #ffffff;
+
+    font-size: clamp(3rem, 6vw, 5.5rem);
+
+    line-height: 0.9;
+
+    font-weight: 900;
+
+    letter-spacing: -3px;
+}
+
+.index-hero-content h1 span {
+    color: #ffc107;
+}
+
+.index-hero-content h2 {
+    margin: 0 0 22px;
+
+    color: #ffffff;
+
+    font-size: clamp(1.8rem, 3vw, 3rem);
+
+    line-height: 1.05;
+
+    font-weight: 700;
+}
+
+.index-hero-content h2 strong {
+    color: #ffc107;
+}
+
+.index-hero-content p {
+    max-width: 500px;
+
+    margin-bottom: 30px;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    font-size: 1.05rem;
+
+    line-height: 1.7;
+}
+
+
+/* Main button */
+
+.index-main-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 14px 24px;
+
+    color: #111111 !important;
+    background: #ffc107;
+
+    border: 2px solid #ffc107;
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+    transition: 0.25s ease;
+}
+
+.index-main-btn span {
+    font-size: 1.3rem;
+}
+
+.index-main-btn:hover {
+    color: #111111 !important;
+
+    background: #ffffff;
+    border-color: #ffffff;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ================= PROCESS ================= */
+
+.index-process {
+    padding: 100px 0;
+
+    background: rgba(0, 0, 0, 0.18);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.index-section-heading {
+    text-align: center;
+
+    max-width: 700px;
+
+    margin: 0 auto 55px;
+}
+
+.index-section-heading > span {
+    color: #ffc107;
+
+    font-size: 0.75rem;
+    font-weight: 900;
+
+    letter-spacing: 2px;
+}
+
+.index-section-heading h2 {
+    margin: 10px 0 12px;
+
+    color: #ffffff;
+
+    font-size: 2.3rem;
+    font-weight: 900;
+}
+
+.index-section-heading p {
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.68);
+
+    line-height: 1.7;
+}
+
+
+/* Process cards */
+
+.index-process-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 24px;
+}
+
+.index-process-card {
+    position: relative;
+
+    padding: 32px 28px;
+
+    min-height: 250px;
+
+    background: rgba(255, 255, 255, 0.09);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 22px;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+
+    transition: 0.3s ease;
+}
+
+.index-process-card:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(255, 193, 7, 0.65);
+
+    background: rgba(255, 255, 255, 0.13);
+}
+
+.process-number {
+    color: rgba(255, 193, 7, 0.55);
+
+    font-size: 2.2rem;
+    font-weight: 900;
+}
+
+.process-icon {
+    margin: 18px 0;
+
+    font-size: 2.2rem;
+}
+
+.index-process-card h3 {
+    margin-bottom: 10px;
+
+    color: #ffffff;
+
+    font-size: 1.15rem;
+    font-weight: 900;
+
+    letter-spacing: 1px;
+}
+
+.index-process-card p {
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.68);
+
+    line-height: 1.6;
+}
+
+
+/* ================= USERS ================= */
+
+.index-users {
+    padding: 100px 0;
+}
+
+.index-users-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 24px;
+}
+
+.index-user-card {
+    padding: 35px 28px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.09);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 22px;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    transition: 0.3s ease;
+}
+
+.index-user-card:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(255, 193, 7, 0.65);
+}
+
+.user-icon {
+    margin-bottom: 18px;
+
+    font-size: 2.8rem;
+}
+
+.index-user-card h3 {
+    margin-bottom: 12px;
+
+    color: #ffc107;
+
+    font-size: 1.1rem;
+    font-weight: 900;
+
+    letter-spacing: 1px;
+}
+
+.index-user-card p {
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.7);
+
+    line-height: 1.65;
+}
+
+
+/* ================= CTA ================= */
+
+.index-cta {
+    padding: 80px 20px;
+}
+
+.index-cta-card {
+    width: min(900px, 100%);
+
+    margin: auto;
+
+    padding: 60px 35px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.1);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 28px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.3);
+}
+
+.index-cta-card h2 {
+    margin: 10px 0 15px;
+
+    color: #ffffff;
+
+    font-size: clamp(2rem, 5vw, 3.5rem);
+
+    font-weight: 900;
+}
+
+.index-cta-card h2 span {
+    color: #ffc107;
+}
+
+.index-cta-card p {
+    margin: 0 auto 28px;
+
+    max-width: 600px;
+
+    color: rgba(255, 255, 255, 0.7);
+
+    line-height: 1.7;
+}
+
+
+/* ================= FOOTER ================= */
+
+.index-footer {
+    padding: 28px 0;
+
+    background: rgba(0, 0, 0, 0.3);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.index-footer-inner {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+.index-footer strong {
+    color: #ffffff;
+
+    font-size: 0.9rem;
+}
+
+.index-footer p {
+    margin: 5px 0 0;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    font-size: 0.8rem;
+}
+
+.index-footer-inner > div:last-child {
+    color: rgba(255, 255, 255, 0.6);
+
+    font-size: 0.8rem;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 800px) {
+
+    .index-container {
+        min-height: 70px;
+    }
+
+    .index-brand span {
+        max-width: 190px;
+
+        font-size: 0.78rem;
+
+        line-height: 1.25;
+    }
+
+    .index-logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .index-nav-links {
+        gap: 10px;
+    }
+
+    .index-nav-links > a:not(.index-login-btn) {
+        display: none;
+    }
+
+    .index-login-btn {
+        padding: 9px 16px;
+    }
+
+    .index-hero {
+        padding: 45px 0 65px;
+    }
+
+    .index-hero-container {
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+    }
+
+    .index-image-card {
+        min-height: 300px;
+    }
+
+    .index-image-card img {
+        min-height: 300px;
+    }
+
+    .index-hero-content {
+        text-align: center;
+        margin: auto;
+    }
+
+    .index-hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .index-process,
+    .index-users {
+        padding: 70px 0;
+    }
+
+    .index-process-grid,
+    .index-users-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .index-section-heading h2 {
+        font-size: 1.8rem;
+    }
+
+    .index-footer-inner {
+        flex-direction: column;
+
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .index-brand span {
+        display: none;
+    }
+
+    .index-hero-content h1 {
+        font-size: 3.5rem;
+    }
+
+    .index-hero-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .index-main-btn {
+        width: 100%;
+
+        justify-content: center;
+    }
+
+    .index-cta-card {
+        padding: 45px 22px;
+    }
+}
+/* =========================================================
+/* =========================================================
+   CAMPUSFEED INDEX - LOGIN PAGE GLASS THEME
+   Transparent / Frosted Glass
+   ========================================================= */
+
+body.campusfeed-index {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            rgba(10, 25, 45, 0.28),
+            rgba(10, 25, 45, 0.28)
+        ),
+        url("../campus-background.jpg") center center / cover no-repeat fixed;
+}
+
+
+/* ================= NAVBAR ================= */
+
+.campusfeed-index .index-navbar {
+    background: rgba(20, 35, 55, 0.28);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.campusfeed-index .index-brand {
+    color: #ffffff !important;
+}
+
+.campusfeed-index .index-nav-links > a:not(.index-login-btn) {
+    color: #ffffff !important;
+}
+
+.campusfeed-index .index-nav-links > a:not(.index-login-btn):hover {
+    color: #ffd43b !important;
+}
+
+
+/* ================= LOGIN BUTTON ================= */
+
+.campusfeed-index .index-login-btn {
+    background: rgba(255, 193, 7, 0.88) !important;
+    color: #172033 !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.campusfeed-index .index-login-btn:hover {
+    background: rgba(255, 205, 45, 0.98) !important;
+}
+
+
+/* ================= HERO ================= */
+
+.campusfeed-index .index-hero {
+    background: transparent;
+}
+
+
+/* Campus image card */
+
+.campusfeed-index .index-image-card {
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.30);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.20);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+
+/* Image overlay */
+
+.campusfeed-index .index-image-overlay {
+    background:
+        linear-gradient(
+            transparent,
+            rgba(5, 20, 40, 0.62)
+        );
+}
+
+
+/* ================= HERO TEXT ================= */
+
+.campusfeed-index .index-hero-content h1 {
+    color: #ffffff;
+}
+
+.campusfeed-index .index-hero-content h1 span {
+    color: #ffd43b;
+}
+
+.campusfeed-index .index-hero-content h2 {
+    color: #ffffff;
+}
+
+.campusfeed-index .index-hero-content h2 strong {
+    color: #ffd43b;
+}
+
+.campusfeed-index .index-hero-content p {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+
+/* ================= SMALL BADGES ================= */
+
+.campusfeed-index .index-small-badge {
+    background: rgba(255, 193, 7, 0.82);
+
+    color: #172033;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+
+/* ================= MAIN BUTTON ================= */
+
+.campusfeed-index .index-main-btn {
+    background: rgba(255, 193, 7, 0.88);
+
+    color: #172033 !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+.campusfeed-index .index-main-btn:hover {
+    background: rgba(255, 211, 65, 0.98);
+    color: #172033 !important;
+}
+
+
+/* =========================================================
+   GLASS CARDS
+   SAME STYLE AS LOGIN PAGE
+   ========================================================= */
+
+.campusfeed-index .index-process-card,
+.campusfeed-index .index-user-card,
+.campusfeed-index .index-cta-card {
+
+    background: rgba(255, 255, 255, 0.13);
+
+    border: 1px solid rgba(255, 255, 255, 0.28);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.16);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+
+/* Card hover */
+
+.campusfeed-index .index-process-card:hover,
+.campusfeed-index .index-user-card:hover {
+
+    background: rgba(255, 255, 255, 0.18);
+
+    border-color: rgba(255, 211, 65, 0.55);
+
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.22);
+}
+
+
+/* ================= PROCESS SECTION ================= */
+
+.campusfeed-index .index-process {
+    background: rgba(10, 25, 45, 0.10);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+/* ================= USERS SECTION ================= */
+
+.campusfeed-index .index-users {
+    background: rgba(10, 25, 45, 0.08);
+}
+
+
+/* ================= SECTION HEADINGS ================= */
+
+.campusfeed-index .index-section-heading span {
+    color: #ffd43b;
+}
+
+.campusfeed-index .index-section-heading h2 {
+    color: #ffffff;
+}
+
+.campusfeed-index .index-section-heading p {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+
+/* ================= PROCESS CARDS ================= */
+
+.campusfeed-index .index-process-card h3 {
+    color: #ffffff;
+}
+
+.campusfeed-index .index-process-card p {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.campusfeed-index .process-number {
+    color: #ffd43b;
+}
+
+
+/* ================= USER CARDS ================= */
+
+.campusfeed-index .index-user-card h3 {
+    color: #ffd43b;
+}
+
+.campusfeed-index .index-user-card p {
+    color: rgba(255, 255, 255, 0.80);
+}
+
+
+/* ================= ICONS ================= */
+
+.campusfeed-index .process-icon,
+.campusfeed-index .user-icon {
+    color: #ffffff;
+}
+
+
+/* ================= CTA ================= */
+
+.campusfeed-index .index-cta {
+    background: rgba(10, 25, 45, 0.10);
+}
+
+.campusfeed-index .index-cta-card h2 {
+    color: #ffffff;
+}
+
+.campusfeed-index .index-cta-card p {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+
+/* ================= FOOTER ================= */
+
+.campusfeed-index .index-footer {
+    background: rgba(10, 25, 45, 0.30);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.campusfeed-index .index-footer strong {
+    color: #ffffff;
+}
+
+.campusfeed-index .index-footer p,
+.campusfeed-index .index-footer-inner > div:last-child {
+    color: rgba(255, 255, 255, 0.70);
+}
+/* =========================================================
+   CAMPUSFEED HOME - FINAL STRUCTURE
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE BACKGROUND
+   ========================================================= */
+
+body.campusfeed-home {
+
+    min-height: 100vh;
+
+    margin: 0;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            rgba(8, 22, 40, 0.42),
+            rgba(8, 22, 40, 0.48)
+        ),
+        url("../campus-background.jpg")
+        center center / cover no-repeat fixed;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.campusfeed-home .home-navbar {
+
+    width: 100%;
+
+    padding: 15px 0;
+
+    background:
+        rgba(20, 35, 55, 0.25);
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.20);
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+}
+
+
+.campusfeed-home .home-brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+}
+
+
+.campusfeed-home .home-logo {
+
+    width: 58px;
+
+    height: 58px;
+
+    object-fit: contain;
+}
+
+
+.campusfeed-home .college-name {
+
+    color: #ffffff;
+
+    font-size: 1.05rem;
+
+    font-weight: 800;
+
+    letter-spacing: 0.7px;
+}
+
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.campusfeed-home .home-hero {
+
+    min-height: 600px;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 70px 0;
+}
+
+
+.campusfeed-home .home-hero-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.05fr)
+        minmax(350px, 0.95fr);
+
+    align-items: center;
+
+    gap: 70px;
+}
+
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
+
+.campusfeed-home .home-hero-content {
+
+    position: relative;
+
+    padding: 30px 10px 30px 20px;
+}
+
+
+.campusfeed-home .hero-label {
+
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    padding: 7px 15px;
+
+    background:
+        rgba(255, 193, 7, 0.82);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.30);
+
+    border-radius: 20px;
+
+    color: #172033;
+
+    font-size: 0.76rem;
+
+    font-weight: 800;
+
+    letter-spacing: 1.4px;
+}
+
+
+.campusfeed-home .home-hero-content h1 {
+
+    position: relative;
+
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: clamp(3rem, 5vw, 5.2rem);
+
+    line-height: 0.98;
+
+    font-weight: 800;
+
+    letter-spacing: -2px;
+}
+
+
+.campusfeed-home .home-hero-content h1 span {
+
+    display: block;
+
+    color: #ffffff;
+}
+
+
+.campusfeed-home .home-hero-content h1 strong {
+
+    display: block;
+
+    color: #ffd43b;
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   DECORATIVE QUOTES
+   ========================================================= */
+
+.campusfeed-home .hero-quote {
+
+    position: absolute;
+
+    z-index: 0;
+
+    color:
+        rgba(255, 255, 255, 0.18);
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 9rem;
+
+    line-height: 1;
+
+    pointer-events: none;
+}
+
+
+.campusfeed-home .hero-quote-left {
+
+    top: -15px;
+
+    left: -5px;
+}
+
+
+.campusfeed-home .hero-quote-right {
+
+    right: 5px;
+
+    bottom: 125px;
+}
+
+
+/* =========================================================
+   HERO DESCRIPTION
+   ========================================================= */
+
+.campusfeed-home .home-description {
+
+    max-width: 590px;
+
+    margin:
+        28px 0 30px;
+
+    color:
+        rgba(255, 255, 255, 0.84);
+
+    font-size: 1.02rem;
+
+    line-height: 1.75;
+}
+
+
+/* =========================================================
+   HERO LOGIN BUTTON
+   ========================================================= */
+
+.campusfeed-home .home-login-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding:
+        13px 22px;
+
+    background:
+        rgba(255, 193, 7, 0.90);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.35);
+
+    border-radius: 9px;
+
+    color: #172033 !important;
+
+    font-size: 0.92rem;
+
+    font-weight: 800;
+
+    letter-spacing: 0.4px;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.18);
+
+    transition:
+        0.25s ease;
+}
+
+
+.campusfeed-home .home-login-btn span {
+
+    font-size: 1.25rem;
+
+    line-height: 1;
+}
+
+
+.campusfeed-home .home-login-btn:hover {
+
+    background:
+        rgba(255, 211, 65, 0.98);
+
+    color: #172033 !important;
+
+    transform:
+        translateY(-2px);
+}
+
+
+
+/* =========================================================
+   HERO IMAGE
+   ========================================================= */
+
+.campusfeed-home .home-hero-image {
+
+    display: flex;
+
+    justify-content: center;
+}
+
+
+.campusfeed-home .hero-image-card {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 500px;
+
+    height: 400px;
+
+    overflow: hidden;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.30);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.24);
+
+    backdrop-filter: blur(8px);
+
+    -webkit-backdrop-filter: blur(8px);
+}
+
+
+.campusfeed-home .hero-image-card img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+.campusfeed-home .hero-image-overlay {
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: 0;
+
+    padding: 45px 20px 20px;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(5, 20, 40, 0.72)
+        );
+}
+
+
+.campusfeed-home .hero-image-overlay span {
+
+    color: #ffffff;
+
+    font-size: 0.76rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+
+
+/* =========================================================
+   HOW IT WORKS
+   ========================================================= */
+
+.campusfeed-home .home-process {
+
+    padding: 90px 0;
+
+    background:
+        rgba(10, 25, 45, 0.13);
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.12);
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+.campusfeed-home .home-section-heading {
+
+    position: relative;
+
+    text-align: center;
+
+    margin-bottom: 55px;
+}
+
+
+.campusfeed-home .home-section-heading span {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #ffd43b;
+
+    font-size: 0.75rem;
+
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+}
+
+
+.campusfeed-home .home-section-heading h2 {
+
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 2rem;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+}
+
+
+.campusfeed-home .section-quote {
+
+    position: absolute;
+
+    top: -48px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color:
+        rgba(255, 255, 255, 0.14);
+
+    font-family: Georgia, serif;
+
+    font-size: 5rem;
+
+    line-height: 1;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   PROCESS GRID
+   ========================================================= */
+
+.campusfeed-home .home-process-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+
+.campusfeed-home .home-process-card {
+
+    position: relative;
+
+    min-height: 230px;
+
+    padding: 28px;
+
+    background:
+        rgba(255, 255, 255, 0.13);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.28);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(14px);
+
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.14);
+
+    transition:
+        0.25s ease;
+}
+
+
+.campusfeed-home .home-process-card:hover {
+
+    background:
+        rgba(255, 255, 255, 0.18);
+
+    border-color:
+        rgba(255, 211, 65, 0.48);
+
+    transform:
+        translateY(-4px);
+}
+
+
+.campusfeed-home .process-number {
+
+    color: #ffd43b;
+
+    font-size: 2.3rem;
+
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+
+.campusfeed-home .process-line {
+
+    width: 40px;
+
+    height: 2px;
+
+    margin:
+        15px 0 22px;
+
+    background:
+        rgba(255, 193, 7, 0.80);
+}
+
+
+.campusfeed-home .home-process-card h3 {
+
+    margin-bottom: 12px;
+
+    color: #ffffff;
+
+    font-size: 1.05rem;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+}
+
+
+.campusfeed-home .home-process-card p {
+
+    margin: 0;
+
+    color:
+        rgba(255, 255, 255, 0.76);
+
+    font-size: 0.92rem;
+
+    line-height: 1.65;
+}
+
+
+
+/* =========================================================
+   MADE FOR THE CAMPUS
+   ========================================================= */
+
+.campusfeed-home .home-community {
+
+    padding: 90px 0;
+
+    background:
+        rgba(5, 20, 40, 0.10);
+}
+
+
+.campusfeed-home .home-community-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+
+.campusfeed-home .home-community-card {
+
+    position: relative;
+
+    min-height: 220px;
+
+    padding: 32px;
+
+    background:
+        rgba(255, 255, 255, 0.13);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.28);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(14px);
+
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.14);
+
+    overflow: hidden;
+
+    transition:
+        0.25s ease;
+}
+
+
+.campusfeed-home .home-community-card:hover {
+
+    background:
+        rgba(255, 255, 255, 0.18);
+
+    border-color:
+        rgba(255, 211, 65, 0.48);
+
+    transform:
+        translateY(-4px);
+}
+
+
+.campusfeed-home .community-quote {
+
+    position: absolute;
+
+    top: -12px;
+
+    right: 15px;
+
+    color:
+        rgba(255, 255, 255, 0.14);
+
+    font-family: Georgia, serif;
+
+    font-size: 6rem;
+
+    line-height: 1;
+}
+
+
+.campusfeed-home .home-community-card h3 {
+
+    position: relative;
+
+    margin-top: 20px;
+
+    margin-bottom: 15px;
+
+    color: #ffd43b;
+
+    font-size: 1.15rem;
+
+    font-weight: 800;
+
+    letter-spacing: 0.7px;
+}
+
+
+.campusfeed-home .home-community-card p {
+
+    position: relative;
+
+    margin: 0;
+
+    color:
+        rgba(255, 255, 255, 0.78);
+
+    font-size: 0.93rem;
+
+    line-height: 1.7;
+}
+
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.campusfeed-home .home-footer {
+
+    padding: 25px 0;
+
+    background:
+        rgba(8, 22, 40, 0.34);
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.14);
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+}
+
+
+.campusfeed-home .footer-inner {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color:
+        rgba(255, 255, 255, 0.72);
+
+    font-size: 0.82rem;
+}
+
+
+.campusfeed-home .footer-inner strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #ffffff;
+
+    font-size: 0.85rem;
+}
+
+
+.campusfeed-home .footer-inner p {
+
+    margin: 0;
+}
+
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .campusfeed-home .home-hero-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+
+    .campusfeed-home .home-hero-content {
+
+        padding-left: 0;
+
+        text-align: center;
+    }
+
+    .campusfeed-home .home-description {
+
+        margin-left: auto;
+
+        margin-right: auto;
+    }
+
+    .campusfeed-home .home-hero-image {
+
+        order: 2;
+    }
+
+    .campusfeed-home .hero-image-card {
+
+        max-width: 650px;
+
+        height: 360px;
+    }
+
+    .campusfeed-home .home-process-grid,
+    .campusfeed-home .home-community-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .campusfeed-home {
+
+        background-attachment: scroll !important;
+    }
+
+    .campusfeed-home .home-navbar {
+
+        padding: 12px 0;
+    }
+
+    .campusfeed-home .home-logo {
+
+        width: 48px;
+
+        height: 48px;
+    }
+
+    .campusfeed-home .college-name {
+
+        font-size: 0.82rem;
+
+        line-height: 1.3;
+    }
+
+    .campusfeed-home .home-hero {
+
+        padding: 50px 0;
+    }
+
+    .campusfeed-home .home-hero-content h1 {
+
+        font-size: 2.8rem;
+
+        letter-spacing: -1px;
+    }
+
+    .campusfeed-home .hero-image-card {
+
+        height: 280px;
+
+        border-radius: 16px;
+    }
+
+    .campusfeed-home .home-process,
+    .campusfeed-home .home-community {
+
+        padding: 65px 0;
+    }
+
+    .campusfeed-home .home-section-heading h2 {
+
+        font-size: 1.6rem;
+    }
+
+    .campusfeed-home .home-process-card,
+    .campusfeed-home .home-community-card {
+
+        min-height: auto;
+
+        padding: 25px;
+    }
+
+    .campusfeed-home .footer-inner {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+}
+/* =========================================================
+   REMOVE BLUE TINT FROM CAMPUSFEED HOME
+   ========================================================= */
+
+body.campusfeed-home {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.18),
+            rgba(0, 0, 0, 0.22)
+        ),
+        url("../campus-background.jpg")
+        center center / cover no-repeat fixed;
+}
+
+
+/* Keep glass neutral instead of blue */
+
+.campusfeed-home .home-navbar {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.campusfeed-home .home-process {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.campusfeed-home .home-community {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.campusfeed-home .home-process-card,
+.campusfeed-home .home-community-card {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.campusfeed-home .home-process-card:hover,
+.campusfeed-home .home-community-card:hover {
+    background: rgba(255, 255, 255, 0.17);
+}
+
+.campusfeed-home .home-footer {
+    background: rgba(0, 0, 0, 0.18);
+}
+/* =========================================================
+   CAMPUSFEED ADMIN DASHBOARD - GLASS CAMPUS THEME
+   CSS ONLY - NO DATABASE / BACKEND CHANGES
+   ========================================================= */
+
+/* Campus background */
+body:has(.admin-navbar) {
+    min-height: 100vh !important;
+    margin: 0 !important;
+    color: #ffffff !important;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.28),
+            rgba(0, 0, 0, 0.38)
+        ),
+        url("../campus-background.jpg") center center / cover no-repeat fixed !important;
+}
+
+/* Main container */
+body:has(.admin-navbar) .admin-container {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 50px !important;
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+body:has(.admin-navbar) .admin-navbar {
+    background: rgba(20, 20, 20, 0.35) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18) !important;
+}
+
+body:has(.admin-navbar) .admin-navbar .navbar-brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.4px !important;
+}
+
+/* GPA logo using existing image */
+body:has(.admin-navbar) .admin-navbar .navbar-brand::before {
+    content: "" !important;
+    display: inline-block !important;
+
+    width: 42px !important;
+    height: 42px !important;
+
+    background: url("../gpa-logo.png") center / contain no-repeat !important;
+
+    flex: 0 0 42px !important;
+}
+
+body:has(.admin-navbar) .admin-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.90) !important;
+    font-weight: 600 !important;
+    transition: all 0.25s ease !important;
+}
+
+body:has(.admin-navbar) .admin-navbar .nav-link:hover {
+    color: #ffd43b !important;
+}
+
+body:has(.admin-navbar) .admin-navbar .navbar-toggler {
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+}
+
+body:has(.admin-navbar) .admin-navbar .navbar-toggler-icon {
+    filter: brightness(0) invert(1) !important;
+}
+
+/* =========================================================
+   WELCOME SECTION
+   ========================================================= */
+
+body:has(.admin-navbar) .welcome-section {
+    background: rgba(20, 20, 20, 0.35) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 24px !important;
+
+    padding: 30px !important;
+    margin-bottom: 28px !important;
+
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.20) !important;
+}
+
+body:has(.admin-navbar) .welcome-section h1,
+body:has(.admin-navbar) .welcome-section h2,
+body:has(.admin-navbar) .welcome-section h3 {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+
+body:has(.admin-navbar) .dashboard-time {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* =========================================================
+   STAT CARDS
+   ========================================================= */
+
+body:has(.admin-navbar) .stat-card {
+    background: rgba(255, 255, 255, 0.11) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    border-radius: 20px !important;
+
+    padding: 24px !important;
+
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18) !important;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease !important;
+}
+
+body:has(.admin-navbar) .stat-card:hover {
+    transform: translateY(-5px) !important;
+
+    background: rgba(255, 255, 255, 0.17) !important;
+
+    border-color: rgba(255, 212, 59, 0.65) !important;
+}
+
+body:has(.admin-navbar) .stat-label {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-weight: 600 !important;
+}
+
+body:has(.admin-navbar) .stat-number {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+
+body:has(.admin-navbar) .stat-link {
+    color: #ffd43b !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+body:has(.admin-navbar) .stat-link:hover {
+    color: #ffe477 !important;
+}
+
+/* =========================================================
+   DASHBOARD PANELS
+   ========================================================= */
+
+body:has(.admin-navbar) .dashboard-panel {
+    background: rgba(20, 20, 20, 0.36) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.23) !important;
+    border-radius: 22px !important;
+
+    overflow: hidden !important;
+
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.20) !important;
+
+    margin-bottom: 28px !important;
+}
+
+body:has(.admin-navbar) .panel-header {
+    background: rgba(255, 255, 255, 0.07) !important;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+
+body:has(.admin-navbar) .panel-body {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+/* =========================================================
+   ADMIN MODULE CARDS
+   ========================================================= */
+
+body:has(.admin-navbar) .module-card {
+    background: rgba(255, 255, 255, 0.08) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 18px !important;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease !important;
+}
+
+body:has(.admin-navbar) .module-card:hover {
+    transform: translateY(-4px) !important;
+
+    background: rgba(255, 255, 255, 0.14) !important;
+
+    border-color: rgba(255, 212, 59, 0.60) !important;
+}
+
+body:has(.admin-navbar) .module-title {
+    color: #ffffff !important;
+    font-weight: 750 !important;
+}
+
+body:has(.admin-navbar) .module-description {
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* =========================================================
+   FEEDBACK CYCLE ITEMS
+   ========================================================= */
+
+body:has(.admin-navbar) .cycle-item {
+    background: rgba(255, 255, 255, 0.07) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 16px !important;
+
+    transition: background 0.25s ease, border-color 0.25s ease !important;
+}
+
+body:has(.admin-navbar) .cycle-item:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 212, 59, 0.50) !important;
+}
+
+body:has(.admin-navbar) .cycle-name {
+    color: #ffffff !important;
+    font-weight: 750 !important;
+}
+
+body:has(.admin-navbar) .cycle-meta {
+    color: rgba(255, 255, 255, 0.68) !important;
+}
+
+/* =========================================================
+   STATUS BADGES
+   ========================================================= */
+
+body:has(.admin-navbar) .status-badge {
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+}
+
+body:has(.admin-navbar) .status-open {
+    background: rgba(34, 197, 94, 0.22) !important;
+    color: #bbf7d0 !important;
+}
+
+body:has(.admin-navbar) .status-published {
+    background: rgba(255, 212, 59, 0.20) !important;
+    color: #ffe477 !important;
+}
+
+body:has(.admin-navbar) .status-draft {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+}
+
+body:has(.admin-navbar) .status-closed {
+    background: rgba(239, 68, 68, 0.20) !important;
+    color: #fecaca !important;
+}
+
+body:has(.admin-navbar) .status-archived {
+    background: rgba(148, 163, 184, 0.20) !important;
+    color: #e2e8f0 !important;
+}
+
+body:has(.admin-navbar) .status-submitted {
+    background: rgba(34, 197, 94, 0.20) !important;
+    color: #bbf7d0 !important;
+}
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+body:has(.admin-navbar) .table-wrapper {
+    border-radius: 16px !important;
+    overflow-x: auto !important;
+}
+
+body:has(.admin-navbar) .admin-table {
+    color: #ffffff !important;
+    background: transparent !important;
+}
+
+body:has(.admin-navbar) .admin-table thead th {
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #ffd43b !important;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.20) !important;
+
+    font-weight: 800 !important;
+}
+
+body:has(.admin-navbar) .admin-table tbody tr {
+    background: transparent !important;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+
+    transition: background 0.2s ease !important;
+}
+
+body:has(.admin-navbar) .admin-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.09) !important;
+}
+
+body:has(.admin-navbar) .admin-table td {
+    color: rgba(255, 255, 255, 0.90) !important;
+}
+
+/* =========================================================
+   FEEDBACK TYPE ROWS
+   ========================================================= */
+
+body:has(.admin-navbar) .type-row {
+    background: rgba(255, 255, 255, 0.06) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.13) !important;
+    border-radius: 14px !important;
+}
+
+body:has(.admin-navbar) .type-name {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+body:has(.admin-navbar) .type-count {
+    color: #ffd43b !important;
+    font-weight: 800 !important;
+}
+
+/* =========================================================
+   QUICK ACTIONS
+   ========================================================= */
+
+body:has(.admin-navbar) .quick-action {
+    background: rgba(255, 255, 255, 0.08) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 16px !important;
+
+    color: #ffffff !important;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease !important;
+}
+
+body:has(.admin-navbar) .quick-action:hover {
+    transform: translateY(-3px) !important;
+
+    background: rgba(255, 212, 59, 0.13) !important;
+
+    border-color: rgba(255, 212, 59, 0.65) !important;
+
+    color: #ffffff !important;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+body:has(.admin-navbar) .btn-outline-primary {
+    color: #ffd43b !important;
+    border-color: rgba(255, 212, 59, 0.65) !important;
+
+    background: rgba(255, 212, 59, 0.05) !important;
+}
+
+body:has(.admin-navbar) .btn-outline-primary:hover {
+    color: #171717 !important;
+
+    background: #ffd43b !important;
+    border-color: #ffd43b !important;
+}
+
+body:has(.admin-navbar) .btn-outline-light {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+body:has(.admin-navbar) .btn-outline-light:hover {
+    color: #171717 !important;
+    background: #ffffff !important;
+}
+
+/* =========================================================
+   TEXT OVERRIDES
+   ========================================================= */
+
+body:has(.admin-navbar) .text-secondary {
+    color: rgba(255, 255, 255, 0.70) !important;
+}
+
+body:has(.admin-navbar) .text-light {
+    color: #ffffff !important;
+}
+
+body:has(.admin-navbar) a {
+    color: #ffd43b;
+}
+
+body:has(.admin-navbar) a:hover {
+    color: #ffe477;
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+body:has(.admin-navbar) .empty-state {
+    color: rgba(255, 255, 255, 0.70) !important;
+
+    background: rgba(255, 255, 255, 0.05) !important;
+
+    border: 1px dashed rgba(255, 255, 255, 0.25) !important;
+    border-radius: 16px !important;
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    body:has(.admin-navbar) .admin-container {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    body:has(.admin-navbar) .welcome-section {
+        padding: 22px !important;
+        border-radius: 20px !important;
+    }
+
+    body:has(.admin-navbar) .stat-card {
+        border-radius: 17px !important;
+    }
+
+    body:has(.admin-navbar) .dashboard-panel {
+        border-radius: 18px !important;
+    }
+
+    body:has(.admin-navbar) .admin-navbar .navbar-brand::before {
+        width: 36px !important;
+        height: 36px !important;
+        flex-basis: 36px !important;
+    }
+}
+/* =========================================================
+   ACADEMIC YEARS PAGE - TRANSPARENT GLASS STYLE
+   ========================================================= */
+
+/* Remove dark/blue background from the table */
+body:has(.admin-navbar) .admin-table {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #ffffff !important;
+}
+
+/* Transparent table header */
+body:has(.admin-navbar) .admin-table thead,
+body:has(.admin-navbar) .admin-table thead tr {
+    background: rgba(255, 255, 255, 0.10) !important;
+}
+
+body:has(.admin-navbar) .admin-table thead th {
+    background: transparent !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Transparent table rows */
+body:has(.admin-navbar) .admin-table tbody,
+body:has(.admin-navbar) .admin-table tbody tr {
+    background: rgba(255, 255, 255, 0.04) !important;
+}
+
+body:has(.admin-navbar) .admin-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+body:has(.admin-navbar) .admin-table td {
+    background: transparent !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.13) !important;
+}
+
+/* Remove Bootstrap blue Edit button */
+body:has(.admin-navbar) .admin-table .btn-outline-primary {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    border-radius: 8px !important;
+}
+
+body:has(.admin-navbar) .admin-table .btn-outline-primary:hover {
+    color: #171717 !important;
+    background: #ffd43b !important;
+    border-color: #ffd43b !important;
+}
+
+/* Make the Existing Academic Years panel more transparent */
+body:has(.admin-navbar) .dashboard-panel {
+    background: rgba(255, 255, 255, 0.13) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+}
+
+/* Make Add Academic Year panel transparent */
+body:has(.admin-navbar) .dashboard-panel .panel-body {
+    background: transparent !important;
+}
+
+/* Form inputs */
+body:has(.admin-navbar) input,
+body:has(.admin-navbar) select {
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+body:has(.admin-navbar) input::placeholder {
+    color: rgba(255, 255, 255, 0.55) !important;
+}
+
+/* Input focus */
+body:has(.admin-navbar) input:focus,
+body:has(.admin-navbar) select:focus {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    border-color: #ffd43b !important;
+    box-shadow: 0 0 0 0.2rem rgba(255, 212, 59, 0.18) !important;
+}
+
+/* Date picker icon */
+body:has(.admin-navbar) input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: brightness(0) invert(1) !important;
+}
+
+/* Add Academic Year button stays yellow */
+body:has(.admin-navbar) .btn-primary {
+    background: #ffd43b !important;
+    border-color: #ffd43b !important;
+    color: #171717 !important;
+    font-weight: 700 !important;
+    border-radius: 12px !important;
+}
+
+body:has(.admin-navbar) .btn-primary:hover {
+    background: #ffe477 !important;
+    border-color: #ffe477 !important;
+    color: #171717 !important;
+}
+
+/* Record badge */
+body:has(.admin-navbar) .badge {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Labels */
+body:has(.admin-navbar) label {
+    color: #ffffff !important;
+}
+/* =========================================================
+   ACADEMIC YEARS PAGE
+   TRANSPARENT / FROSTED GLASS DESIGN
+   ========================================================= */
+
+/* Page background */
+body:has(nav.navbar-dark.bg-dark) {
+    min-height: 100vh !important;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.18),
+            rgba(0, 0, 0, 0.28)
+        ),
+        url("../campus-background.jpg") center center / cover fixed no-repeat !important;
+
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) > nav.navbar {
+    background: rgba(20, 20, 20, 0.38) !important;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) .navbar-brand {
+    color: #ffffff !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) .navbar-brand:hover {
+    color: #ffd43b !important;
+}
+
+
+/* =========================================================
+   PAGE HEADING
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) main.container {
+    color: #ffffff !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) main.container h1,
+body:has(nav.navbar-dark.bg-dark) main.container h2 {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) main.container .text-muted {
+    color: rgba(255, 255, 255, 0.78) !important;
+}
+
+
+/* =========================================================
+   GLASS CARDS
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) main.container > .card {
+    background: rgba(255, 255, 255, 0.13) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+
+    border-radius: 22px !important;
+
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.20) !important;
+
+    overflow: hidden !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) main.container > .card .card-body {
+    background: transparent !important;
+}
+
+
+/* =========================================================
+   FORM LABELS
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) .form-label {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+
+/* =========================================================
+   INPUT BOXES
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) .form-control {
+    background: rgba(255, 255, 255, 0.10) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+
+    border-radius: 12px !important;
+
+    box-shadow: none !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.55) !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) .form-control:focus {
+    background: rgba(255, 255, 255, 0.16) !important;
+
+    color: #ffffff !important;
+
+    border-color: #ffd43b !important;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 212, 59, 0.15) !important;
+}
+
+
+/* Make date-picker icon white */
+body:has(nav.navbar-dark.bg-dark) input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: brightness(0) invert(1) !important;
+}
+
+
+/* =========================================================
+   ADD ACADEMIC YEAR BUTTON
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) .btn-primary {
+    background: #ffd43b !important;
+
+    border-color: #ffd43b !important;
+
+    color: #171717 !important;
+
+    font-weight: 800 !important;
+
+    border-radius: 12px !important;
+
+    padding: 10px 20px !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) .btn-primary:hover {
+    background: #ffe477 !important;
+
+    border-color: #ffe477 !important;
+
+    color: #171717 !important;
+}
+
+
+/* =========================================================
+   CANCEL BUTTON
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) .btn-secondary {
+    background: rgba(255, 255, 255, 0.10) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+
+    color: #ffffff !important;
+
+    border-radius: 10px !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.20) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   RECORD BADGE
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) .badge.bg-secondary {
+    background: rgba(255, 255, 255, 0.16) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    border-radius: 20px !important;
+
+    padding: 7px 12px !important;
+}
+
+
+/* =========================================================
+   IMPORTANT:
+   REMOVE BOOTSTRAP TABLE-DARK
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) table.table.table-dark {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: #ffffff !important;
+    --bs-table-border-color: rgba(255, 255, 255, 0.14) !important;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.10) !important;
+    --bs-table-hover-color: #ffffff !important;
+
+    background: rgba(255, 255, 255, 0.05) !important;
+
+    color: #ffffff !important;
+
+    border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+
+/* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) table.table.table-dark > thead {
+    background: rgba(255, 255, 255, 0.10) !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) table.table.table-dark > thead > tr > th {
+    background: rgba(255, 255, 255, 0.10) !important;
+
+    color: #ffffff !important;
+
+    border-color: rgba(255, 255, 255, 0.18) !important;
+
+    font-weight: 800 !important;
+}
+
+
+/* =========================================================
+   TABLE BODY
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) table.table.table-dark > tbody > tr {
+    background: rgba(255, 255, 255, 0.045) !important;
+
+    color: #ffffff !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) table.table.table-dark > tbody > tr > td {
+    background: transparent !important;
+
+    color: #ffffff !important;
+
+    border-color: rgba(255, 255, 255, 0.13) !important;
+}
+
+
+/* =========================================================
+   TABLE HOVER
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) table.table.table-dark.table-hover > tbody > tr:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    color: #ffffff !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) table.table.table-dark.table-hover > tbody > tr:hover > td {
+    background: transparent !important;
+
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   EDIT BUTTON
+   REMOVE BOOTSTRAP BLUE
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) table .btn-outline-primary {
+    background: rgba(255, 255, 255, 0.08) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+
+    border-radius: 8px !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) table .btn-outline-primary:hover {
+    background: #ffd43b !important;
+
+    color: #171717 !important;
+
+    border-color: #ffd43b !important;
+}
+
+
+/* =========================================================
+   ALERTS
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) .alert {
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+
+    border-radius: 14px !important;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    body:has(nav.navbar-dark.bg-dark) main.container {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+    body:has(nav.navbar-dark.bg-dark) main.container > .card {
+        border-radius: 18px !important;
+    }
+
+    body:has(nav.navbar-dark.bg-dark) table {
+        min-width: 650px !important;
+    }
+}
+/* =========================================================
+   COURSES SECTION - REMOVE BLACK TABLE THEME
+   ========================================================= */
+
+body:has(nav.navbar-dark.bg-dark) table.table-dark {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: #ffffff !important;
+    --bs-table-border-color: rgba(255, 255, 255, 0.14) !important;
+
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #ffffff !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) table.table-dark thead th {
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) table.table-dark tbody tr {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #ffffff !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) table.table-dark tbody td {
+    background: transparent !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.13) !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) table.table-dark tbody tr:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* ID column also transparent */
+body:has(nav.navbar-dark.bg-dark) table.table-dark td:first-child,
+body:has(nav.navbar-dark.bg-dark) table.table-dark th:first-child {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+/* Remove blue Edit buttons */
+body:has(nav.navbar-dark.bg-dark) table .btn-outline-primary {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+body:has(nav.navbar-dark.bg-dark) table .btn-outline-primary:hover {
+    background: #ffd43b !important;
+    border-color: #ffd43b !important;
+    color: #171717 !important;
+}
+/* =========================================================
+   COURSES PAGE - TRANSPARENT GLASS THEME
+   ========================================================= */
+
+/* Courses page background */
+body:has(.navbar-brand[href*="admin/dashboard.php"]) {
+    min-height: 100vh !important;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.18),
+            rgba(0, 0, 0, 0.30)
+        ),
+        url("../campus-background.jpg") center center / cover fixed no-repeat !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ---------------------------------------------------------
+   NAVBAR
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .navbar.bg-dark {
+    background: rgba(20, 20, 20, 0.35) !important;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+}
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .navbar-brand {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+
+
+/* ---------------------------------------------------------
+   PAGE TEXT
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .container h2 {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .text-muted {
+    color: rgba(255, 255, 255, 0.70) !important;
+}
+
+
+/* ---------------------------------------------------------
+   ALL COURSE CARDS
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .container > .card {
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+
+    border-radius: 20px !important;
+
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.20) !important;
+
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+
+    overflow: hidden !important;
+}
+
+
+/* ---------------------------------------------------------
+   CARD HEADER
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .card-header {
+    background: rgba(255, 255, 255, 0.08) !important;
+
+    color: #ffffff !important;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.20) !important;
+
+    font-weight: 800 !important;
+}
+
+
+/* ---------------------------------------------------------
+   CARD BODY
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .card-body {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+
+/* ---------------------------------------------------------
+   FORM LABELS
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .form-label {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+
+/* ---------------------------------------------------------
+   INPUTS
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .form-control,
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .form-select {
+    background: rgba(255, 255, 255, 0.09) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+
+    border-radius: 10px !important;
+}
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.55) !important;
+}
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .form-control:focus,
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .form-select:focus {
+    background: rgba(255, 255, 255, 0.14) !important;
+
+    color: #ffffff !important;
+
+    border-color: #ffd43b !important;
+
+    box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.15) !important;
+}
+
+
+/* Dropdown options */
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .form-select option {
+    background: #222222 !important;
+    color: #ffffff !important;
+}
+
+
+/* ---------------------------------------------------------
+   REMOVE BLACK TABLE
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) table.table-dark {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: #ffffff !important;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.10) !important;
+    --bs-table-hover-color: #ffffff !important;
+
+    background: rgba(255, 255, 255, 0.04) !important;
+
+    color: #ffffff !important;
+
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+
+/* ---------------------------------------------------------
+   TABLE HEADER
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) table.table-dark thead tr,
+body:has(.navbar-brand[href*="admin/dashboard.php"]) table.table-dark thead th {
+    background: rgba(255, 255, 255, 0.10) !important;
+
+    color: #ffffff !important;
+
+    border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+
+/* ---------------------------------------------------------
+   TABLE BODY
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) table.table-dark tbody tr {
+    background: rgba(255, 255, 255, 0.035) !important;
+
+    color: #ffffff !important;
+}
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) table.table-dark tbody td {
+    background: transparent !important;
+
+    color: #ffffff !important;
+
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+
+/* ---------------------------------------------------------
+   ID COLUMN
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) table.table-dark th:first-child,
+body:has(.navbar-brand[href*="admin/dashboard.php"]) table.table-dark td:first-child {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+
+/* ---------------------------------------------------------
+   TABLE HOVER
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) table.table-dark.table-hover tbody tr:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) table.table-dark.table-hover tbody tr:hover td {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+
+/* ---------------------------------------------------------
+   EDIT BUTTON
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) table .btn-primary {
+    background: rgba(255, 212, 59, 0.15) !important;
+
+    color: #ffd43b !important;
+
+    border: 1px solid rgba(255, 212, 59, 0.65) !important;
+
+    border-radius: 8px !important;
+}
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) table .btn-primary:hover {
+    background: #ffd43b !important;
+
+    color: #171717 !important;
+
+    border-color: #ffd43b !important;
+}
+
+
+/* ---------------------------------------------------------
+   ACTIVE / INACTIVE BADGES
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .badge.bg-success {
+    background: rgba(34, 197, 94, 0.20) !important;
+    color: #bbf7d0 !important;
+
+    border: 1px solid rgba(34, 197, 94, 0.35) !important;
+}
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .badge.bg-secondary {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+
+/* ---------------------------------------------------------
+   BUTTONS
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .btn-primary {
+    background: #ffd43b !important;
+    border-color: #ffd43b !important;
+    color: #171717 !important;
+
+    font-weight: 800 !important;
+}
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .btn-primary:hover {
+    background: #ffe477 !important;
+    border-color: #ffe477 !important;
+}
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .btn-warning {
+    background: rgba(255, 212, 59, 0.15) !important;
+    color: #ffd43b !important;
+    border-color: rgba(255, 212, 59, 0.60) !important;
+}
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .btn-warning:hover {
+    background: #ffd43b !important;
+    color: #171717 !important;
+}
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .btn-success {
+    background: rgba(34, 197, 94, 0.18) !important;
+    color: #bbf7d0 !important;
+    border-color: rgba(34, 197, 94, 0.45) !important;
+}
+
+
+/* ---------------------------------------------------------
+   CLEAR BUTTON
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .btn-secondary {
+    background: rgba(255, 255, 255, 0.09) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+}
+
+
+/* ---------------------------------------------------------
+   ALERTS
+   --------------------------------------------------------- */
+
+body:has(.navbar-brand[href*="admin/dashboard.php"]) .alert {
+    background: rgba(255, 255, 255, 0.10) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    border-radius: 14px !important;
+}
+/* =========================================================
+   GLOBAL ADMIN PAGES - CAMPUSFEED GLASS THEME
+   Fixes dark/black Bootstrap pages including Submissions
+   ========================================================= */
+
+/* ---------- PAGE BACKGROUND ---------- */
+
+body:has(.navbar.navbar-dark) {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.35)
+        ),
+        url("../campus-background.jpg") center center / cover fixed no-repeat !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ---------- NAVBAR ---------- */
+
+body:has(.navbar.navbar-dark) .navbar {
+    background: rgba(20, 20, 20, 0.35) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.20) !important;
+}
+
+body:has(.navbar.navbar-dark) .navbar-brand {
+    color: #ffd43b !important;
+    font-weight: 700;
+}
+
+body:has(.navbar.navbar-dark) .navbar-brand:hover {
+    color: #ffe477 !important;
+}
+
+
+/* ---------- MAIN CONTAINER ---------- */
+
+body:has(.navbar.navbar-dark) .page-container {
+    color: #ffffff !important;
+}
+
+
+/* ---------- HEADINGS ---------- */
+
+body:has(.navbar.navbar-dark) h1,
+body:has(.navbar.navbar-dark) h2,
+body:has(.navbar.navbar-dark) h3,
+body:has(.navbar.navbar-dark) h4,
+body:has(.navbar.navbar-dark) h5,
+body:has(.navbar.navbar-dark) h6 {
+    color: #ffffff !important;
+}
+
+
+/* ---------- CARDS ---------- */
+
+body:has(.navbar.navbar-dark) .card {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.20) !important;
+    border-radius: 16px !important;
+
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.25) !important;
+}
+
+
+/* ---------- CARD HEADER ---------- */
+
+body:has(.navbar.navbar-dark) .card-header {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #ffd43b !important;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+
+/* ---------- CARD BODY ---------- */
+
+body:has(.navbar.navbar-dark) .card-body {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+
+/* ---------- FORM LABELS ---------- */
+
+body:has(.navbar.navbar-dark) .form-label {
+    color: #ffffff !important;
+}
+
+
+/* ---------- INPUTS ---------- */
+
+body:has(.navbar.navbar-dark) .form-control,
+body:has(.navbar.navbar-dark) .form-select {
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 10px !important;
+
+    box-shadow: none !important;
+}
+
+
+/* ---------- INPUT PLACEHOLDER ---------- */
+
+body:has(.navbar.navbar-dark) .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+
+
+/* ---------- INPUT FOCUS ---------- */
+
+body:has(.navbar.navbar-dark) .form-control:focus,
+body:has(.navbar.navbar-dark) .form-select:focus {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+
+    border-color: #ffd43b !important;
+
+    box-shadow:
+        0 0 0 0.2rem rgba(255, 212, 59, 0.20) !important;
+}
+
+
+/* ---------- SELECT OPTIONS ---------- */
+
+body:has(.navbar.navbar-dark) .form-select option {
+    background: #222222 !important;
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+/* Remove Bootstrap table-dark black background */
+
+body:has(.navbar.navbar-dark) table.table-dark,
+body:has(.navbar.navbar-dark) .table-dark {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: #ffffff !important;
+    --bs-table-border-color: rgba(255, 255, 255, 0.15) !important;
+
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #ffffff !important;
+}
+
+
+/* Table header */
+
+body:has(.navbar.navbar-dark) .table-dark thead,
+body:has(.navbar.navbar-dark) .table-dark thead tr {
+    background: rgba(255, 212, 59, 0.14) !important;
+    color: #ffd43b !important;
+}
+
+
+/* Table cells */
+
+body:has(.navbar.navbar-dark) .table-dark th,
+body:has(.navbar.navbar-dark) .table-dark td {
+    background: transparent !important;
+    color: #ffffff !important;
+
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+
+/* Table hover */
+
+body:has(.navbar.navbar-dark) .table-dark.table-hover tbody tr:hover,
+body:has(.navbar.navbar-dark) .table-dark.table-hover tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+}
+
+
+/* Normal Bootstrap tables */
+
+body:has(.navbar.navbar-dark) .table {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: #ffffff !important;
+}
+
+
+/* =========================================================
+   TEXT
+   ========================================================= */
+
+body:has(.navbar.navbar-dark) .text-muted {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+
+
+/* Fix inline small label color in submissions.php */
+
+body:has(.navbar.navbar-dark) .small {
+    color: rgba(255, 255, 255, 0.70) !important;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+/* Primary */
+
+body:has(.navbar.navbar-dark) .btn-primary {
+    background: #ffd43b !important;
+    border-color: #ffd43b !important;
+    color: #111111 !important;
+    font-weight: 600;
+}
+
+body:has(.navbar.navbar-dark) .btn-primary:hover {
+    background: #ffe477 !important;
+    border-color: #ffe477 !important;
+    color: #111111 !important;
+}
+
+
+/* Outline light */
+
+body:has(.navbar.navbar-dark) .btn-outline-light {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.50) !important;
+}
+
+body:has(.navbar.navbar-dark) .btn-outline-light:hover {
+    background: #ffffff !important;
+    color: #111111 !important;
+}
+
+
+/* Outline secondary */
+
+body:has(.navbar.navbar-dark) .btn-outline-secondary {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.40) !important;
+}
+
+body:has(.navbar.navbar-dark) .btn-outline-secondary:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   BADGES
+   ========================================================= */
+
+body:has(.navbar.navbar-dark) .badge {
+    border-radius: 8px !important;
+}
+
+
+/* =========================================================
+   ALERTS
+   ========================================================= */
+
+body:has(.navbar.navbar-dark) .alert {
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.20) !important;
+    border-radius: 12px !important;
+}
+
+
+/* =========================================================
+   TABLE RESPONSIVE
+   ========================================================= */
+
+body:has(.navbar.navbar-dark) .table-responsive {
+    border-radius: 14px !important;
+    overflow-x: auto !important;
+}
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+body:has(.navbar.navbar-dark) a {
+    color: #ffd43b;
+}
+
+body:has(.navbar.navbar-dark) a:hover {
+    color: #ffe477;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    body:has(.navbar.navbar-dark) .card {
+        border-radius: 12px !important;
+    }
+
+    body:has(.navbar.navbar-dark) .table {
+        font-size: 14px;
+    }
+
+}
+/* ============================================================
+   ADMIN REPORTS - TRANSPARENT GLASS THEME
+   CSS ONLY
+   ============================================================ */
+
+body:has(.page-container) {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.48),
+            rgba(0, 0, 0, 0.58)
+        ),
+        url("../campus-background.jpg")
+        center center / cover fixed no-repeat !important;
+
+    color: #ffffff !important;
+}
+
+
+/* Navbar */
+
+body:has(.page-container) .navbar {
+    background: rgba(0, 0, 0, 0.35) !important;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+
+/* Cards */
+
+body:has(.page-container) .card {
+    background:
+        rgba(255, 255, 255, 0.10) !important;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.20) !important;
+
+    border-radius: 18px !important;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.22) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* Card headers */
+
+body:has(.page-container) .card-header {
+    background:
+        rgba(255, 255, 255, 0.08) !important;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.16) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* Text */
+
+body:has(.page-container) h1,
+body:has(.page-container) h2,
+body:has(.page-container) h3,
+body:has(.page-container) h4,
+body:has(.page-container) h5,
+body:has(.page-container) h6 {
+    color: #ffffff !important;
+}
+
+body:has(.page-container) .text-muted {
+    color:
+        rgba(255, 255, 255, 0.72) !important;
+}
+
+
+/* Form labels */
+
+body:has(.page-container) .form-label {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+
+/* Dropdowns */
+
+body:has(.page-container) .form-select {
+    background:
+        rgba(0, 0, 0, 0.25) !important;
+
+    color: #ffffff !important;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.25) !important;
+
+    border-radius: 10px !important;
+}
+
+body:has(.page-container) .form-select:focus {
+    background:
+        rgba(0, 0, 0, 0.35) !important;
+
+    color: #ffffff !important;
+
+    border-color: #ffc107 !important;
+
+    box-shadow:
+        0 0 0 0.2rem
+        rgba(255, 193, 7, 0.20) !important;
+}
+
+body:has(.page-container) .form-select option {
+    background: #202020 !important;
+    color: #ffffff !important;
+}
+
+
+/* Apply button */
+
+body:has(.page-container) .btn-primary {
+    background: #ffc107 !important;
+    border-color: #ffc107 !important;
+    color: #111111 !important;
+
+    font-weight: 700;
+    border-radius: 10px !important;
+}
+
+body:has(.page-container) .btn-primary:hover {
+    background: #ffca2c !important;
+    border-color: #ffca2c !important;
+}
+
+
+/* Statistics */
+
+body:has(.page-container) .stat-number {
+    color: #ffc107 !important;
+    font-weight: 700;
+}
+
+body:has(.page-container) .stat-number.text-success {
+    color: #63e6be !important;
+}
+
+
+/* Status boxes */
+
+body:has(.page-container) .p-3.border.rounded {
+    background:
+        rgba(255, 255, 255, 0.06) !important;
+
+    border-color:
+        rgba(255, 255, 255, 0.18) !important;
+
+    border-radius: 14px !important;
+}
+
+body:has(.page-container) .p-3.border.rounded:hover {
+    background:
+        rgba(255, 255, 255, 0.11) !important;
+}
+
+
+/* Table */
+
+body:has(.page-container) .table.table-dark {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: #ffffff !important;
+    --bs-table-hover-bg:
+        rgba(255, 193, 7, 0.10) !important;
+
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+body:has(.page-container) .table.table-dark thead {
+    background:
+        rgba(255, 255, 255, 0.08) !important;
+}
+
+body:has(.page-container) .table.table-dark th {
+    color: #ffc107 !important;
+
+    border-color:
+        rgba(255, 255, 255, 0.20) !important;
+}
+
+body:has(.page-container) .table.table-dark td {
+    background: transparent !important;
+
+    color: #ffffff !important;
+
+    border-color:
+        rgba(255, 255, 255, 0.10) !important;
+}
+
+body:has(.page-container) .table.table-dark tbody tr:hover {
+    background:
+        rgba(255, 193, 7, 0.10) !important;
+}
+
+
+/* Border */
+
+body:has(.page-container) .border {
+    border-color:
+        rgba(255, 255, 255, 0.18) !important;
+}
+
+
+/* Status colors */
+
+body:has(.page-container) .text-success {
+    color: #63e6be !important;
+}
+
+body:has(.page-container) .text-danger {
+    color: #ff8787 !important;
+}
+
+body:has(.page-container) .text-warning {
+    color: #ffc107 !important;
+}
+/* Hide dashboard date and time */
+body:has(.admin-navbar) .dashboard-time {
+    display: none !important;
+}
+
+/* Remove empty space */
+body:has(.admin-navbar) .welcome-section {
+    gap: 0 !important;
+}

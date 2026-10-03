@@ -312,66 +312,423 @@ $pageTitle = 'Feedback Submissions';
         <?= e($pageTitle) ?> - <?= e(APP_NAME) ?>
     </title>
 
+    <!-- Bootstrap -->
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet"
     >
 
+    <!-- CampusFeed Global CSS -->
+    <link
+        rel="stylesheet"
+        href="<?= e(BASE_URL) ?>/assets/css/campusfeed.css"
+    >
+
+    <!-- =========================================================
+         SUBMISSIONS PAGE GLASS THEME
+         ========================================================= -->
+
     <style>
 
         body {
-            background: #101217;
-            color: #f1f3f5;
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.35),
+                    rgba(0, 0, 0, 0.35)
+                ),
+                url("../assets/campus-background.jpg")
+                center center / cover fixed no-repeat !important;
+
+            color: #ffffff !important;
+
+            min-height: 100vh;
         }
+
+
+        /* =====================================================
+           NAVBAR
+           ===================================================== */
 
         .navbar {
-            background: #212529;
+            background: rgba(15, 15, 15, 0.40) !important;
+
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.20) !important;
         }
+
+        .navbar-brand {
+            color: #ffd43b !important;
+            font-weight: 700;
+        }
+
+        .navbar-brand:hover {
+            color: #ffe477 !important;
+        }
+
+
+        /* =====================================================
+           CARDS
+           ===================================================== */
 
         .card {
-            background: #191c22;
-            border: 1px solid #2b3038;
+            background: rgba(255, 255, 255, 0.10) !important;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.20) !important;
+
+            border-radius: 16px !important;
+
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+
+            color: #ffffff !important;
+
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.25) !important;
         }
 
+
         .card-header {
-            background: #21252b;
-            border-bottom: 1px solid #2b3038;
+            background:
+                rgba(255, 212, 59, 0.12) !important;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.18) !important;
+
+            color: #ffd43b !important;
+
+            border-radius:
+                16px 16px 0 0 !important;
         }
+
+
+        .card-body {
+            background: transparent !important;
+            color: #ffffff !important;
+        }
+
+
+        /* =====================================================
+           HEADINGS
+           ===================================================== */
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: #ffffff !important;
+        }
+
+
+        /* =====================================================
+           FORM
+           ===================================================== */
+
+        .form-label {
+            color: #ffffff !important;
+        }
+
 
         .form-control,
         .form-select {
-            background: #21252b;
-            color: #f1f3f5;
-            border-color: #3a4049;
+
+            background:
+                rgba(255, 255, 255, 0.10) !important;
+
+            color: #ffffff !important;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.25) !important;
+
+            border-radius: 10px !important;
+
+            box-shadow: none !important;
         }
+
+
+        .form-control::placeholder {
+            color:
+                rgba(255, 255, 255, 0.65) !important;
+        }
+
 
         .form-control:focus,
         .form-select:focus {
-            background: #21252b;
-            color: #f1f3f5;
+
+            background:
+                rgba(255, 255, 255, 0.14) !important;
+
+            color: #ffffff !important;
+
+            border-color: #ffd43b !important;
+
+            box-shadow:
+                0 0 0 0.2rem
+                rgba(255, 212, 59, 0.20) !important;
         }
+
 
         .form-select option {
-            background: #21252b;
-            color: #f1f3f5;
+            background: #222222 !important;
+            color: #ffffff !important;
         }
+
+
+        /* =====================================================
+           TABLE
+           ===================================================== */
 
         .table {
-            --bs-table-bg: #191c22;
-            --bs-table-color: #f1f3f5;
+
+            --bs-table-bg: transparent !important;
+
+            --bs-table-color: #ffffff !important;
+
+            --bs-table-border-color:
+                rgba(255, 255, 255, 0.15) !important;
+
+            color: #ffffff !important;
+
+            background: transparent !important;
         }
 
-        .table th {
+
+        .table-dark {
+
+            --bs-table-bg: transparent !important;
+
+            --bs-table-color: #ffffff !important;
+
+            --bs-table-border-color:
+                rgba(255, 255, 255, 0.15) !important;
+
+            background: transparent !important;
+
+            color: #ffffff !important;
+        }
+
+
+        .table thead,
+        .table-dark thead {
+
+            background:
+                rgba(255, 212, 59, 0.14) !important;
+
+            color: #ffd43b !important;
+        }
+
+
+        .table th,
+        .table-dark th {
+
+            background: transparent !important;
+
+            color: #ffd43b !important;
+
+            border-color:
+                rgba(255, 255, 255, 0.15) !important;
+
             white-space: nowrap;
         }
 
-        .text-muted {
-            color: #8fa1b8 !important;
+
+        .table td,
+        .table-dark td {
+
+            background: transparent !important;
+
+            color: #ffffff !important;
+
+            border-color:
+                rgba(255, 255, 255, 0.15) !important;
         }
 
+
+        .table-hover > tbody > tr:hover > *,
+        .table-dark.table-hover > tbody > tr:hover > * {
+
+            background:
+                rgba(255, 255, 255, 0.10) !important;
+
+            color: #ffffff !important;
+        }
+
+
+        /* =====================================================
+           TEXT
+           ===================================================== */
+
+        .text-muted {
+            color:
+                rgba(255, 255, 255, 0.68) !important;
+        }
+
+
+        .small {
+            color:
+                rgba(255, 255, 255, 0.70) !important;
+        }
+
+
+        /* =====================================================
+           BUTTONS
+           ===================================================== */
+
+        .btn-primary {
+
+            background: #ffd43b !important;
+
+            border-color: #ffd43b !important;
+
+            color: #111111 !important;
+
+            font-weight: 600 !important;
+
+            border-radius: 9px !important;
+        }
+
+
+        .btn-primary:hover {
+
+            background: #ffe477 !important;
+
+            border-color: #ffe477 !important;
+
+            color: #111111 !important;
+        }
+
+
+        .btn-outline-secondary {
+
+            color: #ffffff !important;
+
+            border-color:
+                rgba(255, 255, 255, 0.45) !important;
+
+            border-radius: 9px !important;
+        }
+
+
+        .btn-outline-secondary:hover {
+
+            background:
+                rgba(255, 255, 255, 0.15) !important;
+
+            color: #ffffff !important;
+        }
+
+
+        .btn-outline-light {
+
+            color: #ffffff !important;
+
+            border-color:
+                rgba(255, 255, 255, 0.45) !important;
+        }
+
+
+        .btn-outline-light:hover {
+
+            background: #ffffff !important;
+
+            color: #111111 !important;
+        }
+
+
+        /* =====================================================
+           BADGES
+           ===================================================== */
+
+        .badge {
+            border-radius: 8px !important;
+        }
+
+
+        .badge.bg-primary {
+
+            background: #ffd43b !important;
+
+            color: #111111 !important;
+        }
+
+
+        /* =====================================================
+           ALERTS
+           ===================================================== */
+
+        .alert {
+
+            background:
+                rgba(255, 255, 255, 0.10) !important;
+
+            color: #ffffff !important;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.20) !important;
+
+            border-radius: 12px !important;
+        }
+
+
+        /* =====================================================
+           TABLE RESPONSIVE
+           ===================================================== */
+
+        .table-responsive {
+
+            border-radius: 14px !important;
+
+            overflow-x: auto !important;
+        }
+
+
+        /* =====================================================
+           PAGE CONTAINER
+           ===================================================== */
+
         .page-container {
+
             max-width: 1600px;
+
             margin: 0 auto;
+
+            color: #ffffff !important;
+        }
+
+
+        /* =====================================================
+           LINKS
+           ===================================================== */
+
+        a {
+            color: #ffd43b;
+        }
+
+
+        a:hover {
+            color: #ffe477;
+        }
+
+
+        /* =====================================================
+           MOBILE
+           ===================================================== */
+
+        @media (max-width: 768px) {
+
+            .card {
+                border-radius: 12px !important;
+            }
+
+            .table {
+                font-size: 14px;
+            }
+
         }
 
     </style>
@@ -473,7 +830,7 @@ $pageTitle = 'Feedback Submissions';
 
                     <div class="col-md-6">
 
-                        <div class="small" style="color:#8fa1b8;">
+                        <div class="small">
                             Feedback Type
                         </div>
 
