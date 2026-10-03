@@ -367,3 +367,2769 @@ small {
     }
 
 }
+/* ============================================================
+   19. CAMPUSFEED LOGIN PAGE
+   Scoped to .login-page so existing pages are not affected
+   ============================================================ */
+
+.login-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0.12)
+        ),
+        url("../campus-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/* Login container */
+
+.login-page .login-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 25px;
+}
+
+
+/* Glass login card */
+
+.login-page .login-card {
+    width: 100%;
+
+    padding: 35px 32px;
+
+    /* Transparent glass effect */
+    background: rgba(255, 255, 255, 0.20);
+
+    /* Glass border */
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    border-radius: 22px;
+
+    /* Glass blur */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.20);
+
+    color: #ffffff;
+}
+
+
+/* Logo */
+
+.login-page .login-logo {
+    width: 92px;
+    height: 92px;
+
+    object-fit: contain;
+
+    display: block;
+
+    margin: 0 auto 10px;
+
+    padding: 6px;
+
+    background: rgba(255, 255, 255, 0.90);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* CampusFeed badge - directly under logo */
+
+.login-page .login-badge {
+    display: block;
+
+    width: fit-content;
+
+    padding: 7px 16px;
+
+    margin: 0 auto 12px;
+
+    background-color: #ffc107;
+
+    color: #212529;
+
+    border-radius: 50px;
+
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+/* Heading */
+
+.login-page .login-title {
+    margin: 0 0 7px;
+
+    color: #ffffff;
+
+    font-size: 2rem;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.30);
+}
+
+
+/* Subtitle */
+
+.login-page .login-subtitle {
+    margin: 0 0 25px;
+
+    color: #f1f5f9;
+
+    font-size: 0.95rem;
+
+    text-align: center;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Error message */
+
+.login-page .login-error {
+    padding: 10px 12px;
+
+    margin-bottom: 18px;
+
+    background-color: rgba(255, 241, 242, 0.90);
+
+    border: 1px solid rgba(254, 205, 211, 0.90);
+
+    border-radius: 8px;
+
+    color: #be123c;
+
+    font-size: 0.9rem;
+}
+
+
+/* Labels */
+
+.login-page .login-label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #ffffff;
+
+    font-weight: 600;
+
+    font-size: 0.92rem;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.30);
+}
+
+
+/* Inputs */
+
+.login-page .login-input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    background-color: rgba(255, 255, 255, 0.82);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+
+    border-radius: 9px;
+
+    color: #1e293b;
+
+    font-size: 0.95rem;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.login-page .login-input::placeholder {
+    color: #64748b;
+}
+
+
+.login-page .login-input:focus {
+    background-color: rgba(255, 255, 255, 0.94);
+
+    border-color: #ffffff;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.20);
+}
+
+
+/* Form group */
+
+.login-page .login-form-group {
+    margin-bottom: 18px;
+}
+
+
+/* Login button */
+
+.login-page .login-button {
+    width: 100%;
+
+    padding: 12px 18px;
+
+    margin-top: 5px;
+
+    background-color: #ffc107;
+
+    border: 1px solid #ffc107;
+
+    border-radius: 9px;
+
+    color: #212529;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.login-page .login-button:hover {
+    background-color: #ffca2c;
+
+    border-color: #ffca2c;
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.15);
+
+    transform: translateY(-1px);
+}
+
+
+.login-page .login-button:active {
+    transform: translateY(0);
+}
+
+
+/* Back to home */
+
+.login-page .back-home {
+    display: block;
+
+    margin-top: 20px;
+
+    color: #ffffff !important;
+
+    font-size: 0.92rem;
+
+    font-weight: 600;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.30);
+}
+
+
+.login-page .back-home:hover {
+    color: #ffffff !important;
+
+    text-decoration: underline;
+}
+
+
+/* Responsive */
+
+@media (max-width: 576px) {
+
+    .login-page .login-container {
+        padding: 18px;
+    }
+
+    .login-page .login-card {
+        padding: 28px 22px;
+
+        border-radius: 18px;
+    }
+
+    .login-page .login-logo {
+        width: 78px;
+        height: 78px;
+    }
+
+    .login-page .login-title {
+        font-size: 1.65rem;
+    }
+}
+/* ============================================================
+   CAMPUSFEED GLOBAL CSS
+   ============================================================ */
+
+
+/* ============================================================
+   GENERAL
+   ============================================================ */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/* ============================================================
+   CAMPUSFEED LOGIN PAGE
+   ============================================================ */
+
+.login-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0.12)
+        ),
+        url("../campus-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+.login-page .login-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 25px;
+}
+
+.login-page .login-card {
+    width: 100%;
+    padding: 35px 32px;
+
+    background: rgba(255, 255, 255, 0.20);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.45);
+
+    border-radius: 22px;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.20);
+
+    color: #ffffff;
+}
+
+.login-page .login-logo {
+    width: 92px;
+    height: 92px;
+
+    object-fit: contain;
+
+    display: block;
+
+    margin: 0 auto 10px;
+
+    padding: 6px;
+
+    background: rgba(255, 255, 255, 0.90);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.login-page .login-badge {
+    display: block;
+
+    width: fit-content;
+
+    padding: 7px 16px;
+
+    margin: 0 auto 12px;
+
+    background-color: #ffc107;
+
+    color: #212529;
+
+    border-radius: 50px;
+
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+.login-page .login-title {
+    margin: 0 0 7px;
+
+    color: #ffffff;
+
+    font-size: 2rem;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.30);
+}
+
+.login-page .login-subtitle {
+    margin: 0 0 25px;
+
+    color: #f1f5f9;
+
+    font-size: 0.95rem;
+
+    text-align: center;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.login-page .login-error {
+    padding: 10px 12px;
+
+    margin-bottom: 18px;
+
+    background-color: rgba(255, 241, 242, 0.90);
+
+    border:
+        1px solid rgba(254, 205, 211, 0.90);
+
+    border-radius: 8px;
+
+    color: #be123c;
+
+    font-size: 0.9rem;
+}
+
+.login-page .login-label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #ffffff;
+
+    font-weight: 600;
+
+    font-size: 0.92rem;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.30);
+}
+
+.login-page .login-input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    background-color: rgba(255, 255, 255, 0.82);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.65);
+
+    border-radius: 9px;
+
+    color: #1e293b;
+
+    font-size: 0.95rem;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.login-page .login-input::placeholder {
+    color: #64748b;
+}
+
+.login-page .login-input:focus {
+    background-color: rgba(255, 255, 255, 0.94);
+
+    border-color: #ffffff;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.20);
+}
+
+.login-page .login-form-group {
+    margin-bottom: 18px;
+}
+
+.login-page .login-button {
+    width: 100%;
+
+    padding: 12px 18px;
+
+    margin-top: 5px;
+
+    background-color: #ffc107;
+
+    border:
+        1px solid #ffc107;
+
+    border-radius: 9px;
+
+    color: #212529;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+.login-page .login-button:hover {
+    background-color: #ffca2c;
+
+    border-color: #ffca2c;
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.15);
+
+    transform: translateY(-1px);
+}
+
+.login-page .login-button:active {
+    transform: translateY(0);
+}
+
+.login-page .back-home {
+    display: block;
+
+    margin-top: 20px;
+
+    color: #ffffff !important;
+
+    font-size: 0.92rem;
+
+    font-weight: 600;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.30);
+}
+
+.login-page .back-home:hover {
+    color: #ffffff !important;
+
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+  20. ALUMNI DASHBOARD
+   ============================================================ */
+
+/*
+   Campus background for the complete Alumni Dashboard.
+   This makes the dashboard visually match the Login page.
+*/
+
+body.alumni-page {
+
+    min-height: 100vh;
+
+    margin: 0;
+
+    padding: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0.12)
+        ),
+        url("../campus-background.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    background-attachment: fixed;
+
+    color: #ffffff;
+}
+
+
+/* ============================================================
+   ALUMNI NAVBAR
+   ============================================================ */
+
+/*
+   Transparent glass navbar.
+   IMPORTANT:
+   No black / bg-dark background.
+*/
+
+.alumni-page .alumni-navbar {
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 12px 0;
+
+    background: rgba(255, 255, 255, 0.13) !important;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.40);
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.10);
+}
+
+
+/* Navbar inner container */
+
+.alumni-page .alumni-navbar-inner {
+
+    width: 100%;
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    padding: 0 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+/* ============================================================
+   GPA LOGO
+   ============================================================ */
+
+.alumni-page .alumni-logo-link {
+
+    display: flex;
+
+    align-items: center;
+
+    text-decoration: none;
+}
+
+.alumni-page .alumni-logo {
+
+    width: 58px;
+
+    height: 58px;
+
+    object-fit: contain;
+
+    padding: 4px;
+
+    background: rgba(255, 255, 255, 0.90);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.18);
+}
+
+
+/* ============================================================
+   NAVBAR RIGHT SIDE
+   ============================================================ */
+
+.alumni-page .alumni-navbar-right {
+
+    display: flex;
+
+    align-items: center;
+}
+
+
+/* ============================================================
+   LOGOUT BUTTON
+   ============================================================ */
+
+.alumni-page .alumni-logout {
+
+    display: inline-block;
+
+    padding: 8px 18px;
+
+    color: #ffffff !important;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.80);
+
+    border-radius: 9px;
+
+    font-size: 0.92rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+.alumni-page .alumni-logout:hover {
+
+    color: #ffffff !important;
+
+    background: rgba(255, 255, 255, 0.20);
+
+    border-color: #ffffff;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.15);
+
+    transform: translateY(-1px);
+}
+
+
+/* ============================================================
+   ALUMNI MAIN CONTENT
+   ============================================================ */
+
+.alumni-page .alumni-main {
+
+    width: 100%;
+
+    margin: 0 auto;
+
+    padding:
+        35px 20px 60px;
+}
+
+
+/* ============================================================
+   ALUMNI DASHBOARD HEADER
+   ============================================================ */
+
+/*
+   This removes the old dark/black appearance.
+   The header is now transparent like the login glass design.
+*/
+
+.alumni-page .alumni-dashboard-header {
+
+    margin-bottom: 25px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.13);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.42);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(8px);
+
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+
+.alumni-page .alumni-dashboard-header h1 {
+
+    margin: 8px 0 5px;
+
+    color: #ffffff;
+
+    font-size: 2rem;
+
+    font-weight: 700;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.30);
+}
+
+
+.alumni-page .alumni-dashboard-header p {
+
+    margin: 0;
+
+    color: #f1f5f9;
+
+    font-size: 0.95rem;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ============================================================
+   CAMPUSFEED YELLOW BADGE
+   ============================================================ */
+
+.alumni-page .alumni-badge {
+
+    display: inline-block;
+
+    padding: 7px 16px;
+
+    background-color: #ffc107;
+
+    color: #212529;
+
+    border-radius: 50px;
+
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+/* ============================================================
+   ALL ALUMNI CARDS
+   ============================================================ */
+
+.alumni-page .card {
+
+    background: rgba(255, 255, 255, 0.13) !important;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.42) !important;
+
+    border-radius: 20px !important;
+
+    backdrop-filter: blur(8px);
+
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.12) !important;
+
+    color: #ffffff;
+
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   CARD HEADER
+   ============================================================ */
+
+.alumni-page .card-header {
+
+    background: rgba(255, 255, 255, 0.05) !important;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.25) !important;
+
+    color: #ffffff !important;
+}
+
+
+.alumni-page .card-header h4 {
+
+    color: #ffffff !important;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+.alumni-page .card-header small {
+
+    color: #f1f5f9 !important;
+}
+
+
+/* ============================================================
+   CARD BODY
+   ============================================================ */
+
+.alumni-page .card-body {
+
+    background: rgba(255, 255, 255, 0.04) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ============================================================
+   PROFILE LABEL
+   ============================================================ */
+
+.alumni-page .profile-label {
+
+    margin-bottom: 4px;
+
+    color: #e2e8f0 !important;
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.30);
+}
+
+
+/* ============================================================
+   PROFILE VALUE
+   ============================================================ */
+
+.alumni-page .profile-value {
+
+    color: #ffffff !important;
+
+    font-size: 0.95rem;
+
+    word-break: break-word;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.20);
+}
+
+
+/* ============================================================
+   PROFILE EMAIL LINK
+   ============================================================ */
+
+.alumni-page .profile-value a {
+
+    color: #ffffff !important;
+
+    text-decoration: underline;
+}
+
+
+.alumni-page .profile-value a:hover {
+
+    color: #ffc107 !important;
+}
+
+
+/* ============================================================
+   ADDRESS BOX
+   ============================================================ */
+
+.alumni-page .profile-value.bg-light {
+
+    background: rgba(255, 255, 255, 0.08) !important;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.22) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ============================================================
+   BOOTSTRAP TEXT OVERRIDES
+   ============================================================ */
+
+.alumni-page .text-dark {
+
+    color: #ffffff !important;
+}
+
+
+.alumni-page .text-secondary {
+
+    color: #ffffff !important;
+}
+
+
+.alumni-page .text-muted {
+
+    color: #e2e8f0 !important;
+}
+
+
+.alumni-page .text-primary {
+
+    color: #ffc107 !important;
+}
+
+
+/* ============================================================
+   AVAILABLE FEEDBACK FORMS HEADING
+   ============================================================ */
+
+.alumni-page main > h5 {
+
+    color: #ffffff !important;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.30);
+}
+
+
+/* ============================================================
+   FEEDBACK FORM CARDS
+   ============================================================ */
+
+.alumni-page .feedback-form-card {
+
+    background: rgba(255, 255, 255, 0.13);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.42);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(8px);
+
+    -webkit-backdrop-filter: blur(8px);
+}
+
+
+/*
+   The existing feedback cards use .card,
+   so this makes those cards transparent too.
+*/
+
+.alumni-page .card .feedback-form-title {
+
+    color: #ffffff !important;
+
+    font-weight: 700;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ============================================================
+   FEEDBACK DESCRIPTION
+   ============================================================ */
+
+.alumni-page .card p.text-muted {
+
+    color: #e2e8f0 !important;
+}
+
+
+/* ============================================================
+   FEEDBACK CLOSE DATE BADGE
+   ============================================================ */
+
+.alumni-page .badge.bg-light {
+
+    background: rgba(255, 255, 255, 0.10) !important;
+
+    color: #ffffff !important;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.30) !important;
+}
+
+
+/* ============================================================
+   FILL FEEDBACK BUTTON
+   ============================================================ */
+
+.alumni-page .btn-primary {
+
+    background-color: #ffc107 !important;
+
+    border-color: #ffc107 !important;
+
+    color: #212529 !important;
+
+    font-weight: 700;
+
+    border-radius: 9px;
+
+    padding: 9px 16px;
+}
+
+
+.alumni-page .btn-primary:hover {
+
+    background-color: #ffca2c !important;
+
+    border-color: #ffca2c !important;
+
+    color: #212529 !important;
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ============================================================
+   ALREADY SUBMITTED BUTTON
+   ============================================================ */
+
+.alumni-page .btn-secondary {
+
+    border-radius: 9px;
+
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   FLASH ALERT
+   ============================================================ */
+
+.alumni-page .alert {
+
+    border-radius: 12px;
+
+    backdrop-filter: blur(8px);
+
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.10);
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 576px) {
+
+    .login-page .login-container {
+
+        padding: 18px;
+    }
+
+
+    .login-page .login-card {
+
+        padding: 28px 22px;
+
+        border-radius: 18px;
+    }
+
+
+    .login-page .login-logo {
+
+        width: 78px;
+
+        height: 78px;
+    }
+
+
+    .login-page .login-title {
+
+        font-size: 1.65rem;
+    }
+
+
+    .alumni-page .alumni-navbar-inner {
+
+        padding: 0 15px;
+    }
+
+
+    .alumni-page .alumni-logo {
+
+        width: 50px;
+
+        height: 50px;
+    }
+
+
+    .alumni-page .alumni-main {
+
+        padding:
+            25px 15px 45px;
+    }
+
+
+    .alumni-page .alumni-dashboard-header {
+
+        padding: 22px 16px;
+
+        border-radius: 18px;
+    }
+
+
+    .alumni-page .alumni-dashboard-header h1 {
+
+        font-size: 1.65rem;
+    }
+
+
+    .alumni-page .card {
+
+        border-radius: 18px !important;
+    }
+
+
+    .alumni-page .profile-label {
+
+        font-size: 0.70rem;
+    }
+
+
+    .alumni-page .profile-value {
+
+        font-size: 0.90rem;
+    }
+
+}/* ============================================================
+   COLLEGE NAME BESIDE GPA LOGO
+   ============================================================ */
+
+.alumni-page .alumni-logo-link::after {
+    content: "GOVERNMENT POLYTECHNIC AMRAVATI";
+
+    margin-left: 14px;
+
+    color: #ffffff;
+
+    font-size: 1.05rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.30);
+}
+/* ============================================================
+   ALUMNI FEEDBACK FORM - GLOBAL CSS
+   ============================================================ */
+
+body:has(.feedback-form-title) {
+    min-height: 100vh !important;
+
+    margin: 0 !important;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0.12)
+        ),
+        url("../campus-background.jpg") !important;
+
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+
+    color: #ffffff !important;
+}
+
+
+/* Main feedback area */
+
+body:has(.feedback-form-title) main {
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    padding: 35px 20px 60px;
+}
+
+
+/* ============================================================
+   ALL FEEDBACK CARDS
+   ============================================================ */
+
+body:has(.feedback-form-title) .card {
+    background: rgba(255, 255, 255, 0.13) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.42) !important;
+
+    border-radius: 20px !important;
+
+    backdrop-filter: blur(8px);
+
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.12) !important;
+
+    color: #ffffff !important;
+}
+
+
+body:has(.feedback-form-title) .card-body {
+    background: rgba(255, 255, 255, 0.04) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ============================================================
+   FEEDBACK TITLE
+   ============================================================ */
+
+body:has(.feedback-form-title) .feedback-form-title {
+    color: #ffffff !important;
+
+    font-weight: 700 !important;
+
+    text-align: center;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.30);
+}
+
+
+/* ============================================================
+   DESCRIPTION
+   ============================================================ */
+
+body:has(.feedback-form-title) p.text-muted {
+    color: #ffffff !important;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ============================================================
+   ALL TEXT
+   ============================================================ */
+
+body:has(.feedback-form-title) label,
+body:has(.feedback-form-title) p,
+body:has(.feedback-form-title) span,
+body:has(.feedback-form-title) h1,
+body:has(.feedback-form-title) h2,
+body:has(.feedback-form-title) h3,
+body:has(.feedback-form-title) h4,
+body:has(.feedback-form-title) h5,
+body:has(.feedback-form-title) h6 {
+    color: #ffffff !important;
+}
+
+
+/* ============================================================
+   FORM CONTROLS
+   ============================================================ */
+
+body:has(.feedback-form-title) .form-control,
+body:has(.feedback-form-title) textarea {
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+
+    border-radius: 12px !important;
+
+    color: #ffffff !important;
+}
+
+
+body:has(.feedback-form-title) .form-control::placeholder,
+body:has(.feedback-form-title) textarea::placeholder {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+
+body:has(.feedback-form-title) .form-control:focus,
+body:has(.feedback-form-title) textarea:focus {
+    background: rgba(255, 255, 255, 0.16) !important;
+
+    border-color: #ffffff !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.15) !important;
+}
+
+
+/* ============================================================
+   RADIO BUTTONS
+   ============================================================ */
+
+body:has(.feedback-form-title) .form-check-input {
+    background-color: rgba(255, 255, 255, 0.10) !important;
+
+    border: 2px solid rgba(255, 255, 255, 0.85) !important;
+}
+
+
+body:has(.feedback-form-title) .form-check-input:checked {
+    background-color: #ffc107 !important;
+
+    border-color: #ffc107 !important;
+}
+
+
+body:has(.feedback-form-title) .form-check-label {
+    color: #ffffff !important;
+
+    font-weight: 500;
+}
+
+
+/* ============================================================
+   PRIMARY / SUBMIT BUTTON
+   ============================================================ */
+
+body:has(.feedback-form-title) .btn-primary {
+    background-color: #ffc107 !important;
+
+    border-color: #ffc107 !important;
+
+    color: #212529 !important;
+
+    border-radius: 9px !important;
+
+    font-weight: 700;
+}
+
+
+body:has(.feedback-form-title) .btn-primary:hover {
+    background-color: #ffca2c !important;
+
+    border-color: #ffca2c !important;
+
+    color: #212529 !important;
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 576px) {
+
+    body:has(.feedback-form-title) main {
+        padding: 25px 15px 45px;
+    }
+
+    body:has(.feedback-form-title) .card {
+        border-radius: 18px !important;
+    }
+
+    body:has(.feedback-form-title) p.text-muted {
+        white-space: normal;
+    }
+}
+/* ============================================================
+   ALUMNI FEEDBACK FORM - ADDITIONAL GLOBAL STYLING
+   Keep all existing CSS above unchanged
+   ============================================================ */
+
+/* Feedback page campus background */
+body {
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.20),
+            rgba(0, 0, 0, 0.20)
+        ),
+        url("../campus-background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #ffffff;
+}
+
+/* Glass navbar */
+.navbar,
+.navbar.bg-dark,
+.navbar-dark {
+    background: rgba(20, 25, 30, 0.35) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Navbar text */
+.navbar a,
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: #ffffff !important;
+}
+
+/* Main content spacing */
+main {
+    position: relative;
+    z-index: 1;
+}
+
+/* Glass cards */
+main .card,
+.feedback-form,
+.feedback-card,
+form.card {
+    background: rgba(255, 255, 255, 0.13) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25) !important;
+    color: #ffffff !important;
+}
+
+/* Card body */
+main .card-body {
+    color: #ffffff !important;
+}
+
+/* All headings */
+main h1,
+main h2,
+main h3,
+main h4,
+main h5,
+main h6 {
+    color: #ffffff !important;
+}
+
+/* Feedback form title */
+.feedback-form-title {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+/* Description text */
+main .text-muted,
+.feedback-form-description {
+    color: rgba(255, 255, 255, 0.90) !important;
+}
+
+/* Question labels */
+main form label,
+main .form-label,
+main .question-label {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+/* Radio option text */
+main .form-check-label {
+    color: #ffffff !important;
+}
+
+/* Radio buttons */
+main input[type="radio"] {
+    accent-color: #ffc107;
+}
+
+/* Textarea */
+main textarea,
+main .form-control,
+main input[type="text"],
+main input[type="email"],
+main input[type="number"],
+main select {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+    border-radius: 12px !important;
+}
+
+/* Placeholder */
+main textarea::placeholder,
+main input::placeholder {
+    color: rgba(255, 255, 255, 0.70) !important;
+}
+
+/* Focus effect */
+main textarea:focus,
+main .form-control:focus,
+main input:focus,
+main select:focus {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    border-color: #ffc107 !important;
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.20) !important;
+}
+
+/* Submit button */
+main button[type="submit"],
+main input[type="submit"],
+main .btn-warning {
+    background: #ffc107 !important;
+    border-color: #ffc107 !important;
+    color: #111111 !important;
+    font-weight: 700;
+    border-radius: 12px !important;
+    padding: 10px 28px;
+}
+
+/* Submit button hover */
+main button[type="submit"]:hover,
+main input[type="submit"]:hover,
+main .btn-warning:hover {
+    background: #ffca2c !important;
+    border-color: #ffca2c !important;
+    transform: translateY(-1px);
+}
+
+/* Required star */
+main .text-danger {
+    color: #ffdddd !important;
+}
+
+/* College logo */
+main img {
+    max-width: 100%;
+}
+
+/* ============================================================
+   DESKTOP - KEEP DESCRIPTION ON ONE LINE
+   ============================================================ */
+
+@media (min-width: 768px) {
+    .feedback-form-description {
+        white-space: nowrap;
+    }
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 767px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    main .card,
+    .feedback-form,
+    .feedback-card,
+    form.card {
+        margin-left: 10px;
+        margin-right: 10px;
+        border-radius: 16px !important;
+    }
+
+    .feedback-form-description {
+        white-space: normal;
+        line-height: 1.5;
+    }
+
+    main h1 {
+        font-size: 1.6rem;
+    }
+
+    main h2 {
+        font-size: 1.4rem;
+    }
+
+    main .form-check {
+        margin-bottom: 8px;
+    }
+
+    main button[type="submit"],
+    main input[type="submit"],
+    main .btn-warning {
+        width: 100%;
+    }
+}
+/* ============================================================
+   ALUMNI FEEDBACK - MAKE QUESTION BOXES GLASS / TRANSPARENT
+   ============================================================ */
+
+/* Question containers */
+main .card,
+main .card-body,
+main .question,
+main .question-card,
+main .feedback-question,
+main .form-group {
+    background: rgba(255, 255, 255, 0.13) !important;
+    background-color: rgba(255, 255, 255, 0.13) !important;
+
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 18px !important;
+
+    color: #ffffff !important;
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.20) !important;
+}
+
+/* Remove Bootstrap dark/white backgrounds from question areas */
+main .bg-dark,
+main .bg-light,
+main .bg-white {
+    background: rgba(255, 255, 255, 0.13) !important;
+    background-color: rgba(255, 255, 255, 0.13) !important;
+    color: #ffffff !important;
+}
+
+/* Question text */
+main .card-title,
+main .card-text,
+main label,
+main .form-label,
+main p {
+    color: #ffffff !important;
+}
+
+/* Radio option area */
+main .form-check {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-radius: 10px !important;
+    padding: 8px 12px !important;
+    margin-bottom: 6px !important;
+}
+
+/* Radio option text */
+main .form-check-label {
+    color: #ffffff !important;
+}
+
+/* Textarea/question input */
+main textarea {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+}
+
+/* Make sure the form itself is glass */
+main form {
+    background: transparent !important;
+}
+
+/* Keep question boxes transparent on mobile */
+@media (max-width: 767px) {
+    main .card,
+    main .card-body,
+    main .question,
+    main .question-card,
+    main .feedback-question {
+        border-radius: 15px !important;
+    }
+}
+/* ============================================================
+   ALUMNI FEEDBACK QUESTIONS
+   SAME GLASS STYLE AS ALUMNI DASHBOARD
+   ============================================================ */
+
+/* Main feedback card */
+body:has(.feedback-form-title) .card {
+    background: rgba(255, 255, 255, 0.13) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.42) !important;
+
+    border-radius: 20px !important;
+
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.12) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* Question sections inside the feedback form */
+body:has(.feedback-form-title) .card-body {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+
+/* If questions have separate Bootstrap containers */
+body:has(.feedback-form-title) .mb-3,
+body:has(.feedback-form-title) .mb-4,
+body:has(.feedback-form-title) .question,
+body:has(.feedback-form-title) .question-card {
+    background: rgba(255, 255, 255, 0.08) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+
+    border-radius: 14px !important;
+
+    padding: 16px !important;
+
+    color: #ffffff !important;
+}
+
+
+/* Question text */
+body:has(.feedback-form-title) label,
+body:has(.feedback-form-title) .form-label {
+    color: #ffffff !important;
+
+    font-weight: 600 !important;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Radio option area */
+body:has(.feedback-form-title) .form-check {
+    background: transparent !important;
+
+    border: none !important;
+
+    box-shadow: none !important;
+
+    padding: 6px 10px !important;
+}
+
+
+/* Radio option text */
+body:has(.feedback-form-title) .form-check-label {
+    color: #ffffff !important;
+
+    font-weight: 500 !important;
+}
+
+
+/* Radio button */
+body:has(.feedback-form-title) .form-check-input {
+    background-color: rgba(255, 255, 255, 0.10) !important;
+
+    border: 2px solid rgba(255, 255, 255, 0.85) !important;
+}
+
+
+body:has(.feedback-form-title) .form-check-input:checked {
+    background-color: #ffc107 !important;
+
+    border-color: #ffc107 !important;
+}
+
+
+/* Suggestions textarea */
+body:has(.feedback-form-title) textarea {
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+
+    border-radius: 12px !important;
+
+    color: #ffffff !important;
+}
+
+
+body:has(.feedback-form-title) textarea::placeholder {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+
+/* Submit button */
+body:has(.feedback-form-title) .btn-primary {
+    background: #ffc107 !important;
+
+    border-color: #ffc107 !important;
+
+    color: #212529 !important;
+
+    font-weight: 700 !important;
+
+    border-radius: 9px !important;
+}
+
+
+/* Mobile */
+@media (max-width: 576px) {
+
+    body:has(.feedback-form-title) .card {
+        border-radius: 18px !important;
+    }
+
+    body:has(.feedback-form-title) .mb-3,
+    body:has(.feedback-form-title) .mb-4,
+    body:has(.feedback-form-title) .question,
+    body:has(.feedback-form-title) .question-card {
+        padding: 13px !important;
+        border-radius: 14px !important;
+    }
+}
+/* ============================================================
+   ALUMNI FEEDBACK PAGE
+   EXACT QUESTION CARD OVERRIDE
+   ============================================================ */
+
+/* Feedback page background */
+body.bg-light:has(form) {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.20),
+            rgba(0, 0, 0, 0.20)
+        ),
+        url("../campus-background.jpg") center center / cover no-repeat fixed !important;
+
+    color: #ffffff !important;
+}
+
+
+/* Feedback page navbar - same glass style */
+body.bg-light:has(form) .navbar {
+    background: rgba(255, 255, 255, 0.13) !important;
+
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+
+/* ============================================================
+   FORM QUESTION CARDS
+   ============================================================ */
+
+/*
+   THIS IS THE IMPORTANT PART.
+
+   The actual HTML is:
+
+   <div class="card shadow-sm mb-3">
+       <div class="card-body">
+*/
+
+body.bg-light:has(form) form > .card.shadow-sm.mb-3 {
+
+    background: rgba(255, 255, 255, 0.13) !important;
+
+    background-color: rgba(255, 255, 255, 0.13) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.42) !important;
+
+    border-radius: 20px !important;
+
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.12) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* Question card body */
+body.bg-light:has(form) form > .card.shadow-sm.mb-3 .card-body {
+
+    background: transparent !important;
+
+    background-color: transparent !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ============================================================
+   QUESTION TEXT
+   ============================================================ */
+
+body.bg-light:has(form) form > .card.shadow-sm.mb-3 label {
+
+    color: #ffffff !important;
+
+    font-weight: 700 !important;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Q1, Q2, Q3... */
+body.bg-light:has(form) form > .card.shadow-sm.mb-3 label .text-primary {
+
+    color: #ffc107 !important;
+}
+
+
+/* Required * */
+body.bg-light:has(form) form > .card.shadow-sm.mb-3 label .text-danger {
+
+    color: #ffdddd !important;
+}
+
+
+/* ============================================================
+   RADIO OPTIONS
+   ============================================================ */
+
+body.bg-light:has(form) form > .card.shadow-sm.mb-3 .form-check {
+
+    background: transparent !important;
+
+    background-color: transparent !important;
+
+    border: none !important;
+
+    box-shadow: none !important;
+}
+
+
+body.bg-light:has(form) form > .card.shadow-sm.mb-3 .form-check-label {
+
+    color: #ffffff !important;
+
+    font-weight: 500 !important;
+
+    text-shadow: none;
+}
+
+
+/* Radio button */
+body.bg-light:has(form) form > .card.shadow-sm.mb-3 .form-check-input {
+
+    background-color: rgba(255, 255, 255, 0.10) !important;
+
+    border: 2px solid rgba(255, 255, 255, 0.85) !important;
+}
+
+
+body.bg-light:has(form) form > .card.shadow-sm.mb-3 .form-check-input:checked {
+
+    background-color: #ffc107 !important;
+
+    border-color: #ffc107 !important;
+}
+
+
+/* ============================================================
+   DESCRIPTION CARD
+   ============================================================ */
+
+body.bg-light:has(form) > .container > .card {
+
+    background: rgba(255, 255, 255, 0.13) !important;
+
+    background-color: rgba(255, 255, 255, 0.13) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.42) !important;
+
+    border-radius: 20px !important;
+
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+
+    color: #ffffff !important;
+}
+
+
+body.bg-light:has(form) > .container > .card .card-body {
+
+    background: transparent !important;
+}
+
+
+/* Feedback title */
+body.bg-light:has(form) > .container > .card h4 {
+
+    color: #ffffff !important;
+}
+
+
+/* Description */
+body.bg-light:has(form) > .container > .card p {
+
+    color: #e2e8f0 !important;
+}
+
+
+/* ============================================================
+   TEXTAREA
+   ============================================================ */
+
+body.bg-light:has(form) textarea.form-control {
+
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    background-color: rgba(255, 255, 255, 0.12) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+
+    border-radius: 12px !important;
+}
+
+
+body.bg-light:has(form) textarea.form-control::placeholder {
+
+    color: rgba(255, 255, 255, 0.70) !important;
+}
+
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+body.bg-light:has(form) .btn-primary {
+
+    background-color: #ffc107 !important;
+
+    border-color: #ffc107 !important;
+
+    color: #212529 !important;
+
+    font-weight: 700 !important;
+
+    border-radius: 9px !important;
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 576px) {
+
+    body.bg-light:has(form) {
+
+        background-attachment: scroll !important;
+    }
+
+    body.bg-light:has(form) form > .card.shadow-sm.mb-3 {
+
+        border-radius: 18px !important;
+    }
+}
+/* ============================================================
+   ALUMNI FEEDBACK PAGE - NAVBAR
+   GPA LOGO + CAMPUSFEED + BACK TO DASHBOARD
+   ============================================================ */
+
+/* Navbar layout */
+body.bg-light:has(form) .navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* GPA logo on the left */
+body.bg-light:has(form) .navbar-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px;
+
+    color: #ffffff !important;
+
+    font-weight: 700 !important;
+}
+
+
+/* GPA logo */
+body.bg-light:has(form) .navbar-brand::before {
+    content: "";
+
+    display: block;
+
+    width: 52px;
+    height: 52px;
+
+    background-image: url("../gpa-logo.png");
+
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    flex-shrink: 0;
+}
+
+
+/* CampusFeed text */
+body.bg-light:has(form) .navbar-brand {
+    color: #ffffff !important;
+}
+
+
+/* Back to Dashboard */
+body.bg-light:has(form) .navbar .btn-outline-light {
+    color: #ffffff !important;
+
+    border-color: #ffffff !important;
+
+    background: transparent !important;
+
+    font-weight: 600 !important;
+
+    border-radius: 9px !important;
+}
+
+
+/* Hover */
+body.bg-light:has(form) .navbar .btn-outline-light:hover {
+    color: #212529 !important;
+
+    background: #ffffff !important;
+
+    border-color: #ffffff !important;
+}
+
+
+/* ============================================================
+   HIDE [cite: 15] TEXT
+   ============================================================ */
+
+/*
+   The source contains:
+   CampusFeed - Alumni Feedback[cite: 15]
+
+   and:
+   Back to Dashboard[cite: 15]
+
+   CSS cannot delete text nodes, so hide the citation
+   visually while keeping the actual links/buttons.
+*/
+
+/* Hide citation text after navbar brand */
+body.bg-light:has(form) .navbar-brand {
+    font-size: 0;
+}
+
+
+/* Re-create CampusFeed text */
+body.bg-light:has(form) .navbar-brand::after {
+    content: "CampusFeed";
+
+    font-size: 1.25rem;
+
+    color: #ffffff;
+
+    font-weight: 700;
+}
+
+
+/* Hide citation from Back to Dashboard */
+body.bg-light:has(form) .navbar .btn-outline-light {
+    font-size: 0;
+}
+
+
+/* Re-create clean Back to Dashboard text */
+body.bg-light:has(form) .navbar .btn-outline-light::after {
+    content: "← Back to Dashboard";
+
+    font-size: 0.875rem;
+
+    color: #ffffff;
+}
+
+
+/* Hover text */
+body.bg-light:has(form) .navbar .btn-outline-light:hover::after {
+    color: #212529;
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 576px) {
+
+    body.bg-light:has(form) .navbar-brand::before {
+        width: 44px;
+        height: 44px;
+    }
+
+    body.bg-light:has(form) .navbar-brand::after {
+        font-size: 1.05rem;
+    }
+
+    body.bg-light:has(form) .navbar .btn-outline-light::after {
+        font-size: 0.78rem;
+    }
+}
+/* ===== FEEDBACK PAGE - BACK TO DASHBOARD FIX ===== */
+
+body.bg-light:has(form) .navbar .btn-outline-light {
+    color: #fff !important;
+    border-color: #fff !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    font-size: 0 !important;
+}
+
+/* Show only clean white text */
+body.bg-light:has(form) .navbar .btn-outline-light::after {
+    content: "← Back to Dashboard";
+    color: #fff !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+}
+
+/* Prevent blue/visited-link color */
+body.bg-light:has(form) .navbar .btn-outline-light,
+body.bg-light:has(form) .navbar .btn-outline-light:visited,
+body.bg-light:has(form) .navbar .btn-outline-light:link {
+    color: #fff !important;
+}
+
+/* Hover */
+body.bg-light:has(form) .navbar .btn-outline-light:hover {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: #000 !important;
+}
+
+body.bg-light:has(form) .navbar .btn-outline-light:hover::after {
+    color: #000 !important;
+}
+/* =====================================================
+   FORCE FIX - ALUMNI FEEDBACK BACK TO DASHBOARD
+   ===================================================== */
+
+body.bg-light .navbar a.btn.btn-outline-light {
+    font-size: 0 !important;
+    color: transparent !important;
+    text-decoration: none !important;
+    border-color: #ffffff !important;
+    background: transparent !important;
+}
+
+/* Replace ALL existing button text */
+body.bg-light .navbar a.btn.btn-outline-light::after {
+    content: "← Back to Dashboard" !important;
+    font-size: 14px !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+/* Keep white even after visiting the link */
+body.bg-light .navbar a.btn.btn-outline-light:link::after,
+body.bg-light .navbar a.btn.btn-outline-light:visited::after {
+    color: #ffffff !important;
+}
+
+/* Hover */
+body.bg-light .navbar a.btn.btn-outline-light:hover {
+    background: #ffffff !important;
+    color: #000000 !important;
+}
+
+body.bg-light .navbar a.btn.btn-outline-light:hover::after {
+    color: #000000 !important;
+}
+/* ===== ALUMNI FEEDBACK - BACK TO DASHBOARD ===== */
+
+body.bg-light .navbar .container a.btn.btn-outline-light.btn-sm {
+    color: transparent !important;
+    font-size: 0 !important;
+    text-decoration: none !important;
+    border: 1px solid #ffffff !important;
+    background: transparent !important;
+}
+
+/* Replace the complete original text */
+body.bg-light .navbar .container a.btn.btn-outline-light.btn-sm::after {
+    content: "← Back to Dashboard";
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+/* Hover */
+body.bg-light .navbar .container a.btn.btn-outline-light.btn-sm:hover {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+body.bg-light .navbar .container a.btn.btn-outline-light.btn-sm:hover::after {
+    color: #000000 !important;
+}
+/* =====================================================
+   ALUMNI FEEDBACK - BACK TO DASHBOARD
+   ===================================================== */
+
+body.bg-light .navbar .container > a.btn.btn-outline-light.btn-sm {
+    color: transparent !important;
+    font-size: 0 !important;
+    text-decoration: none !important;
+}
+
+/* Hide the original text and create clean text */
+body.bg-light .navbar .container > a.btn.btn-outline-light.btn-sm::after {
+    content: "← Back to Dashboard" !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+/* Keep it white even after visiting */
+body.bg-light .navbar .container > a.btn.btn-outline-light.btn-sm:visited::after {
+    color: #ffffff !important;
+}
+
+/* Remove Bootstrap blue link color */
+body.bg-light .navbar .container > a.btn.btn-outline-light.btn-sm:link,
+body.bg-light .navbar .container > a.btn.btn-outline-light.btn-sm:visited {
+    color: transparent !important;
+}
+
+/* Button border */
+body.bg-light .navbar .container > a.btn.btn-outline-light.btn-sm {
+    border-color: #ffffff !important;
+    background: transparent !important;
+}
+/* =====================================================
+   ALUMNI FEEDBACK - BOTTOM BACK TO DASHBOARD BUTTON
+   ===================================================== */
+
+/* Target the button at the bottom of the feedback page */
+body.bg-light .container.pb-5 a.btn.btn-outline-light.btn-sm {
+    font-size: 0 !important;
+    color: transparent !important;
+    text-decoration: none !important;
+
+    background: rgba(255, 255, 255, 0.13) !important;
+    border: 1px solid rgba(255, 255, 255, 0.40) !important;
+
+    border-radius: 8px !important;
+}
+
+/* Replace the complete original text */
+body.bg-light .container.pb-5 a.btn.btn-outline-light.btn-sm::after {
+    content: "← Back to Dashboard" !important;
+
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+/* Keep white when link is visited */
+body.bg-light .container.pb-5 a.btn.btn-outline-light.btn-sm:visited::after {
+    color: #ffffff !important;
+}
+
+/* Hover */
+body.bg-light .container.pb-5 a.btn.btn-outline-light.btn-sm:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border-color: #ffffff !important;
+}
+
+body.bg-light .container.pb-5 a.btn.btn-outline-light.btn-sm:hover::after {
+    color: #ffffff !important;
+}
+/* =========================================================
+   ALUMNI FEEDBACK - BACK TO DASHBOARD BUTTON
+   ========================================================= */
+
+body.bg-light .btn.btn-secondary {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    background: rgba(255, 255, 255, 0.13) !important;
+    text-decoration: none !important;
+}
+
+body.bg-light .btn.btn-secondary:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.25) !important;
+    border-color: #ffffff !important;
+}
+/* =========================================================
+    21.CAMPUSFEED HOME / INDEX PAGE
+   ========================================================= */
+
+body.campusfeed-home {
+    margin: 0;
+    min-height: 100vh;
+    color: #ffffff;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.58)),
+        url("../campus-background.jpg") center center / cover no-repeat fixed;
+}
+
+/* Top navigation */
+.home-navbar {
+    width: 100%;
+    padding: 18px 0;
+    background: rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.home-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.home-logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.college-name {
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* Main section */
+.home-main {
+    min-height: calc(100vh - 145px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+/* Glass card */
+.home-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 48px 45px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 25px;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Main logo */
+.home-main-logo {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+/* Yellow CAMPUSFEED badge */
+.campusfeed-badge {
+    display: inline-block;
+    padding: 7px 18px;
+    margin-bottom: 18px;
+
+    background: #ffc107;
+    color: #111111;
+
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* Heading */
+.home-card h1 {
+    margin-bottom: 8px;
+    color: #ffffff;
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+/* Subtitle */
+.home-subtitle {
+    margin-bottom: 18px;
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+/* Description */
+.home-description {
+    max-width: 540px;
+    margin: 0 auto 30px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* Login button */
+.home-login-btn {
+    display: inline-block;
+    min-width: 180px;
+    padding: 12px 30px;
+
+    background: #ffc107;
+    border: 2px solid #ffc107;
+    border-radius: 12px;
+
+    color: #111111 !important;
+    font-weight: 800;
+    font-size: 1.05rem;
+
+    transition: 0.25s ease;
+}
+
+.home-login-btn:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #111111 !important;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+.home-footer {
+    text-align: center;
+    padding: 15px 20px;
+
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+
+    background: rgba(0, 0, 0, 0.18);
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 576px) {
+
+    .home-navbar {
+        padding: 14px 0;
+    }
+
+    .home-brand {
+        gap: 12px;
+    }
+
+    .home-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .college-name {
+        font-size: 0.85rem;
+        line-height: 1.3;
+    }
+
+    .home-main {
+        padding: 30px 15px;
+    }
+
+    .home-card {
+        padding: 35px 22px;
+        border-radius: 20px;
+    }
+
+    .home-main-logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .home-card h1 {
+        font-size: 2rem;
+    }
+
+    .home-subtitle {
+        font-size: 1rem;
+    }
+
+    .home-description {
+        font-size: 0.92rem;
+    }
+
+    .home-login-btn {
+        width: 100%;
+    }
+}

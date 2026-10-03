@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
 
             // Find the user by email.
-            // A prepared statement protects the query from SQL injection.
+            // Prepared statement protects against SQL injection.
             $stmt = $pdo->prepare(
                 'SELECT user_id, email, password_hash, role, status
                  FROM USERS
@@ -51,10 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $user = $stmt->fetch();
 
-            // Check that:
-            // 1. The account exists.
-            // 2. The account is active.
-            // 3. The entered password matches the stored password hash.
+            // Check account status and password.
             if (
                 $user &&
                 $user['status'] === 'active' &&
@@ -62,10 +59,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ) {
 
                 // Generate a new session ID after successful login.
-                // This helps protect against session fixation attacks.
                 session_regenerate_id(true);
 
-                // Store only the information needed by the application.
+                // Store required user information.
                 $_SESSION['user'] = [
                     'user_id' => (int) $user['user_id'],
                     'email'   => $user['email'],
@@ -81,14 +77,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $updateLogin->execute([$user['user_id']]);
 
-                // Send the user to the dashboard belonging to their role.
+                // Redirect to the dashboard belonging to the user's role.
                 redirect(
                     BASE_URL . dashboardUrlForRole($user['role'])
                 );
             }
 
-            // Use the same message for invalid email/password/account status.
-            // This avoids revealing whether a particular email exists.
+            // Generic error message.
             $error = 'Invalid email or password.';
         }
     }
@@ -96,120 +91,168 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Create the CSRF token used by the login form.
 $csrfToken = csrfToken();
+
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
 
-    <!-- Makes the page responsive on phones, tablets and desktops. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-    <title>Login - <?= e(APP_NAME) ?></title>
+    <title>CampusFeed Login</title>
 
-    <!-- Bootstrap provides the basic responsive UI components. -->
+    <!-- Bootstrap -->
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet"
     >
 
-    <!-- Our own CampusFeed styling. -->
+    <!-- Global CampusFeed CSS -->
     <link
         rel="stylesheet"
         href="<?= e(BASE_URL) ?>/assets/css/campusfeed.css"
     >
+
+    <!-- Global CampusFeed JavaScript -->
+    <script
+        src="<?= e(BASE_URL) ?>/assets/js/campusfeed.js"
+        defer
+    ></script>
+
 </head>
 
-<body>
+<body class="login-page">
 
-<div class="container">
-    <div class="row justify-content-center align-items-center min-vh-100">
+    <div class="login-container">
 
-        <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+        <div class="login-card">
 
-            <div class="card shadow-sm">
+            <div class="login-card-body">
 
-                <div class="card-body p-4">
+                <!-- GPA LOGO -->
+                <img
+                    src="<?= e(BASE_URL) ?>/assets/gpa-logo.png"
+                    alt="GPA Logo"
+                    class="login-logo"
+                >
 
-                    <h2 class="text-center mb-2">
-                        <?= e(APP_NAME) ?>
-                    </h2>
-
-                    <p class="text-center text-muted mb-4">
-                        Feedback Management System
-                    </p>
-
-                    <?php if ($error !== ''): ?>
-                        <!-- Display login/validation errors to the user. -->
-                        <div class="alert alert-danger" role="alert">
-                            <?= e($error) ?>
-                        </div>
-                    <?php endif; ?>
-
-                    <form method="POST" action="">
-
-                        <!-- CSRF token protects the login form from forged requests. -->
-                        <input
-                            type="hidden"
-                            name="csrf_token"
-                            value="<?= e($csrfToken) ?>"
-                        >
-
-                        <div class="mb-3">
-                            <label
-                                for="email"
-                                class="form-label"
-                            >
-                                Email
-                            </label>
-
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                class="form-control"
-                                value="<?= e($_POST['email'] ?? '') ?>"
-                                required
-                                autocomplete="email"
-                            >
-                        </div>
-
-                        <div class="mb-3">
-                            <label
-                                for="password"
-                                class="form-label"
-                            >
-                                Password
-                            </label>
-
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                class="form-control"
-                                required
-                                autocomplete="current-password"
-                            >
-                        </div>
-
-                        <button
-                            type="submit"
-                            class="btn btn-primary w-100"
-                        >
-                            Login
-                        </button>
-
-                    </form>
-
+                <!-- CAMPUSFEED BADGE -->
+                <div class="login-badge">
+                    CAMPUSFEED
                 </div>
+
+                <!-- LOGIN TITLE -->
+                <h1 class="login-title">
+                    CampusFeed Login
+                </h1>
+
+                <!-- SUBTITLE -->
+                <p class="login-subtitle">
+                    Login to manage CampusFeed Feedback System
+                </p>
+
+                <?php if ($error !== ''): ?>
+
+                    <!-- LOGIN ERROR -->
+                    <div
+                        class="login-error"
+                        role="alert"
+                    >
+                        <?= e($error) ?>
+                    </div>
+
+                <?php endif; ?>
+
+                <!-- LOGIN FORM -->
+                <form
+                    method="POST"
+                    action=""
+                    autocomplete="off"
+                >
+
+                    <!-- CSRF TOKEN -->
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="<?= e($csrfToken) ?>"
+                    >
+
+                    <!-- EMAIL -->
+                    <div class="login-form-group">
+
+                        <label
+                            for="email"
+                            class="login-label"
+                        >
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="login-input"
+                            placeholder="Enter your email"
+                            value="<?= e($_POST['email'] ?? '') ?>"
+                            required
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="login-form-group">
+
+                        <label
+                            for="password"
+                            class="login-label"
+                        >
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="login-input"
+                            placeholder="Enter your password"
+                            required
+                            autocomplete="new-password"
+                        >
+
+                    </div>
+
+                    <!-- LOGIN BUTTON -->
+                    <button
+                        type="submit"
+                        class="login-button"
+                    >
+                        Login
+                    </button>
+
+                </form>
+
+                <!-- BACK TO HOME -->
+                <a
+                    href="<?= e(BASE_URL) ?>/index.php"
+                    class="back-home"
+                >
+                    ← Back to Home
+                </a>
 
             </div>
 
         </div>
 
     </div>
-</div>
 
 </body>
+
 </html>
