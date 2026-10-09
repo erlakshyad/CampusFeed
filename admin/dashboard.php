@@ -106,7 +106,7 @@ function eAdmin($value): string
             background: #111827;
             border: 1px solid #1f2937;
             border-radius: 14px;
-            transition: 0.2s;
+            transition: 0.2s ease;
         }
 
         .module-card:hover {
@@ -114,6 +114,11 @@ function eAdmin($value): string
             transform: translateY(-2px);
             border-color: #3b82f6;
             background: #172033;
+        }
+
+        .module-card:focus-visible {
+            outline: 2px solid #60a5fa;
+            outline-offset: 3px;
         }
 
         .module-title {
@@ -125,12 +130,36 @@ function eAdmin($value): string
         .module-description {
             color: #9ca3af;
             font-size: 13px;
-            line-height: 1.4;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        .dashboard-section {
+            margin-bottom: 30px;
+        }
+
+        .dashboard-section-heading {
+            color: #f3f4f6;
+            font-size: 17px;
+            font-weight: 600;
+            margin: 0 0 16px;
+        }
+
+        .admin-footer {
+            border-top: 1px solid #1f2937;
+            color: #9ca3af;
+            padding: 18px;
+            text-align: center;
+            font-size: 13px;
         }
 
         @media (max-width: 768px) {
             .admin-container {
                 padding: 30px 12px 40px;
+            }
+
+            .dashboard-header h1 {
+                font-size: 27px;
             }
         }
     </style>
@@ -172,8 +201,18 @@ function eAdmin($value): string
                     <a
                         class="nav-link"
                         href="<?= eAdmin(BASE_URL) ?>/admin/dashboard.php"
+                        aria-current="page"
                     >
                         Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="<?= eAdmin(BASE_URL) ?>/admin/users.php"
+                    >
+                        User Management
                     </a>
                 </li>
 
@@ -200,7 +239,7 @@ function eAdmin($value): string
             <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
 
                 <span class="text-secondary small">
-                    <?= eAdmin($user['email']) ?>
+                    <?= eAdmin($user['email'] ?? '') ?>
                 </span>
 
                 <a
@@ -223,25 +262,50 @@ function eAdmin($value): string
         <h1>Admin Dashboard</h1>
 
         <p>
-            Manage CampusFeed administration and feedback configuration.
+            Manage users, academic setup, feedback configuration,
+            submissions, and reports.
         </p>
     </section>
 
-    <section>
+    <!-- User Management -->
 
-        <div class="section-title">
-            Administration
-        </div>
+    <section class="dashboard-section">
+
+        <h2 class="section-title">
+            User Management
+        </h2>
 
         <div class="row g-3">
 
-            <!-- Academic Setup -->
+            <div class="col-12 col-sm-6 col-lg-4">
+                <a
+                    href="<?= eAdmin(BASE_URL) ?>/admin/users.php"
+                    class="module-card"
+                >
+                    <div class="module-title">
+                        Manage Users
+                    </div>
 
-            <div class="col-12">
-                <h5 class="text-light mt-2 mb-3">
-                    Academic Setup
-                </h5>
+                    <p class="module-description">
+                        View, search, filter, edit, activate or deactivate
+                        accounts, and reset user passwords.
+                    </p>
+                </a>
             </div>
+
+        </div>
+
+    </section>
+
+    <!-- Academic Setup -->
+
+    <section class="dashboard-section">
+
+        <h2 class="section-title">
+            Academic Setup
+        </h2>
+
+        <div class="row g-3">
 
             <div class="col-12 col-sm-6 col-lg-4">
                 <a
@@ -252,9 +316,9 @@ function eAdmin($value): string
                         Academic Years
                     </div>
 
-                    <div class="module-description">
-                        Manage academic years.
-                    </div>
+                    <p class="module-description">
+                        Manage academic year records.
+                    </p>
                 </a>
             </div>
 
@@ -267,9 +331,9 @@ function eAdmin($value): string
                         Departments
                     </div>
 
-                    <div class="module-description">
+                    <p class="module-description">
                         Manage institution departments.
-                    </div>
+                    </p>
                 </a>
             </div>
 
@@ -282,9 +346,9 @@ function eAdmin($value): string
                         Sections
                     </div>
 
-                    <div class="module-description">
+                    <p class="module-description">
                         Manage department sections.
-                    </div>
+                    </p>
                 </a>
             </div>
 
@@ -297,9 +361,9 @@ function eAdmin($value): string
                         Courses
                     </div>
 
-                    <div class="module-description">
+                    <p class="module-description">
                         Manage course master data.
-                    </div>
+                    </p>
                 </a>
             </div>
 
@@ -312,20 +376,25 @@ function eAdmin($value): string
                         Course Offerings
                     </div>
 
-                    <div class="module-description">
+                    <p class="module-description">
                         Manage courses offered in semesters.
-                    </div>
+                    </p>
                 </a>
             </div>
 
+        </div>
 
-            <!-- Feedback Configuration -->
+    </section>
 
-            <div class="col-12 mt-4">
-                <h5 class="text-light mb-3">
-                    Feedback Configuration
-                </h5>
-            </div>
+    <!-- Feedback Configuration -->
+
+    <section class="dashboard-section">
+
+        <h2 class="section-title">
+            Feedback Configuration
+        </h2>
+
+        <div class="row g-3">
 
             <div class="col-12 col-sm-6 col-lg-4">
                 <a
@@ -336,9 +405,9 @@ function eAdmin($value): string
                         Feedback Forms
                     </div>
 
-                    <div class="module-description">
+                    <p class="module-description">
                         Manage feedback forms and questions.
-                    </div>
+                    </p>
                 </a>
             </div>
 
@@ -351,9 +420,9 @@ function eAdmin($value): string
                         Rating Scales
                     </div>
 
-                    <div class="module-description">
-                        Manage rating scales and options.
-                    </div>
+                    <p class="module-description">
+                        Manage rating scales and their options.
+                    </p>
                 </a>
             </div>
 
@@ -366,9 +435,9 @@ function eAdmin($value): string
                         Scoring Schemes
                     </div>
 
-                    <div class="module-description">
+                    <p class="module-description">
                         Manage feedback scoring rules.
-                    </div>
+                    </p>
                 </a>
             </div>
 
@@ -381,9 +450,9 @@ function eAdmin($value): string
                         Feedback Cycles
                     </div>
 
-                    <div class="module-description">
+                    <p class="module-description">
                         Manage feedback periods.
-                    </div>
+                    </p>
                 </a>
             </div>
 
@@ -396,20 +465,25 @@ function eAdmin($value): string
                         Facilities
                     </div>
 
-                    <div class="module-description">
+                    <p class="module-description">
                         Manage institute facilities.
-                    </div>
+                    </p>
                 </a>
             </div>
 
+        </div>
 
-            <!-- Feedback Monitoring -->
+    </section>
 
-            <div class="col-12 mt-4">
-                <h5 class="text-light mb-3">
-                    Feedback Monitoring
-                </h5>
-            </div>
+    <!-- Feedback Monitoring -->
+
+    <section class="dashboard-section">
+
+        <h2 class="section-title">
+            Feedback Monitoring
+        </h2>
+
+        <div class="row g-3">
 
             <div class="col-12 col-sm-6 col-lg-4">
                 <a
@@ -420,9 +494,9 @@ function eAdmin($value): string
                         Submissions
                     </div>
 
-                    <div class="module-description">
+                    <p class="module-description">
                         View submitted feedback.
-                    </div>
+                    </p>
                 </a>
             </div>
 
@@ -435,9 +509,9 @@ function eAdmin($value): string
                         Reports
                     </div>
 
-                    <div class="module-description">
+                    <p class="module-description">
                         View feedback reports and analysis.
-                    </div>
+                    </p>
                 </a>
             </div>
 
@@ -447,11 +521,13 @@ function eAdmin($value): string
 
 </main>
 
+<footer class="admin-footer">
+    <?= eAdmin(APP_NAME) ?> &copy; <?= date('Y') ?>
+</footer>
+
 <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
 ></script>
 
 </body>
 </html>
-
-
