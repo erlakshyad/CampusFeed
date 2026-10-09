@@ -28,7 +28,7 @@ require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 
 // Only administrators can access this page.
-requireRole('admin');
+requireRole('root_admin');
 
 
 /*
@@ -1207,3 +1207,4 @@ $pageTitle = 'Reports';
 </body>
 
 </html>
+

@@ -534,3 +534,147 @@ with **RBAC + data-scope restrictions**.
 
 Next, we should move to **Phase 1.4: define the four feedback types completely** — for each one we'll lock down **who fills it, what it is about, when it is available, what context is required, and what result/analysis it produces**. That will directly determine our final database and eligibility logic.
 
+
+===
+Yes bro — **for the actual college deployment, I would consider the privilege model finalized only after adding a few operational/admin privileges that are easy to overlook.**
+
+The 4 roles themselves are finalized. The **Root Admin privilege set** should cover:
+
+### Final Root Admin privilege set
+
+1. **User Management**
+
+   * Root Admins
+   * Department Incharges
+   * Students
+   * Alumni
+   * Activate/deactivate accounts
+   * Manage department assignment where applicable
+   * Credential/password reset mechanisms
+   * View/search/filter users
+
+2. **Academic Management**
+
+   * Academic years
+   * Departments
+   * Sections
+   * Courses
+   * Course offerings
+   * Semester-related configuration already supported by the schema
+
+3. **Feedback Form Management**
+
+   * Feedback types
+   * Forms
+   * Questions
+   * Question ordering
+   * Required/optional configuration
+   * Rating scales/options
+   * Form activation/versioning
+
+4. **Feedback Cycle Management**
+
+   * Create/configure cycles
+   * Open/close cycles
+   * Activate/deactivate cycles
+   * Associate forms with cycles
+
+5. **Scoring Management**
+
+   * Scoring schemes
+   * Rating-to-score mappings
+   * Result calculation configuration
+
+6. **Facility Management**
+
+   * Create/edit facilities
+   * Activate/deactivate facilities
+   * Facility-feedback configuration
+
+7. **Submission Management / Monitoring**
+
+   * View all submissions
+   * Search/filter submissions
+   * View submission details
+   * Monitor participation
+   * College-wide visibility
+
+8. **Reports & Analytics**
+
+   * College-wide reports
+   * Department-wise reports
+   * Course-wise analysis
+   * Facility analysis
+   * Program analysis
+   * Alumni analysis
+   * Historical/current analysis
+
+9. **Historical Data / Imports**
+
+   * Manage import batches
+   * Validate imports
+   * View imported historical data
+   * Maintain historical/current distinction
+
+10. **System Administration**
+
+* View system/configuration status
+* Manage account status
+* Manage administrative access
+* Access appropriate audit/history information if the system provides it
+
+11. **College-wide Scope**
+
+* Root Admin can operate across **every department**.
+* Department Incharge is restricted to **their assigned department**.
+
+---
+
+### And there are important restrictions
+
+Root Admin **must not** be able to:
+
+* Modify submitted feedback responses
+* Submit feedback pretending to be a student/alumni
+* Bypass feedback eligibility
+* Circumvent duplicate-submission rules
+* Alter historical responses to manipulate reports
+* Destructively modify published forms that already have responses
+* Bypass authentication/authorization/security controls
+
+These aren't "missing privileges"; they're **security/business-rule boundaries**.
+
+### One thing I would NOT add
+
+I would **not** give Root Admin random technical privileges such as:
+
+* Direct database administration
+* PHP/file-system administration
+* Server/XAMPP control
+* Changing application source code from the website
+* Arbitrary SQL execution
+
+Those belong to the **deployment/developer/server administrator**, not the CampusFeed Root Admin.
+
+### So the final hierarchy is
+
+```text
+                    CAMPUSFEED
+                        │
+              ┌─────────┴─────────┐
+              │                   │
+          ROOT ADMIN       DEPARTMENT INCHARGE
+       College-wide            Own department
+              │                   │
+       ┌──────┴──────┐       Department data
+       │             │
+   Students       Alumni
+       │             │
+       └──────┬──────┘
+              │
+        Feedback System
+```
+
+**Bottom line:** I wouldn't add another functional role. The **4-role model is sufficient for a real college deployment**, and the Root Admin privileges above are comprehensive enough for the application's administrative responsibilities.
+
+The next important thing isn't adding more privileges — it's making sure **every privilege is actually enforced in PHP**, especially department scoping, user management, published-form protection, submission protection, and audit/security controls.

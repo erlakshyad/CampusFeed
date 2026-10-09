@@ -43,23 +43,17 @@ function requireRole($roles)
 function dashboardUrlForRole($role)
 {
     switch ($role) {
-        case 'admin':
+        case 'root_admin':
             return '/admin/dashboard.php';
+            
+        case 'department_incharge':
+            return '/department/dashboard.php';
 
         case 'student':
             return '/student/dashboard.php';
 
         case 'alumni':
             return '/alumni/dashboard.php';
-
-        case 'faculty':
-            return '/faculty/dashboard.php';
-
-        case 'non_teaching_staff':
-            return '/staff/dashboard.php';
-
-        case 'iqac':
-            return '/iqac/dashboard.php';
 
         default:
             return '/login.php';

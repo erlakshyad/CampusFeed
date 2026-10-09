@@ -5,7 +5,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 
-requireRole('admin');
+requireRole('root_admin');
 
 $editId = filter_input(INPUT_GET, 'edit', FILTER_VALIDATE_INT);
 $editing = null;
@@ -609,3 +609,5 @@ $flash = getFlash();
 
 </body>
 </html>
+
+

@@ -5,7 +5,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 
-requireRole('admin');
+requireRole('root_admin');
 
 $editScale = null;
 $editOption = null;
@@ -1105,3 +1105,5 @@ $flash = getFlash();
 
 </body>
 </html>
+
+
