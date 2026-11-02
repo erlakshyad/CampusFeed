@@ -116,9 +116,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             FILTER_VALIDATE_INT
         );
 
-        $fullName = trim($_POST['full_name'] ?? '');
-        $enrollmentNo = trim($_POST['enrollment_no'] ?? '');
+        // Capture correct full name based on role
+        $fullName = '';
+        if ($role === 'student') {
+            $fullName = trim($_POST['student_full_name'] ?? '');
+        } elseif ($role === 'alumni') {
+            $fullName = trim($_POST['alumni_full_name'] ?? '');
+        }
 
+        $enrollmentNo = trim($_POST['enrollment_no'] ?? '');
         $alumniCode = trim($_POST['alumni_code'] ?? '');
 
         $passingYear = filter_input(
@@ -359,16 +365,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     PASSWORD_DEFAULT
                 );
 
-                /*
-                 * Root Admin has no department.
-                 *
-                 * Department Incharge and Alumni have
-                 * department information in USERS.
-                 *
-                 * Student department is derived from
-                 * the selected section and therefore is
-                 * also stored in USERS.
-                 */
                 $userDepartmentId = null;
 
                 if (
@@ -527,7 +523,7 @@ $csrfToken = csrfToken();
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>User Management - CampusFeed</title>
+    <title>User Management - <?= e(APP_NAME) ?></title>
 
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -539,49 +535,81 @@ $csrfToken = csrfToken();
         href="<?= e(BASE_URL) ?>/assets/css/campusfeed.css"
     >
 
-    <script
-        src="<?= e(BASE_URL) ?>/assets/js/campusfeed.js"
-        defer
-    ></script>
-
     <style>
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.58)),
+                        url("../assets/campus-background.jpg") center center / cover fixed no-repeat !important;
+            color: #ffffff !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .admin-navbar {
+            background: rgba(15, 23, 42, 0.75) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+        }
 
         .admin-card {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.10) !important;
+            border: 1px solid rgba(255, 255, 255, 0.20) !important;
+            border-radius: 18px !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22) !important;
+            color: #ffffff !important;
         }
 
         .admin-card-header {
             padding: 1.25rem 1.5rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffc107 !important;
+            font-weight: 700;
         }
 
         .admin-card-body {
             padding: 1.5rem;
+            color: #ffffff !important;
         }
 
         .form-label {
-            color: rgba(255, 255, 255, 0.85);
+            color: #ffffff !important;
+            font-weight: 500;
         }
 
         .form-control,
         .form-select {
-            background-color: rgba(255, 255, 255, 0.06);
-            border-color: rgba(255, 255, 255, 0.12);
-            color: #fff;
+            background: rgba(0, 0, 0, 0.25) !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            color: #ffffff !important;
+            border-radius: 10px !important;
+            height: 38px;
+        }
+
+        textarea.form-control {
+            height: auto;
         }
 
         .form-control:focus,
         .form-select:focus {
-            background-color: rgba(255, 255, 255, 0.08);
-            color: #fff;
-            border-color: rgba(255, 255, 255, 0.3);
-            box-shadow: none;
+            background: rgba(0, 0, 0, 0.35) !important;
+            color: #ffffff !important;
+            border-color: #ffc107 !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.20) !important;
         }
 
         .form-select option {
-            color: #000;
+            background: #1e293b;
+            color: #ffffff;
+        }
+
+        .form-text {
+            color: rgba(255, 255, 255, 0.6) !important;
         }
 
         .role-section {
@@ -592,11 +620,39 @@ $csrfToken = csrfToken();
             display: block;
         }
 
+        .btn-warning-solid {
+            background: #ffc107 !important;
+            border: 1px solid #ffc107 !important;
+            color: #000000 !important;
+            font-weight: 700 !important;
+            border-radius: 10px !important;
+            min-height: 38px;
+            padding: 8px 20px;
+            transition: 0.2s ease;
+        }
+
+        .btn-warning-solid:hover {
+            background: #ffca2c !important;
+            border-color: #ffca2c !important;
+            color: #000000 !important;
+            transform: translateY(-1px);
+        }
     </style>
 
 </head>
 
 <body>
+
+<nav class="navbar navbar-expand-lg admin-navbar">
+    <div class="container py-2">
+        <a class="navbar-brand fw-bold text-white" href="<?= BASE_URL ?>/admin/dashboard.php">
+            <?= e(APP_NAME) ?> <span class="text-white-50">| Admin</span>
+        </a>
+        <a href="<?= BASE_URL ?>/admin/dashboard.php" class="btn btn-outline-light btn-sm">
+            Dashboard
+        </a>
+    </div>
+</nav>
 
 <div class="container py-4">
 
@@ -604,29 +660,22 @@ $csrfToken = csrfToken();
 
         <div>
 
-            <h1 class="mb-1">
+            <h1 class="h3 mb-1 text-white fw-bold">
                 User Management
             </h1>
 
-            <p class="text-secondary mb-0">
+            <p class="text-white-50 mb-0">
                 Create CampusFeed user accounts and their associated profiles.
             </p>
 
         </div>
-
-        <a
-            href="<?= e(BASE_URL) ?>/admin/dashboard.php"
-            class="btn btn-outline-light"
-        >
-            Back to Dashboard
-        </a>
 
     </div>
 
     <?php if ($error !== ''): ?>
 
         <div
-            class="alert alert-danger"
+            class="alert alert-danger bg-danger text-white border-0"
             role="alert"
         >
             <?= e($error) ?>
@@ -637,7 +686,7 @@ $csrfToken = csrfToken();
     <?php if ($success !== ''): ?>
 
         <div
-            class="alert alert-success"
+            class="alert alert-success bg-success text-white border-0"
             role="alert"
         >
             <?= e($success) ?>
@@ -648,11 +697,7 @@ $csrfToken = csrfToken();
     <div class="admin-card">
 
         <div class="admin-card-header">
-
-            <h5 class="mb-0">
-                Create User Account
-            </h5>
-
+            Create User Account
         </div>
 
         <div class="admin-card-body">
@@ -760,9 +805,9 @@ $csrfToken = csrfToken();
                     class="role-section mt-4"
                 >
 
-                    <hr>
+                    <hr class="border-secondary">
 
-                    <h6>
+                    <h6 class="text-white">
                         Department Incharge Details
                     </h6>
 
@@ -825,9 +870,9 @@ $csrfToken = csrfToken();
                     class="role-section mt-4"
                 >
 
-                    <hr>
+                    <hr class="border-secondary">
 
-                    <h6>
+                    <h6 class="text-white">
                         Student Profile
                     </h6>
 
@@ -845,9 +890,9 @@ $csrfToken = csrfToken();
                             <input
                                 type="text"
                                 id="student_full_name"
-                                name="full_name"
+                                name="student_full_name"
                                 class="form-control"
-                                value="<?= e($_POST['full_name'] ?? '') ?>"
+                                value="<?= e($_POST['student_full_name'] ?? '') ?>"
                             >
 
                         </div>
@@ -1017,9 +1062,9 @@ $csrfToken = csrfToken();
                     class="role-section mt-4"
                 >
 
-                    <hr>
+                    <hr class="border-secondary">
 
-                    <h6>
+                    <h6 class="text-white">
                         Alumni Profile
                     </h6>
 
@@ -1037,9 +1082,9 @@ $csrfToken = csrfToken();
                             <input
                                 type="text"
                                 id="alumni_full_name"
-                                name="full_name"
+                                name="alumni_full_name"
                                 class="form-control"
-                                value="<?= e($_POST['full_name'] ?? '') ?>"
+                                value="<?= e($_POST['alumni_full_name'] ?? '') ?>"
                             >
 
                         </div>
@@ -1249,7 +1294,7 @@ $csrfToken = csrfToken();
 
                     <button
                         type="submit"
-                        class="btn btn-primary"
+                        class="btn btn-warning-solid"
                     >
                         Create User
                     </button>

@@ -266,27 +266,129 @@ function userStatusBadgeClass(string $status): string
         href="<?= BASE_URL ?>/assets/css/campusfeed.css"
     >
 
+    <style>
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.58)),
+                        url("../assets/campus-background.jpg") center center / cover fixed no-repeat !important;
+            color: #ffffff !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .admin-navbar {
+            background: rgba(15, 23, 42, 0.75) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.75) !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            border-radius: 18px !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.30) !important;
+            color: #ffffff !important;
+        }
+
+        .card-header, .card-body h2 {
+            color: #ffffff !important;
+        }
+
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.12) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            border-radius: 10px !important;
+            height: 38px;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5) !important;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(255, 255, 255, 0.20) !important;
+            color: #ffffff !important;
+            border-color: #ffc107 !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.20) !important;
+        }
+
+        .form-select option {
+            background: #1e293b;
+            color: #ffffff;
+        }
+
+        .table.table-hover {
+            --bs-table-bg: transparent !important;
+            --bs-table-hover-bg: rgba(255, 193, 7, 0.08) !important;
+            --bs-table-color: #ffffff !important;
+            color: #ffffff !important;
+        }
+
+        .table.table-hover th {
+            color: #ffc107 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.20);
+            background: transparent !important;
+        }
+
+        .table.table-hover td {
+            border-color: rgba(255, 255, 255, 0.10);
+            background: transparent !important;
+            color: #ffffff !important;
+        }
+
+        .text-muted {
+            color: rgba(255, 255, 255, 0.6) !important;
+        }
+
+        .form-label {
+            color: #ffffff !important;
+            font-weight: 500;
+        }
+
+        /* Solid Yellow Action Buttons */
+        .btn-action-solid {
+            background: #ffc107 !important;
+            border: 1px solid #ffc107 !important;
+            color: #000000 !important;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .btn-action-solid:hover {
+            background: #e0a800 !important;
+            border-color: #d39e00 !important;
+            color: #000000 !important;
+        }
+    </style>
+
 </head>
 
 
 <body>
 
 
-<nav class="navbar navbar-dark bg-dark border-bottom">
+<nav class="navbar navbar-expand-lg admin-navbar">
 
-    <div class="container">
+    <div class="container py-2">
 
         <a
-            class="navbar-brand fw-bold"
+            class="navbar-brand fw-bold text-white"
             href="<?= BASE_URL ?>/admin/dashboard.php"
         >
-            <?= e(APP_NAME) ?>
+            <?= e(APP_NAME) ?> <span class="text-white-50">| Admin</span>
         </a>
 
 
         <div class="d-flex align-items-center gap-3">
 
-            <span class="text-light small">
+            <span class="text-white-50 small">
                 <?= e(currentUser()['email']) ?>
             </span>
 
@@ -308,7 +410,7 @@ function userStatusBadgeClass(string $status): string
 
 
     <?php if ($flash): ?>
-        <div class="alert alert-<?= e($flash['type']) ?>" role="alert">
+        <div class="alert alert-<?= e($flash['type']) ?> bg-dark text-white border-secondary" role="alert">
             <?= e($flash['message']) ?>
         </div>
     <?php endif; ?>
@@ -322,11 +424,11 @@ function userStatusBadgeClass(string $status): string
 
         <div>
 
-            <h1 class="h3 mb-1">
+            <h1 class="h3 mb-1 text-white fw-bold">
                 User Management
             </h1>
 
-            <p class="text-muted mb-0">
+            <p class="text-white-50 mb-0">
                 Manage CampusFeed user accounts across the college.
             </p>
 
@@ -335,7 +437,7 @@ function userStatusBadgeClass(string $status): string
 
         <a
             href="<?= BASE_URL ?>/admin/user_create.php"
-            class="btn btn-primary"
+            class="btn btn-warning fw-bold text-dark px-4"
         >
             Create User
         </a>
@@ -352,7 +454,7 @@ function userStatusBadgeClass(string $status): string
     <?php if ($created): ?>
 
         <div
-            class="alert alert-success"
+            class="alert alert-success bg-success text-white border-0"
             role="alert"
         >
             User account created successfully.
@@ -371,7 +473,7 @@ function userStatusBadgeClass(string $status): string
 
         <div class="card-body">
 
-            <h2 class="h5 mb-3">
+            <h2 class="h5 mb-3 text-white fw-bold">
                 Search and Filter Users
             </h2>
 
@@ -381,12 +483,12 @@ function userStatusBadgeClass(string $status): string
                 action="<?= BASE_URL ?>/admin/users.php"
             >
 
-                <div class="row g-3">
+                <div class="row g-3 align-items-end">
 
 
                     <!-- Search -->
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">
 
                         <label
                             for="q"
@@ -401,7 +503,7 @@ function userStatusBadgeClass(string $status): string
                             id="q"
                             name="q"
                             value="<?= e($q) ?>"
-                            placeholder="Email, name, enrollment, alumni code..."
+                            placeholder="Email, name, enrollment..."
                         >
 
                     </div>
@@ -525,11 +627,12 @@ function userStatusBadgeClass(string $status): string
 
                     <!-- Search button -->
 
-                    <div class="col-md-1 d-flex align-items-end">
+                    <div class="col-md-2">
 
                         <button
                             type="submit"
-                            class="btn btn-primary w-100"
+                            class="btn btn-warning w-100 fw-bold text-dark"
+                            style="height: 38px;"
                         >
                             Search
                         </button>
@@ -543,7 +646,7 @@ function userStatusBadgeClass(string $status): string
 
                     <a
                         href="<?= BASE_URL ?>/admin/users.php"
-                        class="btn btn-sm btn-outline-secondary"
+                        class="btn btn-sm btn-outline-light"
                     >
                         Clear Filters
                     </a>
@@ -569,11 +672,11 @@ function userStatusBadgeClass(string $status): string
 
             <div class="d-flex justify-content-between align-items-center mb-3">
 
-                <h2 class="h5 mb-0">
+                <h2 class="h5 mb-0 text-white fw-bold">
                     Users
                 </h2>
 
-                <span class="badge bg-secondary">
+                <span class="badge bg-secondary text-white">
 
                     <?= count($users) ?>
 
@@ -638,7 +741,7 @@ function userStatusBadgeClass(string $status): string
 
                             <td
                                 colspan="8"
-                                class="text-center text-muted py-4"
+                                class="text-center text-white-50 py-4"
                             >
                                 No users found.
                             </td>
@@ -667,13 +770,13 @@ function userStatusBadgeClass(string $status): string
 
                                     <?php if ($user['full_name']): ?>
 
-                                        <div class="fw-semibold">
+                                        <div class="fw-semibold text-white">
                                             <?= e($user['full_name']) ?>
                                         </div>
 
                                     <?php else: ?>
 
-                                        <span class="text-muted">
+                                        <span class="text-white-50">
                                             —
                                         </span>
 
@@ -693,7 +796,7 @@ function userStatusBadgeClass(string $status): string
 
                                 <td>
 
-                                    <span class="badge bg-primary">
+                                    <span class="badge bg-warning text-dark fw-bold">
 
                                         <?= e(
                                             userRoleLabel(
@@ -718,7 +821,7 @@ function userStatusBadgeClass(string $status): string
 
                                     <?php else: ?>
 
-                                        <span class="text-muted">
+                                        <span class="text-white-50">
                                             College-wide
                                         </span>
 
@@ -736,7 +839,7 @@ function userStatusBadgeClass(string $status): string
                                             userStatusBadgeClass(
                                                 $user['status']
                                             )
-                                        ) ?>"
+                                        ) ?> text-white"
                                     >
                                         <?= e(
                                             ucfirst(
@@ -765,24 +868,23 @@ function userStatusBadgeClass(string $status): string
 
                                     <a
                                         href="<?= BASE_URL ?>/admin/user_edit.php?id=<?= (int) $user['user_id'] ?>"
-                                        class="btn btn-sm btn-outline-primary"
+                                        class="btn btn-sm btn-action-solid mb-1"
                                     >
                                         Edit
                                     </a>
 
 
-                                                                       <a
+                                    <a
                                         href="<?= BASE_URL ?>/admin/user_reset_password.php?id=<?= (int) $user['user_id'] ?>"
-                                        class="btn btn-sm btn-outline-warning"
+                                        class="btn btn-sm btn-action-solid mb-1"
                                     >
                                         Reset Password
                                     </a>
-<a
+
+                                    <a
                                         href="<?= BASE_URL ?>/admin/user_status.php?id=<?= (int)
                                     $user['user_id'] ?>"
-                                        class="btn btn-sm <?= $user['status'] === 'active'
-                                            ? 'btn-outline-danger'
-                                            : 'btn-outline-success' ?>"
+                                        class="btn btn-sm btn-action-solid mb-1"
                                     >
                                         <?= $user['status'] === 'active'
                                             ? 'Deactivate'
@@ -817,6 +919,3 @@ function userStatusBadgeClass(string $status): string
 </body>
 
 </html>
-
-
-

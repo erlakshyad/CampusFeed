@@ -238,6 +238,7 @@ $responseStats = $stmt->fetch();
 
 $stmt = $pdo->prepare("
     SELECT
+        ft.feedback_type_id,
         ft.code,
         ft.name,
         COUNT(fs.submission_id) AS submission_count
@@ -513,21 +514,17 @@ $pageTitle = 'Reports';
 
 
         /* ============================================================
-           SUMMARY NUMBERS
+           SUMMARY NUMBERS (FORCED YELLOW)
         ============================================================ */
 
-        .stat-number {
+        .stat-number,
+        .stat-number.text-success {
             font-size: 2rem;
 
             font-weight: 700;
 
             color:
                 #ffc107 !important;
-        }
-
-        .stat-number.text-success {
-            color:
-                #63e6be !important;
         }
 
 
@@ -567,7 +564,7 @@ $pageTitle = 'Reports';
 
         .text-success {
             color:
-                #63e6be !important;
+                #ffc107 !important;
         }
 
         .text-danger {
@@ -688,6 +685,26 @@ $pageTitle = 'Reports';
         .btn-outline-danger {
             border-radius:
                 9px !important;
+        }
+
+
+        /* ============================================================
+           SOLID YELLOW ACTION BUTTONS (VIEW REPORT)
+        ============================================================ */
+
+        .btn-view-report {
+            background: #ffc107 !important;
+            border: 1px solid #ffc107 !important;
+            color: #000000 !important;
+            font-weight: 700;
+            border-radius: 8px !important;
+            transition: 0.2s ease;
+        }
+
+        .btn-view-report:hover {
+            background: #e0a800 !important;
+            border-color: #d39e00 !important;
+            color: #000000 !important;
         }
 
 
@@ -1133,7 +1150,7 @@ $pageTitle = 'Reports';
 
                 <div class="table-responsive">
 
-                    <table class="table table-dark table-hover mb-0">
+                    <table class="table table-dark table-hover mb-0 align-middle">
 
                         <thead>
 
@@ -1149,6 +1166,10 @@ $pageTitle = 'Reports';
 
                                 <th>
                                     Submissions
+                                </th>
+
+                                <th class="text-end pe-3">
+                                    Action
                                 </th>
 
                             </tr>
@@ -1173,6 +1194,12 @@ $pageTitle = 'Reports';
 
                                 <td>
                                     <?= e($row['submission_count']) ?>
+                                </td>
+
+                                <td class="text-end pe-3">
+                                    <a href="<?= BASE_URL ?>/reports/form_report.php?feedback_type_id=<?= (int)$row['feedback_type_id'] ?>" class="btn btn-sm btn-view-report px-3">
+                                        View Report
+                                    </a>
                                 </td>
 
                             </tr>
@@ -1207,4 +1234,3 @@ $pageTitle = 'Reports';
 </body>
 
 </html>
-

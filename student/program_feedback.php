@@ -677,12 +677,18 @@ function eProgram($value): string
 <style>
 
     /* ============================================================
-       CAMPUSFEED DARK THEME
+       CAMPUSFEED FROSTED GLASS THEME
        ============================================================ */
 
+    html, body {
+        min-height: 100%;
+    }
+
     body {
-        background: #0f172a !important;
-        color: #e5e7eb;
+        background: linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.58)),
+                    url("../assets/campus-background.jpg") center center / cover fixed no-repeat !important;
+        color: #ffffff !important;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     .program-page {
@@ -693,16 +699,26 @@ function eProgram($value): string
 
 
     /* ============================================================
-       FEEDBACK HEADER
+       FEEDBACK HEADER & CARDS
        ============================================================ */
 
+    .feedback-header,
+    .question-card,
+    .submit-section,
+    .submitted-card,
+    .info-box {
+        background: rgba(255, 255, 255, 0.10) !important;
+        border: 1px solid rgba(255, 255, 255, 0.20) !important;
+        border-radius: 18px !important;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22) !important;
+        color: #ffffff !important;
+    }
+
     .feedback-header {
-        background: #111827;
-        border: 1px solid #1f2937;
-        border-radius: 16px;
         padding: 24px;
         margin-bottom: 20px;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
     }
 
     .feedback-header h1 {
@@ -712,7 +728,7 @@ function eProgram($value): string
     }
 
     .feedback-header p {
-        color: #9ca3af !important;
+        color: rgba(255, 255, 255, 0.72) !important;
     }
 
 
@@ -728,22 +744,21 @@ function eProgram($value): string
     }
 
     .info-box {
-        background: #1f2937;
-        border: 1px solid #374151;
-        border-radius: 10px;
+        border-radius: 12px !important;
         padding: 12px 15px;
+        background: rgba(255, 255, 255, 0.06) !important;
     }
 
     .info-label {
         display: block;
         font-size: 12px;
-        color: #9ca3af;
+        color: rgba(255, 255, 255, 0.72);
         margin-bottom: 3px;
     }
 
     .info-value {
         font-weight: 600;
-        color: #f3f4f6;
+        color: #ffffff;
     }
 
 
@@ -752,18 +767,16 @@ function eProgram($value): string
        ============================================================ */
 
     .question-card {
-        background: #111827;
-        border: 1px solid #1f2937;
-        border-radius: 14px;
+        border-radius: 14px !important;
         padding: 20px;
         margin-bottom: 15px;
-        box-shadow: 0 3px 14px rgba(0, 0, 0, 0.25);
+        background: rgba(255, 255, 255, 0.06) !important;
     }
 
     .question-number {
         font-size: 13px;
         font-weight: 700;
-        color: #9ca3af;
+        color: #ffc107;
         margin-bottom: 5px;
     }
 
@@ -771,11 +784,11 @@ function eProgram($value): string
         font-size: 16px;
         font-weight: 600;
         margin-bottom: 15px;
-        color: #f9fafb;
+        color: #ffffff;
     }
 
     .required-star {
-        color: #f87171;
+        color: #ff8787;
     }
 
 
@@ -803,26 +816,27 @@ function eProgram($value): string
     .rating-option label {
         display: block;
         text-align: center;
-        border: 1px solid #374151;
+        border: 1px solid rgba(255, 255, 255, 0.25);
         border-radius: 10px;
         padding: 12px 10px;
         cursor: pointer;
-        background: #1f2937;
-        color: #d1d5db;
+        background: rgba(0, 0, 0, 0.25);
+        color: #ffffff;
         transition: 0.2s;
         height: 100%;
     }
 
     .rating-option label:hover {
-        border-color: #60a5fa;
-        background: #26364d;
+        border-color: #ffc107;
+        background: rgba(255, 193, 7, 0.15);
         color: #ffffff;
     }
 
     .rating-option input:checked + label {
-        border-color: #3b82f6;
-        background: #2563eb;
-        color: #ffffff;
+        border-color: #ffc107;
+        background: #ffc107 !important;
+        color: #000000 !important;
+        font-weight: 700;
     }
 
 
@@ -833,21 +847,21 @@ function eProgram($value): string
     textarea.form-control {
         min-height: 120px;
         resize: vertical;
-
-        background: #1f2937;
-        border: 1px solid #374151;
-        color: #f9fafb;
+        background: rgba(0, 0, 0, 0.25) !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        color: #ffffff !important;
+        border-radius: 10px !important;
     }
 
     textarea.form-control::placeholder {
-        color: #9ca3af;
+        color: rgba(255, 255, 255, 0.5);
     }
 
     textarea.form-control:focus {
-        background: #1f2937;
-        color: #ffffff;
-        border-color: #3b82f6;
-        box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.2);
+        background: rgba(0, 0, 0, 0.35) !important;
+        color: #ffffff !important;
+        border-color: #ffc107 !important;
+        box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.20) !important;
     }
 
 
@@ -856,12 +870,9 @@ function eProgram($value): string
        ============================================================ */
 
     .submit-section {
-        background: #111827;
-        border: 1px solid #1f2937;
-        border-radius: 14px;
+        border-radius: 14px !important;
         padding: 20px;
         margin-top: 20px;
-        box-shadow: 0 3px 14px rgba(0, 0, 0, 0.25);
     }
 
     .submit-section strong {
@@ -869,7 +880,7 @@ function eProgram($value): string
     }
 
     .submit-section .text-muted {
-        color: #9ca3af !important;
+        color: rgba(255, 255, 255, 0.72) !important;
     }
 
 
@@ -878,12 +889,9 @@ function eProgram($value): string
        ============================================================ */
 
     .submitted-card {
-        background: #111827;
-        border: 1px solid #1f2937;
-        border-radius: 16px;
+        border-radius: 16px !important;
         padding: 35px 25px;
         text-align: center;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
     }
 
     .submitted-card h3 {
@@ -891,12 +899,35 @@ function eProgram($value): string
     }
 
     .submitted-card .text-muted {
-        color: #9ca3af !important;
+        color: rgba(255, 255, 255, 0.72) !important;
     }
 
     .submitted-icon {
         font-size: 50px;
         margin-bottom: 15px;
+    }
+
+
+    /* ============================================================
+       SOLID YELLOW BUTTONS
+       ============================================================ */
+
+    .btn-warning-solid {
+        background: #ffc107 !important;
+        border: 1px solid #ffc107 !important;
+        color: #000000 !important;
+        font-weight: 700 !important;
+        border-radius: 10px !important;
+        min-height: 45px;
+        padding: 10px 24px;
+        transition: 0.2s ease;
+    }
+
+    .btn-warning-solid:hover {
+        background: #ffca2c !important;
+        border-color: #ffca2c !important;
+        color: #000000 !important;
+        transform: translateY(-1px);
     }
 
 
@@ -909,19 +940,19 @@ function eProgram($value): string
     }
 
     .alert-success {
-        background: #123524;
+        background: rgba(18, 53, 36, 0.9);
         border-color: #198754;
         color: #d1fae5;
     }
 
     .alert-danger {
-        background: #3a1717;
+        background: rgba(58, 23, 23, 0.9);
         border-color: #dc3545;
         color: #fecaca;
     }
 
     .alert-warning {
-        background: #3a2d0b;
+        background: rgba(58, 45, 11, 0.9);
         border-color: #ffc107;
         color: #fde68a;
     }
@@ -986,7 +1017,7 @@ function eProgram($value): string
 
             <button
                 type="button"
-                class="btn-close"
+                class="btn-close btn-close-white"
                 data-bs-dismiss="alert"
             ></button>
 
@@ -1188,7 +1219,7 @@ function eProgram($value): string
 
                 <a
                     href="<?= eProgram(BASE_URL) ?>/student/dashboard.php"
-                    class="btn btn-primary"
+                    class="btn btn-warning-solid"
                 >
                     Back to Dashboard
                 </a>
@@ -1374,7 +1405,7 @@ function eProgram($value): string
 
                             <button
                                 type="submit"
-                                class="btn btn-primary btn-lg"
+                                class="btn btn-warning-solid btn-lg"
                                 id="submitProgramFeedback"
                             >
                                 Submit Program Feedback

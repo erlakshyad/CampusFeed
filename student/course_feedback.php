@@ -585,63 +585,108 @@ $flash = getFlash();
     >
 
     <style>
+        html, body {
+            min-height: 100%;
+        }
+
         body {
-            background: #101217;
-            color: #f1f3f5;
+            background: linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.58)),
+                        url("../assets/campus-background.jpg") center center / cover fixed no-repeat !important;
+            color: #ffffff !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         .navbar {
-            background: #212529;
+            background: rgba(0, 0, 0, 0.35) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
         }
 
         .navbar-brand,
         .nav-link {
-            color: #f1f3f5 !important;
+            color: #ffffff !important;
+            font-weight: 700;
         }
 
         .container {
             max-width: 1100px;
         }
 
-        .card {
-            background: #191c22;
-            border: 1px solid #343a40;
-            color: #f1f3f5;
+        .card, .question-card {
+            background: rgba(255, 255, 255, 0.10) !important;
+            border: 1px solid rgba(255, 255, 255, 0.20) !important;
+            border-radius: 18px !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22) !important;
+            color: #ffffff !important;
         }
 
         .question-card {
-            background: #191c22;
-            border: 1px solid #343a40;
+            background: rgba(255, 255, 255, 0.06) !important;
+            border-radius: 14px !important;
+            padding: 24px;
+            margin-bottom: 16px;
         }
 
         .muted {
-            color: #8fa1b8;
+            color: rgba(255, 255, 255, 0.72) !important;
         }
 
         .progress {
-            background: #343a40;
+            background: rgba(255, 255, 255, 0.15) !important;
             height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: #ffc107 !important;
         }
 
         .form-check-label {
-            color: #f1f3f5;
+            color: #ffffff !important;
         }
 
         .form-control,
         .form-select {
-            background: #101217;
-            color: #f1f3f5;
-            border-color: #495057;
+            background: rgba(0, 0, 0, 0.25) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            border-radius: 10px !important;
         }
 
         .form-control:focus,
         .form-select:focus {
-            background: #101217;
-            color: #f1f3f5;
+            background: rgba(0, 0, 0, 0.35) !important;
+            color: #ffffff !important;
+            border-color: #ffc107 !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.20) !important;
         }
 
         .form-control::placeholder {
-            color: #8fa1b8;
+            color: rgba(255, 255, 255, 0.5) !important;
+        }
+
+        /* Solid Yellow Buttons with Black Text */
+        .btn-warning-solid {
+            background: #ffc107 !important;
+            border: 1px solid #ffc107 !important;
+            color: #000000 !important;
+            font-weight: 700 !important;
+            border-radius: 10px !important;
+            min-height: 45px;
+            padding: 10px 24px;
+            transition: 0.2s ease;
+        }
+
+        .btn-warning-solid:hover {
+            background: #ffca2c !important;
+            border-color: #ffca2c !important;
+            color: #000000 !important;
+            transform: translateY(-1px);
         }
     </style>
 </head>
@@ -655,7 +700,7 @@ $flash = getFlash();
         </a>
 
         <div class="d-flex align-items-center gap-3">
-            <span><?= e($user['full_name'] ?? 'Student') ?></span>
+            <span class="text-white-50"><?= e($user['full_name'] ?? 'Student') ?></span>
 
             <a
                 href="<?= BASE_URL ?>/student/dashboard.php"
@@ -676,7 +721,7 @@ $flash = getFlash();
 
 <div class="container py-4">
 
-    <h1 class="mb-2">Course Outcome Feedback</h1>
+    <h1 class="mb-2 text-white fw-bold">Course Outcome Feedback</h1>
 
     <p class="muted mb-4">
         Complete feedback for all your assigned courses.
@@ -684,14 +729,14 @@ $flash = getFlash();
     </p>
 
     <?php if ($flash): ?>
-        <div class="alert alert-<?= e($flash['type']) ?>">
+        <div class="alert alert-<?= e($flash['type']) ?> bg-dark text-white border-secondary">
             <?= e($flash['message']) ?>
         </div>
     <?php endif; ?>
 
     <?php if ($error): ?>
 
-        <div class="alert alert-danger">
+        <div class="alert alert-danger bg-danger text-white border-0">
             <?= e($error) ?>
         </div>
 
@@ -699,7 +744,7 @@ $flash = getFlash();
 
         <div class="card p-5 text-center">
 
-            <h2 class="mb-3">All Course Feedback Completed 🎉</h2>
+            <h2 class="mb-3 text-white">All Course Feedback Completed 🎉</h2>
 
             <p class="muted mb-4">
                 You have successfully submitted feedback for all
@@ -709,7 +754,7 @@ $flash = getFlash();
             <div>
                 <a
                     href="<?= BASE_URL ?>/student/dashboard.php"
-                    class="btn btn-primary"
+                    class="btn btn-warning-solid"
                 >
                     Back to Dashboard
                 </a>
@@ -730,7 +775,7 @@ $flash = getFlash();
         <div class="card p-4 mb-4">
 
             <div class="d-flex justify-content-between mb-2">
-                <strong>
+                <strong class="text-white">
                     Course <?= e($currentNumber) ?> of <?= e($totalCourses) ?>
                 </strong>
 
@@ -741,7 +786,7 @@ $flash = getFlash();
 
             <div class="progress">
                 <div
-                    class="progress-bar bg-success"
+                    class="progress-bar"
                     role="progressbar"
                     style="width: <?= e($progress) ?>%;"
                 ></div>
@@ -752,7 +797,7 @@ $flash = getFlash();
         <!-- Current Course -->
         <div class="card p-4 mb-4">
 
-            <h2 class="mb-2">
+            <h2 class="mb-2 text-white fw-bold">
                 <?= e($currentCourse['course_code']) ?>
                 -
                 <?= e($currentCourse['course_name']) ?>
@@ -783,7 +828,7 @@ $flash = getFlash();
 
             <div class="card p-4 mb-4">
 
-                <h3 class="mb-2">
+                <h3 class="mb-2 text-white">
                     <?= e($activation['title']) ?>
                 </h3>
 
@@ -804,13 +849,13 @@ $flash = getFlash();
 
             <div class="card p-4">
 
-                <h3 class="mb-4">Feedback Questions</h3>
+                <h3 class="mb-4 text-white">Feedback Questions</h3>
 
                 <?php foreach ($questions as $question): ?>
 
-                    <div class="question-card rounded p-4 mb-3">
+                    <div class="question-card">
 
-                        <label class="fw-bold mb-3 d-block">
+                        <label class="fw-bold mb-3 d-block text-white">
 
                             <?= e($question['display_order']) ?>.
                             <?= e($question['question_text']) ?>
@@ -882,7 +927,7 @@ $flash = getFlash();
 
                     <button
                         type="submit"
-                        class="btn btn-primary btn-lg"
+                        class="btn btn-warning-solid btn-lg"
                     >
                         Submit & Continue to Next Course
                     </button>

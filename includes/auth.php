@@ -68,3 +68,22 @@ function redirectIfLoggedIn()
         );
     }
 }
+
+function requireDepartmentIncharge(): array
+{
+    requireRole(['department_incharge', 'root_admin']);
+    $user = currentUser();
+
+    if ($user['role'] === 'department_incharge' && empty($user['department_id'])) {
+        http_response_code(403);
+        die('Account configuration error: No department assigned to this incharge.');
+    }
+
+    return $user;
+}
+
+function currentDepartmentId(): ?int
+{
+    $user = currentUser();
+    return isset($user['department_id']) ? (int) $user['department_id'] : null;
+}

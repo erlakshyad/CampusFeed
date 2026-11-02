@@ -38,10 +38,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Please enter a valid email address.';
         } else {
 
-            // Find the user by email.
-            // Prepared statement protects against SQL injection.
+            // Find the user by email including department_id
             $stmt = $pdo->prepare(
-                'SELECT user_id, email, password_hash, role, status
+                'SELECT user_id, email, password_hash, role, department_id, status
                  FROM USERS
                  WHERE email = ?
                  LIMIT 1'
@@ -61,11 +60,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Generate a new session ID after successful login.
                 session_regenerate_id(true);
 
-                // Store required user information.
+                // Store required user information including department_id
                 $_SESSION['user'] = [
-                    'user_id' => (int) $user['user_id'],
-                    'email'   => $user['email'],
-                    'role'    => $user['role']
+                    'user_id'       => (int) $user['user_id'],
+                    'email'         => $user['email'],
+                    'role'          => $user['role'],
+                    'department_id' => !empty($user['department_id']) ? (int) $user['department_id'] : null
                 ];
 
                 // Record the latest successful login time.
@@ -155,7 +155,7 @@ $csrfToken = csrfToken();
 
                 <!-- SUBTITLE -->
                 <p class="login-subtitle">
-                    Login to manage CampusFeed Feedback System
+                    Login to manage CampusFeed Feedback System[cite: 27]
                 </p>
 
                 <?php if ($error !== ''): ?>

@@ -46,14 +46,23 @@ function eAdmin($value): string
     >
 
     <style>
+        html, body {
+            min-height: 100%;
+        }
+
         body {
-            background: #0f172a;
-            color: #e5e7eb;
+            background: linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.58)),
+                        url("../assets/campus-background.jpg") center center / cover fixed no-repeat !important;
+            color: #ffffff !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         .admin-navbar {
-            background: #111827;
-            border-bottom: 1px solid #1f2937;
+            background: rgba(15, 23, 42, 0.75) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
         }
 
         .admin-navbar .navbar-brand {
@@ -61,12 +70,22 @@ function eAdmin($value): string
             color: #ffffff;
         }
 
-        .admin-navbar .nav-link {
-            color: #cbd5e1;
+        /* Solid Yellow Round-Edged Rectangular Nav Buttons with Forced Black Text */
+        .admin-navbar .navbar-nav .nav-link,
+        .admin-navbar .navbar-nav .nav-link:focus,
+        .admin-navbar .navbar-nav .nav-link:active {
+            background: #ffc107 !important;
+            color: #000000 !important;
+            font-weight: 700 !important;
+            border-radius: 8px;
+            padding: 6px 14px !important;
+            margin-right: 8px;
+            transition: 0.2s ease;
         }
 
-        .admin-navbar .nav-link:hover {
-            color: #ffffff;
+        .admin-navbar .navbar-nav .nav-link:hover {
+            background: #e0a800 !important;
+            color: #000000 !important;
         }
 
         .admin-container {
@@ -86,7 +105,7 @@ function eAdmin($value): string
         }
 
         .dashboard-header p {
-            color: #9ca3af;
+            color: rgba(255, 255, 255, 0.7);
             margin: 0;
         }
 
@@ -103,21 +122,24 @@ function eAdmin($value): string
             padding: 20px;
             text-decoration: none;
             color: inherit;
-            background: #111827;
-            border: 1px solid #1f2937;
-            border-radius: 14px;
-            transition: 0.2s ease;
+            background: rgba(30, 41, 59, 0.75) !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            border-radius: 18px !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.30) !important;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
         }
 
         .module-card:hover {
             color: inherit;
-            transform: translateY(-2px);
-            border-color: #3b82f6;
-            background: #172033;
+            transform: translateY(-3px);
+            border-color: rgba(255, 193, 7, 0.6) !important;
+            background: rgba(30, 41, 59, 0.90) !important;
         }
 
         .module-card:focus-visible {
-            outline: 2px solid #60a5fa;
+            outline: 2px solid #ffc107;
             outline-offset: 3px;
         }
 
@@ -128,7 +150,7 @@ function eAdmin($value): string
         }
 
         .module-description {
-            color: #9ca3af;
+            color: rgba(255, 255, 255, 0.7);
             font-size: 13px;
             line-height: 1.5;
             margin-bottom: 0;
@@ -138,19 +160,16 @@ function eAdmin($value): string
             margin-bottom: 30px;
         }
 
-        .dashboard-section-heading {
-            color: #f3f4f6;
-            font-size: 17px;
-            font-weight: 600;
-            margin: 0 0 16px;
-        }
-
         .admin-footer {
-            border-top: 1px solid #1f2937;
-            color: #9ca3af;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.7);
             padding: 18px;
             text-align: center;
             font-size: 13px;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            margin-top: 40px;
         }
 
         @media (max-width: 768px) {
@@ -175,7 +194,7 @@ function eAdmin($value): string
             href="<?= eAdmin(BASE_URL) ?>/admin/dashboard.php"
         >
             <?= eAdmin(APP_NAME) ?>
-            <span class="text-secondary">| Admin</span>
+            <span class="text-white-50">| Admin</span>
         </a>
 
         <button
@@ -195,7 +214,7 @@ function eAdmin($value): string
             id="adminNavbar"
         >
 
-            <ul class="navbar-nav me-auto ms-lg-3">
+            <ul class="navbar-nav me-auto ms-lg-3 gap-1">
 
                 <li class="nav-item">
                     <a
@@ -238,7 +257,7 @@ function eAdmin($value): string
 
             <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
 
-                <span class="text-secondary small">
+                <span class="text-white-50 small">
                     <?= eAdmin($user['email'] ?? '') ?>
                 </span>
 

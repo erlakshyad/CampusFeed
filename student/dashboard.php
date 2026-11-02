@@ -91,8 +91,19 @@ if (!$student) {
     <style>
 
         /* =====================================================
-           STUDENT DASHBOARD
+           STUDENT DASHBOARD - FROSTED GLASS THEME
            ===================================================== */
+
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.58)),
+                        url("../assets/campus-background.jpg") center center / cover fixed no-repeat !important;
+            color: #ffffff !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
         .student-dashboard {
             min-height: calc(100vh - 64px);
@@ -104,25 +115,25 @@ if (!$student) {
 
         .student-navbar {
             min-height: 64px;
-            background-color: #212529;
-            border-bottom: 1px solid #303641;
+            background: rgba(0, 0, 0, 0.35) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
         }
 
         .student-navbar .navbar-brand {
-            font-weight: 600;
+            font-weight: 700;
+            color: #ffffff !important;
             letter-spacing: 0.2px;
         }
 
         .student-navbar .navbar-toggler {
-            border-color: #495057;
-        }
-
-        .student-navbar .navbar-toggler:focus {
-            box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
+            border-color: rgba(255, 255, 255, 0.25);
         }
 
         .student-user-name {
-            color: #d9dee5;
+            color: rgba(255, 255, 255, 0.85);
             font-size: 0.95rem;
         }
 
@@ -137,13 +148,14 @@ if (!$student) {
         .dashboard-title {
             margin-bottom: 6px;
             font-size: clamp(1.7rem, 4vw, 2.35rem);
-            font-weight: 600;
+            font-weight: 700;
+            color: #ffffff !important;
             letter-spacing: -0.4px;
         }
 
         .dashboard-subtitle {
             margin-bottom: 0;
-            color: #8fa1b8;
+            color: rgba(255, 255, 255, 0.72);
             font-size: 1rem;
         }
 
@@ -154,24 +166,35 @@ if (!$student) {
         .dashboard-section-title {
             margin-bottom: 16px;
             font-size: 1.15rem;
-            font-weight: 600;
+            font-weight: 700;
+            color: #ffffff !important;
         }
 
         /* =====================================================
-           PROFILE CARD
+           PROFILE CARD & GLASS PANELS (MATCHING REFERENCE)
            ===================================================== */
+
+        .profile-card,
+        .quick-card,
+        .feedback-card {
+            background: rgba(255, 255, 255, 0.10) !important;
+            border: 1px solid rgba(255, 255, 255, 0.20) !important;
+            border-radius: 18px !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22) !important;
+            color: #ffffff !important;
+            overflow: hidden;
+        }
 
         .profile-card {
             height: 100%;
-            background-color: #191c22;
-            border: 1px solid #303641;
-            border-radius: 12px;
-            overflow: hidden;
         }
 
         .profile-card-header {
             padding: 20px 22px;
-            border-bottom: 1px solid #303641;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.04);
         }
 
         .profile-card-body {
@@ -181,37 +204,27 @@ if (!$student) {
         .profile-avatar {
             width: 52px;
             height: 52px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             flex-shrink: 0;
-
             border-radius: 50%;
-
-            background-color: #0d6efd;
-
-            color: #ffffff;
-
+            background-color: #ffc107;
+            color: #000000;
             font-size: 1.2rem;
             font-weight: 700;
         }
 
         .profile-name {
             margin: 0;
-
-            color: #f1f3f5;
-
+            color: #ffffff;
             font-size: 1.1rem;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .profile-enrollment {
             margin-top: 3px;
-
-            color: #8fa1b8;
-
+            color: rgba(255, 255, 255, 0.72);
             font-size: 0.88rem;
         }
 
@@ -219,12 +232,9 @@ if (!$student) {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-
             gap: 20px;
-
             padding: 13px 0;
-
-            border-bottom: 1px solid #303641;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.10);
         }
 
         .profile-row:last-child {
@@ -233,16 +243,14 @@ if (!$student) {
         }
 
         .profile-label {
-            color: #8fa1b8;
+            color: rgba(255, 255, 255, 0.72);
             font-size: 0.9rem;
         }
 
         .profile-value {
-            color: #f1f3f5;
-
+            color: #ffffff;
             font-size: 0.92rem;
-            font-weight: 500;
-
+            font-weight: 600;
             text-align: right;
         }
 
@@ -252,23 +260,15 @@ if (!$student) {
 
         .feedback-card {
             height: 100%;
-
             display: flex;
             flex-direction: column;
-
-            background-color: #191c22;
-
-            border: 1px solid #303641;
-            border-radius: 12px;
-
-            transition:
-                border-color 0.15s ease,
-                transform 0.15s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
 
         .feedback-card:hover {
-            border-color: #495057;
-            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.14) !important;
+            border-color: rgba(255, 193, 7, 0.6) !important;
+            transform: translateY(-3px);
         }
 
         .feedback-card-body {
@@ -279,39 +279,29 @@ if (!$student) {
         .feedback-icon {
             width: 46px;
             height: 46px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             margin-bottom: 16px;
-
-            border-radius: 10px;
-
-            background-color: #202a3a;
-
-            color: #6ea8fe;
-
+            border-radius: 12px;
+            background-color: rgba(255, 193, 7, 0.20);
+            color: #ffc107;
             font-size: 1.2rem;
             font-weight: 700;
+            border: 1px solid rgba(255, 193, 7, 0.4);
         }
 
         .feedback-title {
             margin-bottom: 7px;
-
-            color: #f1f3f5;
-
+            color: #ffffff;
             font-size: 1.05rem;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .feedback-description {
             min-height: 48px;
-
             margin-bottom: 18px;
-
-            color: #8fa1b8;
-
+            color: rgba(255, 255, 255, 0.72);
             font-size: 0.9rem;
             line-height: 1.55;
         }
@@ -320,8 +310,22 @@ if (!$student) {
             padding: 0 22px 22px;
         }
 
-        .feedback-card .btn {
+        /* Solid Yellow Buttons with Black Text */
+        .btn-warning-solid {
+            background: #ffc107 !important;
+            border: 1px solid #ffc107 !important;
+            color: #000000 !important;
+            font-weight: 700 !important;
+            border-radius: 10px !important;
             min-height: 42px;
+            transition: 0.2s ease;
+        }
+
+        .btn-warning-solid:hover {
+            background: #ffca2c !important;
+            border-color: #ffca2c !important;
+            color: #000000 !important;
+            transform: translateY(-1px);
         }
 
         /* =====================================================
@@ -330,27 +334,18 @@ if (!$student) {
 
         .quick-card {
             padding: 20px;
-
-            background-color: #191c22;
-
-            border: 1px solid #303641;
-            border-radius: 12px;
         }
 
         .quick-card-title {
             margin-bottom: 5px;
-
-            color: #f1f3f5;
-
+            color: #ffffff;
             font-size: 1rem;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .quick-card-text {
             margin-bottom: 0;
-
-            color: #8fa1b8;
-
+            color: rgba(255, 255, 255, 0.72);
             font-size: 0.88rem;
         }
 
@@ -360,19 +355,14 @@ if (!$student) {
 
         .student-status {
             display: inline-flex;
-
             align-items: center;
-
-            padding: 4px 9px;
-
+            padding: 4px 10px;
             border-radius: 999px;
-
-            background-color: #13261d;
-
-            color: #75b798;
-
+            background-color: rgba(40, 167, 69, 0.25);
+            border: 1px solid rgba(40, 167, 69, 0.5);
+            color: #63e6be;
             font-size: 0.78rem;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         /* =====================================================
@@ -381,123 +371,32 @@ if (!$student) {
 
         .dashboard-footer {
             padding: 30px 0 24px;
-
-            color: #66758a;
-
+            color: rgba(255, 255, 255, 0.7);
             font-size: 0.82rem;
-
             text-align: center;
         }
 
         /* =====================================================
-           TABLET
+           RESPONSIVE
            ===================================================== */
 
         @media (max-width: 991.98px) {
-
-            .dashboard-hero {
-                padding-top: 26px;
-            }
-
-            .student-navbar .navbar-collapse {
-                padding-top: 14px;
-                padding-bottom: 8px;
-            }
-
-            .student-user-name {
-                display: block;
-
-                padding: 10px 0;
-
-                border-bottom: 1px solid #343a40;
-            }
-
-            .student-navbar .logout-link {
-                margin-top: 10px;
-            }
-
+            .dashboard-hero { padding-top: 26px; }
+            .student-navbar .navbar-collapse { padding-top: 14px; padding-bottom: 8px; }
+            .student-user-name { display: block; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+            .student-navbar .logout-link { margin-top: 10px; }
         }
-
-        /* =====================================================
-           MOBILE
-           ===================================================== */
 
         @media (max-width: 575.98px) {
-
-            .dashboard-hero {
-                padding: 22px 0 20px;
-            }
-
-            .dashboard-title {
-                font-size: 1.65rem;
-            }
-
-            .dashboard-subtitle {
-                font-size: 0.92rem;
-            }
-
-            .profile-card-header,
-            .profile-card-body,
-            .feedback-card-body {
-                padding: 18px;
-            }
-
-            .feedback-card-footer {
-                padding: 0 18px 18px;
-            }
-
-            .profile-row {
-                display: block;
-            }
-
-            .profile-label {
-                display: block;
-                margin-bottom: 4px;
-            }
-
-            .profile-value {
-                display: block;
-                text-align: left;
-            }
-
-            .feedback-description {
-                min-height: auto;
-            }
-
-            .quick-card {
-                padding: 18px;
-            }
-
-        }
-
-        /* =====================================================
-           VERY SMALL PHONES
-           ===================================================== */
-
-        @media (max-width: 360px) {
-
-            .container {
-                padding-left: 14px;
-                padding-right: 14px;
-            }
-
-            .profile-avatar {
-                width: 46px;
-                height: 46px;
-            }
-
-            .profile-name {
-                font-size: 1rem;
-            }
-
-            .feedback-card-body {
-                padding: 16px;
-            }
-
-            .feedback-card-footer {
-                padding: 0 16px 16px;
-            }
-
+            .dashboard-hero { padding: 22px 0 20px; }
+            .dashboard-title { font-size: 1.65rem; }
+            .profile-card-header, .profile-card-body, .feedback-card-body { padding: 18px; }
+            .feedback-card-footer { padding: 0 18px 18px; }
+            .profile-row { display: block; }
+            .profile-label { display: block; margin-bottom: 4px; }
+            .profile-value { display: block; text-align: left; }
+            .feedback-description { min-height: auto; }
+            .quick-card { padding: 18px; }
         }
 
     </style>
@@ -589,7 +488,7 @@ if (!$student) {
                         $flash['type'] === 'success'
                             ? 'success'
                             : 'danger'
-                    ) ?> alert-dismissible fade show"
+                    ) ?> bg-dark text-white border-secondary alert-dismissible fade show"
                     role="alert"
                 >
 
@@ -597,7 +496,7 @@ if (!$student) {
 
                     <button
                         type="button"
-                        class="btn-close"
+                        class="btn-close btn-close-white"
                         data-bs-dismiss="alert"
                         aria-label="Close"
                     ></button>
@@ -697,7 +596,7 @@ if (!$student) {
 
                                         <?php if ($student['department_code']): ?>
 
-                                            <span class="text-muted">
+                                            <span class="text-white-50">
                                                 (<?= e($student['department_code']) ?>)
                                             </span>
 
@@ -912,7 +811,7 @@ if (!$student) {
 
                             <a
                                 href="<?= e(BASE_URL) ?>/student/course_feedback.php"
-                                class="btn btn-primary w-100"
+                                class="btn btn-warning-solid w-100"
                             >
                                 Give Course Feedback
                             </a>
@@ -952,7 +851,7 @@ if (!$student) {
 
                             <a
                                 href="<?= e(BASE_URL) ?>/student/facility_feedback.php"
-                                class="btn btn-primary w-100"
+                                class="btn btn-warning-solid w-100"
                             >
                                 Give Facility Feedback
                             </a>
@@ -991,7 +890,7 @@ if (!$student) {
 
                             <a
                                 href="<?= e(BASE_URL) ?>/student/program_feedback.php"
-                                class="btn btn-primary w-100"
+                                class="btn btn-warning-solid w-100"
                             >
                                 Give Program Feedback
                             </a>
